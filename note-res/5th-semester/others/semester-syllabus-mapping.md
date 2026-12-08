@@ -11,7 +11,9 @@ tags:
   - study-plan
 date: 2026-08-26
 ---
+
 # Comprehensive Syllabus Mapping Tracker
+
 > [!info] How to use this note
 > This document maps your 5 courses to the specific textbooks provided. Use the tables to guide your daily reading.
 > - **Chapters & Sections to Read:** Tells you exactly which heading/lesson to focus on.
@@ -19,8 +21,11 @@ date: 2026-08-26
 > - **Local Supplements:** Indicates where you need to rely on your professor's class notes or local Bangladeshi laws.
 
 ---
+
 ## ACC 301: Intermediate Accounting
+
 **Core Textbook:** *Intermediate Accounting* by Kieso, Weygandt, Warfield
+
 **Syllabus Coverage:** ~90%
 
 > [!warning] US GAAP vs. IFRS
@@ -38,8 +43,11 @@ date: 2026-08-26
 | **8. Financial Statements** | Statement of Comprehensive Income, Financial Position, Cash Flows, Disclosures. | **Ch 3:** Income Statement (3-2).<br>**Ch 4:** Balance Sheet (4-1).<br>**Ch 22:** Statement of Cash Flows (22-2). | Complex US-specific reporting standards. | **MUST USE:** Companies Act 1994 (Sch XI), SEC Rules 1987. |
 
 ---
+
 ## ACC 302: Financial Management (Comprehensive Reading)
+
 **Core Textbooks:**
+
 1. *Principles of Managerial Finance* by Gitman & Zutter
 2. *Fundamentals of Financial Management* by Van Horne & Wachowicz
 3. *Fundamentals of Financial Management* by Eugene F. Brigham
@@ -62,8 +70,11 @@ date: 2026-08-26
 | **8. FM Practice in BD** | Public/Private enterprise goals, control measures, case studies. | Not Covered | Not Covered | Not Covered. *(Rely entirely on local class notes/case studies)* |
 
 ---
+
 ## ACC 303: Advanced Statistical Techniques
+
 **Core Textbooks:** *Basic Econometrics* by Gujarati **AND** *Research Methodology* by Kothari
+
 **Syllabus Coverage:** 100%
 
 > [!tip] Textbook Split
@@ -82,8 +93,11 @@ date: 2026-08-26
 | **10. Relaxing Assumptions** | Multicollinearity, Heteroscedasticity, Autocorrelation. | **Gujarati Ch 10:** Multicollinearity (321).<br>**Gujarati Ch 11:** Heteroscedasticity (365).<br>**Gujarati Ch 12:** Autocorrelation (413). | Heavy mathematical proofs and Matrix Algebra (Appendix C). |
 
 ---
+
 ## ACC 304: Cost Accounting-I
+
 **Core Textbook:** *Cost Accounting: A Managerial Emphasis* by Horngren, Datar, Rajan
+
 **Syllabus Coverage:** ~80%
 
 > [!warning] Missing Content Alert
@@ -102,8 +116,11 @@ date: 2026-08-26
 | **9. Job Order & Batch Costing** | Cost sheet, Spoiled goods, Defective goods, Scrap. | **Ch 4:** Job-Costing System (135).<br>**Ch 19:** Job Costing & Spoilage/Rework (780-781), Scrap (782). | Ch 19 Process Costing sections (770-779). | BCAS 7 |
 
 ---
+
 ## ACC 305: Auditing and Assurance (Hybrid Approach)
+
 **Core Textbooks:** *Auditing and Assurance Services* by Messier (Foreign) **&** *Contemporary Auditing* by Mahmud & Uddin (Local)
+
 **Syllabus Coverage:** 100%
 
 > [!tip] Hybrid Study Strategy

@@ -19,4 +19,5 @@ Here’s a simple comparison table:
 ## Important nuance
 
 In real-world business and insurance language, these terms often overlap. People may use **risk reduction**, **loss prevention**, and **risk mitigation** in slightly different ways depending on the industry, but the table above is the cleanest way to separate them.
+
 If you want, I can also turn this into a **one-sentence definition for each term** or a **diagram showing how they relate**.

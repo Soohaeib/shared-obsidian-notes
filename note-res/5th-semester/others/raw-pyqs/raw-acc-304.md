@@ -1,13 +1,19 @@
 # Cost Accounting-I
+
 **Institution:** University of Chittagong | **Department:** Department of Accounting
+
 **Program:** BBA 5th Semester
+
 **Standard Format:** 4 Hours | 75 Marks | Answer any FIVE questions sequentially/serially.
 
 ---
+
 ## 2025 Final Examination
+
 **Tracking Ref:** ACC 304 | BBA 5th Semester 2025
 
 ### Question 1
+
 - (a) Distinguish between Normal Costing and Actual Costing. Why is the use of a predetermined overhead rate considered essential for timely management decision-making in a normal costing environment? **[05]**
 - (b) The following particulars have been extracted from the accounting records of Peterson Manufacturing Ltd. for the fiscal year ended December 31, 2024:
 
@@ -18,6 +24,7 @@
 | Stock of Finished Goods | 13,000 | 20,000 |
 
 **Additional Information for the Year:**
+
 - Purchases of direct materials: Tk. 74,000
 - Direct manufacturing labor: Tk. 22,000
 - Direct expenses (Specialized tool hire): Tk. 5,000
@@ -31,6 +38,7 @@
 - Profit: 25% on Sales
 
 **Required:** Compute the following:
+
 - Cost of materials used
 - Prime cost
 - Manufacturing Overhead Costs
@@ -40,6 +48,7 @@
 - Total Sales value **[10]**
 
 ### Question 2
+
 - (a)
 
 > M/s Global Tech Ltd. manufactures high-precision industrial valves. The company provides the following information regarding one of its primary raw materials:
@@ -51,6 +60,7 @@
 > Rate of Consumption: 15 units (Average) and 20 units (Maximum) per day.
 
 **Required:**
+
 - i. Compute the Economic Order Quantity (EOQ). **[04]**
 - ii. A supplier has offered a 2% discount on the purchase price if the company accepts a lot size of 2,500 units per order. Evaluate whether the company should accept this discount offer by preparing a comparative cost statement. **[04]**
 - iii. Calculate the Re-order Level for this material. **[02]**
@@ -61,6 +71,7 @@
 **Required:** Graph the fixed, variable cost for flanges, using units (number of flanges) on the x-axis. Assume Gayle's Glassworks manufactures and sells 5,000 flanges this period. Its competitor, Flora's Flasks, sells flanges for $10 each. Can Gayle sell below Flora's price and still make a profit on the flanges? **[05]**
 
 ### Question 3
+
 Global Structures Inc. assembles high-end modular residential units. The company uses a normal-costing system with two direct-cost categories (direct materials and direct manufacturing labor) and one indirect-cost pool (manufacturing overhead). Overhead is allocated to jobs based on a budgeted rate of $50 per machine-hour. For the fiscal year 2024, the following data (in thousands) are provided:
 
 | **Description** | **Amount ($)** |
@@ -88,11 +99,13 @@ Global Structures Inc. assembles high-end modular residential units. The company
 | Cost of Goods Sold | 750,000 | 160,000 |
 
 **Required:**
+
 - i. Prepare journal entries to summarize the 2024 transactions (ignore explanations). **[06]**
 - ii. Compute the amount of underallocated or overallocated manufacturing overhead for the year. **[02]**
 - iii. Dispose of the overhead difference using the following two methods: a. Write-off directly to Cost of Goods Sold. b. Proration based on the amount of overhead already allocated in the ending balances of WIP, Finished Goods, and COGS. Briefly evaluate which disposal method provides a more accurate representation of the balance sheet at year-end and why. **[07]**
 
 ### Question 4
+
 - (a) An employee working under a bonus scheme saves 4 hours in a job for which the standard time is 32 hours. Calculate the rate per hour worked and wages payable for the time taken under the following alternative schemes. (Award rate Tk. 1/- per hour)
     - i. Employee receives an increase in the hourly rate based on the percentage of time saved to the time set.
     - ii. A bonus of 10 per cent on award rate is payable when standard time (namely, 100 per cent efficiency) is achieved plus a further bonus of 1 per cent on award rate for each 1 per cent in excess of that 100 per cent efficiency. **[05]**
@@ -108,6 +121,7 @@ Global Structures Inc. assembles high-end modular residential units. The company
 | Saturday | 4 |
 
 Normal working hours per day is 8 hours. Normal rate per hour is Tk.10. Overtime rate up to 9 hours a day at single rate and over 9 hours in a day at double rate or up to 48 hours in a week at single rate and over 48 hours in a week at double rate, whichever is more beneficial to a worker. **[06]**
+
 - (c)
 
 > The HRM department of a company gives you the following information regarding labor. Calculate labor turnover rate using the different methods.
@@ -119,6 +133,7 @@ Normal working hours per day is 8 hours. Normal rate per hour is Tk.10. Overtime
 **Required:** Calculate labor turnover rate using the different methods. **[04]**
 
 ### Question 5
+
 - (a) TSN Office Equipment manufactures and sells metal shelving. It began operations on January 1, 2020. Costs incurred for 2020 are as follows (V stands for variable; F stands for fixed):
 - Direct materials used: Tk. 140,000 V
 - Direct manufacturing labor costs: 22,000 V
@@ -142,6 +157,7 @@ Variable manufacturing costs are variable with respect to units produced. Variab
 | Finished goods | 0 units | ? units |
 
 **Additional Information:**
+
 - Production in 2020 was 100,000 units.
 - Two pounds of direct materials are used to make one unit of finished product.
 - Revenues in 2020 were Tk. 473,200.
@@ -150,6 +166,7 @@ Variable manufacturing costs are variable with respect to units produced. Variab
 - Finished-goods inventory at December 31, 2020, was Tk. 20,970.
 
 **Required:**
+
 - i. Calculate direct materials inventory, total cost, December 31, 2020. **[1.5]**
 - ii. Calculate finished-goods inventory, total units, December 31, 2020. **[2.5]**
 - iii. Calculate selling price in 2020. **[1.5]**
@@ -170,11 +187,13 @@ Variable manufacturing costs are variable with respect to units produced. Variab
 > - More than 1,000 tires: $180,000
 
 **Required:**
+
 - i. Compute the total manufacturing cost and the average manufacturing cost per unit if the company produces 80 vehicles in a month. **[03]**
 - ii. Compute the total manufacturing cost and the average manufacturing cost per unit if the company increases production to 180 vehicles in a month. **[03]**
 - iii. Briefly explain the primary reasons why the average manufacturing cost per unit differs between these two production levels. **[01]**
 
 ### Question 6
+
 - (a)
 
 > Pran Company made the following materials purchases and issues during January.
@@ -188,6 +207,7 @@ Variable manufacturing costs are variable with respect to units produced. Variab
 > - January 27. - 400 units.
 
 **Required:** Compute the cost of materials consumed and the cost assigned to the inventory at the end of the month, using the perpetual inventory system and:
+
 - i. Average costing. **[2.5]**
 - ii. FIFO costing. **[2.5]**
 - (b) LeMaster Company would like to determine the safety stock to maintain a product, so that the lowest combination of stockout cost and carrying cost would result. Each stockout will cost Tk. 75; the carrying cost for each safety stock unit will be Tk. 1; the product will be ordered five times a year. The following probabilities of running out of stock during an order period are associated with various safety stock levels:
@@ -200,6 +220,7 @@ Variable manufacturing costs are variable with respect to units produced. Variab
 | 80 | 5% |
 
 **Required:** Determine the combined stockout and safety stock carrying cost associated with each level and the recommended level of safety stock. **[04]**
+
 - (c)
 
 > Evan Company has developed the following costs and other data pertaining to one of its raw materials:
@@ -213,6 +234,7 @@ Variable manufacturing costs are variable with respect to units produced. Variab
 > - Carrying cost percentage: 10%
 
 **Required:** Compute the following:
+
 - i. Economic order quantity. **[01]**
 - ii. Safety stock. **[01]**
 - iii. Reorder point. **[01]**
@@ -221,6 +243,7 @@ Variable manufacturing costs are variable with respect to units produced. Variab
 - vi. Average normal inventory. **[01]**
 
 ### Question 7
+
 - (a) Dempsey Inc. is a retailer operating in British Columbia. Dempsey uses the periodic inventory system. All sales returns from customers result in the goods being returned to inventory; the inventory is not damaged. Assume that there are no credit transactions; all amounts are settled in cash. You are provided with the following information for Dempsey Inc. for the month of January 2022:
 
 | **Date** | **Description** | **Quantity** | **Unit Cost or Selling Price** |
@@ -235,6 +258,7 @@ Variable manufacturing costs are variable with respect to units produced. Variab
 | January 25 | Purchase | 20 | $22 |
 
 **Required:**
+
 - i. For both i) FIFO (First-in, First-out) ii) Moving-average cost (Round the weighted-average unit cost to three decimal places) cost flow assumptions, calculate (a) cost of goods sold, (b) ending inventory, and (c) gross profit. **[06]**
 - ii. Compare the results for the three cost flow assumptions. **[03]**
 - (b)
@@ -247,14 +271,18 @@ Variable manufacturing costs are variable with respect to units produced. Variab
 > - Fixed Overheads: Rs. 9,000 per week
 
 **Required:** Assuming the workers will not work overtime under the new incentive plans, prepare a statement showing the effect on the company's weekly profit if the management decides to introduce:
+
 - i. Halsey Premium Scheme (50% sharing) **[03]**
 - ii. Rowan Premium Scheme **[03]**
 
 ---
+
 ## 2024 Final Examination
+
 **Tracking Ref:** ACC 304 | BBA 5th Semester 2024
 
 ### Question 1
+
 - (a) Define Cost Objects, Cost Drivers, Direct Costs, Indirect Costs, and Period Costs. **[05]**
 - (b) The following particulars have been extracted from the books of Alfa Ltd.
 
@@ -277,6 +305,7 @@ Variable manufacturing costs are variable with respect to units produced. Variab
 | Profit | 20% on sales |
 
 **Required:** You are asked to compute:
+
 - i. Cost of materials used
 - ii. Prime cost
 - iii. Works cost
@@ -286,6 +315,7 @@ Variable manufacturing costs are variable with respect to units produced. Variab
 - vii. Sales **[10]**
 
 ### Question 2
+
 - (a)
 
 > ABC & Sons, Inc. wants to determine the appropriate safety stock level for a product to minimize the total cost from stockouts and carrying inventory. The cost of a stockout is $30 per occurrence, and the annual carrying cost for each unit of safety stock is $0.50. The product is ordered 10 times per year.
@@ -299,6 +329,7 @@ Variable manufacturing costs are variable with respect to units produced. Variab
 | 200 units | 5% |
 
 **Required:** Calculate the total cost (stockout cost plus carrying cost) for each safety stock level and recommend the optimal safety stock level. **[04]**
+
 - (b)
 
 > The Knot manufactures men's neckwear at its Spartanburg plant. The Knot is considering implementing a JIT production system. The following are the estimated costs and benefits of JIT production:
@@ -310,6 +341,7 @@ Variable manufacturing costs are variable with respect to units produced. Variab
 > The Knot's required rate of return on inventory investment is 15% per year.
 
 **Required:** Calculate the net benefit or cost to The Knot if it adopts JIT production at the Spartanburg plant. Also, state some non-financial and qualitative factors that should be considered when adopting JIT production. **[05]**
+
 - (c) The following information is to be used in costing inventory on May 31:
 
 | **Date** | **Particulars** |
@@ -322,10 +354,12 @@ Variable manufacturing costs are variable with respect to units produced. Variab
 | May 27 | Issued 500 units |
 
 **Required:** Compute the cost of materials used and the cost assigned to the May 31st inventory by each of these perpetual inventory costing methods:
+
 - i. FIFO
 - ii. Weighted average method **[06]**
 
 ### Question 3
+
 - (a)
 
 > M/s Tubes Ltd. are the manufacturers of picture tubes for T.V. The following are the details of their operation during the year 2024:
@@ -337,6 +371,7 @@ Variable manufacturing costs are variable with respect to units produced. Variab
 > - Rate of consumption: Average: 15 units per day, Maximum: 20 units per day.
 
 **Required:** Compute from the above:
+
 - i. Re-ordering level
 - ii. Maximum level
 - iii. Minimum level
@@ -353,12 +388,15 @@ Variable manufacturing costs are variable with respect to units produced. Variab
 | 4,000 and above | 5.60 |
 
 The annual demand for the material is 4,000 tonnes. Stock holding costs are 20% of material cost p.a. The ordering cost is $6.00 per order. **[06]**
+
 - (c) Define EOQ. State the key assumptions of the EOQ model. **[03]**
 
 ### Question 4
+
 - (a) Two workmen, 'A' and 'B', produce the same product using the same material. Their normal wage rate is also the same. 'A' is paid a bonus according to the Rowan system, while 'B' is paid a bonus according to the Halsey system. The time allowed to make the product is 50 hours. 'A' takes 30 hours, while 'B' takes 40 hours to complete the product. The factory overhead rate is BDT 5 per man-hour actually worked. The factory cost for the product for 'A' is BDT 3,490, and for 'B' it is BDT 3,600.
 
 **Required:**
+
 - i. Compute the normal rate of wages.
 - ii. Compute the cost of materials.
 - iii. Prepare a statement comparing the factory cost of the products as made by the two workmen. **[07]**
@@ -380,9 +418,11 @@ The normal working hours for the month are 200. Overtime is paid at double the t
 | Worker B | 50% | 20% | 30% |
 
 Overtime was done on job Y. **[06]**
+
 - (c) Define labour turnover. State some causes of labour turnover. **[02]**
 
 ### Question 5
+
 The University of Chicago Press is wholly owned by the university. It performs the bulk of its work for other university departments, which pay as though the press were an outside business enterprise. The press also publishes and maintains a stock of books for general sale. The press uses normal costing to cost each job. Its job-costing system has two direct-cost categories (direct materials and direct manufacturing labor) and one indirect-cost pool (manufacturing overhead, allocated on the basis of direct manufacturing labor costs). The following data (in thousands) pertain to 2024:
 
 | **Description** | **Amount ($)** |
@@ -408,11 +448,13 @@ The University of Chicago Press is wholly owned by the university. It performs t
 | Finished Goods Control | 500 |
 
 **Required:**
+
 - i. Prepare an overview diagram of the job-costing system at the University of Chicago Press.
 - ii. Prepare journal entries to summarize the 2024 transactions. As your final entry, dispose of the year-end under- or over-allocated manufacturing overhead as a write-off to Cost of Goods Sold. Number your entries. Explanations for each entry may be omitted.
 - iii. How did the University of Chicago Press perform in 2024? **[15]**
 
 ### Question 6
+
 - (a) Define overhead cost. Explain different types of overhead cost. **[03]**
 - (b) XYZ company has decided to distribute the cost of service departments by algebraic method. The production departments are Department A and Department B. The service departments are Boiler house and Pump room. The monthly data are:
 
@@ -433,6 +475,7 @@ The University of Chicago Press is wholly owned by the university. It performs t
 | Pump room | 10% | 40% | 50% | - |
 
 **Required:** Compute the total factory overhead of production department A and production department B after distribution of service departments' costs. **[05]**
+
 - (c) Rowan Company produces pipes for concert quality organs. Each job is unique. In April 2025, it completed all outstanding orders, and then, in May 2025, it worked on only two jobs, A and B:
 
 **Rowan Company, May 2025:**
@@ -445,28 +488,35 @@ The University of Chicago Press is wholly owned by the university. It performs t
 Direct manufacturing labor is paid at the rate of $25 per hour. Manufacturing overhead costs are allocated at a budgeted rate of $22 per direct manufacturing labor-hour. Only Job A was completed in May.
 
 **Required:**
+
 - i. Calculate the total cost for job A.
 - ii. 1600 pipes were produced for Job A. Calculate the cost per pipe.
 - iii. Prepare the journal entry transferring Job A to finished goods.
 - iv. What is the ending balance in the Work-in-progress Control account? **[07]**
 
 ### Question 7
+
 According to BCAS-7,
+
 - (a) State the steps of Job Order Costing. **[05]**
 - (b) Draw a chart of flow of documents required in job order costing system. **[05]**
 - (c) Draw a chart of cost flow in a job costing environment. **[05]**
 
 ---
+
 ## 2023 Final Examination
+
 **Tracking Ref:** ACC 304 | BBA 5th Semester 2023
 
 ### Question 1
+
 - (a) Define cost and cost accounting? **[03]**
 - (b) Explain the difference between cost and expense. **[03]**
 - (c) Describe how standard costing and budgeting are used in cost control. **[04]**
 - (d) Define manufacturing concern. What are the features of manufacturing concerns? **[05]**
 
 ### Question 2
+
 - (a) What do you understand by Economic order quantity? Explain with graph. **[02]**
 - (b) What are the differences between bin card and stores ledger? **[02]**
 - (c) Maxim Limited manufactures a special product "Zed". The following particulars were collected for the current year:
@@ -480,6 +530,7 @@ According to BCAS-7,
     > - Reorder period: 4 to 6 weeks.
 
     **Compute:**
+
     - i. Reorder quantity
     - ii. Reorder level
     - iii. Maximum level
@@ -498,6 +549,7 @@ According to BCAS-7,
 The annual requirements for the materials are 10,000 tons. The ordering cost per order is $2,000 and stock holding cost estimated at 25 per cent of material cost per annum. You are required to compute the most economical purchase level. **[06]**
 
 ### Question 3
+
 The following cost and inventory data are taken from the accounting records of Mason Company for the year just ended:
 
 | **Account Particulars** | **Amount ($)** |
@@ -518,12 +570,14 @@ The following cost and inventory data are taken from the accounting records of M
 | Selling expenses | 80,000 |
 
 **Required:**
+
 - (a) Prepare a schedule of cost of goods manufactured. **[05]**
 - (b) Prepare an Income Statement. **[03]**
 - (c) Assume the company produced equivalent of 10,000 units of product during the year just completed. What was the average cost per unit for direct materials? What was the average cost per unit for fixed manufacturing overhead? **[03]**
 - (d) Assume that the company expects to produce 15,000 units of product during the coming year. What average cost per unit and what total cost would you expect the company to incur for direct materials at this level of activity? For fixed manufacturing overhead? Assume that the direct material is a variable cost. **[04]**
 
 ### Question 4
+
 - (a) White Plains, Inc. produces printed circuits for the electronic industry. The firm has recently initiated a 100 percent group bonus plan with standard production set at 50 units per hour.
 
     > The company employs 10 workers on an 8-hour shift at $8 per hour. Depreciation on plant equipment is $9 per hour, and other overhead is applied at $7 per hour. Production for the first week under 100 percent group bonus plan was:
@@ -536,6 +590,7 @@ The following cost and inventory data are taken from the accounting records of M
     > Management is interested in appraising the results of the new incentive wage plan.
 
     **Required:** Prepare a schedule showing employee earnings, unit labor cost, unit overhead cost, and conversion cost per unit (Round off unit costs to three decimal places). **[05]**
+
 - (b) Calculate the earnings payable to a worker from the following information:
 
 | **Days** | **Saturday** | **Sunday** | **Monday** | **Tuesday** | **Wednesday** | **Thursday** |
@@ -543,6 +598,7 @@ The following cost and inventory data are taken from the accounting records of M
 | **Hours Worked** | 9 | 10 | 12 | 8 | 13 | 4 |
 
 Normal working hours per day is 8 hours. Normal rate per hour is $15. Overtime rate up to 9 hours a day at single rate and over 9 hours in a day at double rate or up to 48 hours in a week at single rate and over 48 hours in a week at double rate whichever is beneficial to a worker. **[05]**
+
 - (c) What will be the earnings of a worker at $7.50 per hour when he takes 140 hours to do a volume of work for which the standard time allowed is 200 hours? The plan of payment of bonus is on a sliding scale as under:
 
     > - Within the first 20% of savings in standard time, bonus is 30% of time saved.
@@ -553,6 +609,7 @@ Normal working hours per day is 8 hours. Normal rate per hour is $15. Overtime r
     **[05]**
 
 ### Question 5
+
 - (a) Global Manufacturing Company is divided into four departments: A, B, and C are production departments and D is service department. The expenses for a period are as follows:
 
 | **Particulars** | **Taka** | **Particulars** | **Taka** |
@@ -575,6 +632,7 @@ The following information is available in the four departments:
 | Running hours | 3,000 | 2,000 | 1,000 | - |
 
 **Required:**
+
 - i. Apportion the expenses among the various departments by the most equitable method.
 - ii. Re-apportion the costs of service department to the production departments based on 7:8:5.
 - iii. Ascertain the overhead rates per hour for the production department. **[08]**
@@ -596,6 +654,7 @@ The expenses of the service departments are to be charged at on a percentage bas
 **Required:** Show how the expense of the two service departments are to be charged to the production departments under 'simultaneous equation' method. **[07]**
 
 ### Question 6
+
 > The following is the summary of the receipts and issues of material in a factory during December 2007:
 > - Dec 1: Opening balance 500 units @ Rs.25 per unit
 > - Dec 3: Issue 70 units
@@ -615,6 +674,7 @@ The expenses of the service departments are to be charged at on a percentage bas
 **Required:** Prepare Store Ledger according to First in First Out Method (FIFO) for December 2007. **[15]**
 
 ### Question 7
+
 > The following information relates to the activities of a production department of a factory for a certain period:
 > - Materials issued: TK 36,000
 > - Direct wages: TK 30,000
@@ -630,15 +690,19 @@ The expenses of the service departments are to be charged at on a percentage bas
 > Presume the labor hours worked for the job were 1,650 hours and hours of machine operated for the job were 1,200 hours. **[15]**
 
 ---
+
 ## 2022 Final Examination
+
 **Tracking Ref:** ACC 310 | BBA 6th Semester 2022
 
 ### Question 1
+
 - (a) Define financial accounting and cost accounting. Explain the relationship among financial accounting, cost accounting and management accounting. **[05]**
 - (b) What are the methods of costing? Explain each of them in brief giving an example of an enterprise in which each may be suitable. **[05]**
 - (c) How the following techniques of cost accounting are used in ascertain and controlling cost: (i) Absorption costing (ii) Marginal costing (iii) Life cycle costing (iv) Target costing, (v) Standard costing and (vi) Budgeting. **[05]**
 
 ### Question 2
+
 - (a) What do you understand by Economic Order Quantity? What are the factors to be considered in determining this quantity? Explain in brief. **[03]**
 - (b) Myler Tubes Limited are the manufacturer of picture tubes of Television. The following are the details of the operations during the current year:
 
@@ -654,6 +718,7 @@ The expenses of the service departments are to be charged at on a percentage bas
 | Lead time to supply (weeks) | 6 to 8 |
 
   **Compute from the above:**
+
   - i. Economic order quantity. If the supplier is willing to supply quarterly 1,300 units at a discount of 5 per cent, is it worth accepting?
   - ii. Maximum stock level.
   - iii. Minimum stock level and
@@ -671,6 +736,7 @@ The expenses of the service departments are to be charged at on a percentage bas
   The annual requirement of the materials is 5000 tons. The delivery cost per order is $1,200 and the annual stock holding cost is estimated at 20 per cent of the average inventory. The purchase department wants you the following purchase options and advise which among them will be the most economical order quantity, presenting the information in a tabular form. The purchase quantity options to be considered are: 400 tons, 500 tons, 1,000 tons, 2000 tons, and 3,000 tons. **[06]**
 
 ### Question 3
+
 The following cost and inventory data are taken from the accounting records of Mason Company for the year ended 31st December 2021:
 
 | **Account Particulars** | **Amount ($)** |
@@ -691,12 +757,14 @@ The following cost and inventory data are taken from the accounting records of M
 | Selling expenses | 60,000 |
 
 **Required:**
+
 - (a) Prepare a schedule of cost of goods manufactured.
 - (b) Prepare an Income Statement.
 - (c) Assume the company produced equivalent of 10,000 units of product during the year just completed. What was the average cost per unit for direct materials? What was the average cost per unit for fixed manufacturing overhead?
 - (d) Assume that the company expects to produce 15,000 units of product during the coming year. What average cost per unit and what total cost would you expect the company to incur for direct materials at this level of activity? For fixed manufacturing overhead? Assume that the direct material is a variable cost. **[15]**
 
 ### Question 4
+
 - (a) State what do you understand by "time-keeping". What purposes does it serve? **[02]**
 - (b) How productivity is related with labour costs? Explain. **[02]**
 - (c) Calculate total monthly remuneration of three workers, A, B, and C, from the following data:
@@ -726,6 +794,7 @@ The following cost and inventory data are taken from the accounting records of M
   **[06]**
 
 ### Question 5
+
 - (a) White Company has two departments, Cutting and Finishing. The company uses a Job-order costing system and computes a predetermined overhead rate in each department. The Cutting department bases its rate on machine hours and the Finishing department bases its rate on direct labor hours. At the beginning of the year, the company made the following estimates:
 
 | **Particulars** | **Cutting** | **Finishing** |
@@ -737,6 +806,7 @@ The following cost and inventory data are taken from the accounting records of M
 | Variable manufacturing overhead per direct labor-hour | - | $4.00 |
 
   **Required:** Compute the predetermined overhead rate to be used in each department. **[04]**
+
 - (b) Assume that the overhead rates that you computed in (a) above are in effect. The Job cost sheet for Job 203, which was started and completed during the year, showed the following:
 
 | **Particulars** | **Cutting** | **Finishing** |
@@ -747,6 +817,7 @@ The following cost and inventory data are taken from the accounting records of M
 | Direct labor cost | $70 | $150 |
 
   **Required:** Compute the total manufacturing cost assigned to Job 203. **[03]**
+
 - (c) Would you expect substantially different amounts of overhead cost to be assigned to some jobs if the company used a plant wide-overhead rate based on direct labor-hours, rather than using departmental rates? Explain. No computations are necessary. **[03]**
 - (d) Hellman Corporation uses job order costing and has two production departments, M and A. Budgeted manufacturing costs for 2022 were as follows:
 
@@ -767,9 +838,11 @@ The following cost and inventory data are taken from the accounting records of M
 | &nbsp;&nbsp;**Total** | **20,000** |
 
   Hellman applied factory overhead to production orders on the basis of direct labor cost, using departmental rate predetermined at the beginning of the year on the basis of annual budget.
+
   **Requirement:** Determine the manufacturing cost associated with job 432 of 2022. **[05]**
 
 ### Question 6
+
 - (a) What is overhead? How do you classify overhead function wise? Cite example. **[04]**
 - (b) Distinguish between cost allocation and cost apportionment. **[02]**
 - (c) A manufacturing company has two production departments and three service departments. Overheads allocated for a period to these departments are as follows:
@@ -790,11 +863,14 @@ The following cost and inventory data are taken from the accounting records of M
 | C | 30% | 30% | 30% | 10% | - |
 
   **Required:** You are required to show the total overheads chargeable to the two production departments by using:
+
   - i. Repeated distribution method, and
   - ii. Simultaneous equation method. **[09]**
 
 ### Question 7
+
 Write short notes on the following: **[15]**
+
 - (a) Bin card and Stores Ledger.
 - (b) Cost centre and cost unit.
 - (c) Sunk cost and opportunity cost.
@@ -802,15 +878,19 @@ Write short notes on the following: **[15]**
 - (e) Comprehensive income statement.
 
 ---
+
 ## 2021 Final Examination
+
 **Tracking Ref:** ACC 310 | BBA 6th Semester 2021
 
 ### Question 1
+
 - (a) Define cost accounting. Explain the relationship between cost accounting and financial accounting. **[05]**
 - (b) The limitations of financial accounting lead to the origin and development of cost accounting- Explain. **[05]**
 - (c) What are the different methods of costing? Explain each of them in brief with examples of enterprises to which it is applicable. **[05]**
 
 ### Question 2
+
 - (a) J. Martin employed by the Beach City Canning Company, submitted the following labour data for the first week of June:
 
 | **Days** | **Monday** | **Tuesday** | **Wednesday** | **Thursday** | **Friday** |
@@ -819,6 +899,7 @@ Write short notes on the following: **[15]**
 | Hours | 8 | 8 | 8 | 8 | 8 |
 
   **Requirement:** Prepare a schedule showing Martin's weekly earnings, the effective hourly rate, and the labour cost per unit, assuming a 100 percent bonus plan with a base wage of $15 per hour and a standard production rate of 30 units per hour. (Round off the bonus percentage to two decimal places) **[04]**
+
 - (b) Standard production for an employee in the Assembly Department is 20 units per hour in an 8-hour day. The hourly wage rate is $10.
   **Requirement:** Compute the employee's earnings under each of the following conditions (carrying all computations to three decimal places):
   - i. If an incentive plan is used, with the worker receiving 80% of the time saved each day, and record indicate:
@@ -839,6 +920,7 @@ Write short notes on the following: **[15]**
 | Wednesday | 175 | 8 |
 
   **[06]**
+
 - (c) Calculate the earnings payable to a worker from the following information:
 
 | **Days** | **Saturday** | **Sunday** | **Monday** | **Tuesday** | **Wednesday** | **Thursday** |
@@ -848,6 +930,7 @@ Write short notes on the following: **[15]**
   Normal working hours per day is 8 hours. Normal rate per hour is $15. Overtime rate up to 9 hours a day at single rate and over 9 hours in a day at double rate or up to 48 hours in a week at single rate and over 48 hours in a week at double rate whichever is beneficial to a worker. **[05]**
 
 ### Question 3
+
 - (a) Moody Corporation uses a Job order costing system with a plant-wide overhead rate based on machine-hours. At the beginning of the year, the company made the following estimates:
 
 | **Particulars** | **Amount ($)** |
@@ -857,6 +940,7 @@ Write short notes on the following: **[15]**
 | Variable manufacturing overhead cost per machine hour | 3.00 |
 
   **Requirements:**
+
   - i. Compute the pre-determined overhead rate.
   - ii. During the year Job 400 was started and completed. The following information was available with respect to this Job: Direct Material $450, Direct Labor Cost $210, Machine-hours Used 40. Compute the total manufacturing cost assigned to job 400.
   - iii. During the year, the company worked a total of 146,000 machine-hours on all jobs and incurred actual manufacturing overhead costs $1,400,000. What was the amount of under applied and over applied overhead for the year? If this amount were closed out entirely to cost of goods sold, would the journal entry increase or decrease the operating income? **[07]**
@@ -869,7 +953,9 @@ Write short notes on the following: **[15]**
 | 9/22 Issued | 2,000 | | |
 
   Factory overhead is applied at the rate of $7.50 per direct labor hour.
+
   **Requirements:**
+
   - i. Enter the appropriate information on a Job order cost sheet.
   - ii. Determine the sales price of the job, assuming that it was contracted with a markup of 40% of cost. **[04]**
 - (c) Hellman Corporation uses job order costing and has two production departments, M and A. Budgeted manufacturing costs for 2022 were as follows:
@@ -891,9 +977,11 @@ Write short notes on the following: **[15]**
 | &nbsp;&nbsp;**Total** | **20,000** |
 
   Hellman applied factory overhead to production orders on the basis of direct labor cost, using departmental rate predetermined at the beginning of the year on the basis of annual budget.
+
   **Requirement:** Determine the manufacturing cost associated with job 432 of 2022. **[04]**
 
 ### Question 4
+
 The following information has been taken from the records of Niba Company:
 
 | **Inventories** | **January 1 ($)** | **December 31 ($)** |
@@ -919,11 +1007,13 @@ The following information has been taken from the records of Niba Company:
 | Administrative Expenses | 20,000 |
 
 **Requirements:**
+
 - (a) Prepare a statement of goods manufactured.
 - (b) Prepare a statement of goods sold.
 - (c) Prepare a statement of comprehensive income. **[15]**
 
 ### Question 5
+
 - (a) National Company is divided into four departments: A, B, and C are production departments and D is service departments. The expenses for a period are as follows:
 
 | **Particulars** | **Amount ($)** | **Particulars** | **Amount ($)** |
@@ -947,6 +1037,7 @@ The following information has been taken from the records of Niba Company:
 | Running hours | 3,000 | 2,000 | 1,000 | - |
 
   **Requirements:**
+
   - i. Apportion the expenses among the various departments by the most equitable method.
   - ii. Re-apportion the costs of service department to the production departments based on 6:4:3.
   - iii. Ascertain the rates per hour for the production department. **[08]**
@@ -968,6 +1059,7 @@ The following information has been taken from the records of Niba Company:
   **Required:** Show how the expense of the two service departments are to be charged to the production departments under 'simultaneous equation' method. **[07]**
 
 ### Question 6
+
 - (a) The following direct costs were incurred on Job No. 2390 of ABC Company:
 
 | **Particulars** | **Details** |
@@ -985,6 +1077,7 @@ The following information has been taken from the records of Niba Company:
 | &nbsp;&nbsp;Estimated at | $20,000 for 10,000 normal working hours. |
 
   **Requirement:** Calculate the cost of Job No. 2390 and the price to give profit of 25% on selling price. **[09]**
+
 - (b) Component 89-X is made entirely in cost center 75. Material cost is $0.06 per component and each component takes 10 minutes to produce. The machine operator is paid $0.72 per hour and the machine hour rate is $1.50. The setting up of the machine to produce component 89-X takes 2 hours 20 minutes.
   *On the basis of this information, prepare cost sheet showing the production and setting up cost, both in total and per component, assuming a batch:*
   - i. 10 components
@@ -992,7 +1085,9 @@ The following information has been taken from the records of Niba Company:
   - iii. 1,000 components is produced. **[06]**
 
 ### Question 7
+
 Write short notes on: **[15]**
+
 - (a) Labor turnover
 - (b) IAS—2
 - (c) Methods of absorption of overhead costs

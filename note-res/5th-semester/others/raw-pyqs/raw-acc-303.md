@@ -1,25 +1,33 @@
 # Advanced Statistical Techniques
+
 **Institution:** University of Chittagong | **Department:** Department of Accounting
+
 **Program:** BBA 5th Semester
+
 **Standard Format:** 4 Hours | 75 Marks | Answer any FIVE questions sequentially/serially.
 
 ---
+
 ## 2025 Final Examination
+
 **Tracking Ref:** ACC 303 | BBA 5th Semester 2025
 
 ### Question 1
+
 - (a) State the steps involved in a sample survey. **[04]**
 - (b) What is Sampling? Explain different types of sampling techniques. **[03]**
 - (c) Under which circumstances, stratified random sampling design is considered to be appropriate? How would you select such a sample? **[04]**
 - (d) Explain the meaning and significance of the concept of "Standard Error" in sampling. **[04]**
 
 ### Question 2
+
 - (a) Differentiate between point estimation and interval estimation. Explain the characteristics of a good Estimator. **[04]**
 - (b) What are the important points that should be considered before estimating the sample size? **[03]**
 - (c) If we want to draw a simple random sample from a population of 4000 items, how large a sample you need to draw if you desire to estimate the percent defective within 2% of the true value with 95% probability. **[04]**
 - (d) The foreman of a certain mining company has estimated the average quantity of ore extracted to be 34.6 tons per shift and the sample standard deviation to be 2.8 tons per shift, based upon a random selection of 6 shifts. Construct 95% confidence interval for the average quantity of ore extracted per shift. **[04]**
 
 ### Question 3
+
 - (a) Define an estimator and an estimate. **[02]**
 - (b) Mention the methods of finding the estimators and explain those briefly with example. **[08]**
 - (c) The length (in millimeters) of cuckoo eggs found in hedge sparrow nests can be modeled with a common distribution. Consider the following data set:
@@ -27,6 +35,7 @@
   **Required:** Find the MLEs (Maximum Likelihood Estimators) of $\alpha$ and $\beta$. **[05]**
 
 ### Question 4
+
 - (a) Write down the name of some parametric and non-parametric tests. **[03]**
 - (b) What are the assumptions of Chi-square test? **[03]**
 - (c) A public opinion poll surveyed a simple random sample of voters to establish whether there is a relationship between gender and voting preference. Respondents were classified by gender (male and female) and by voting preference (Republican, Democrat or Independent). Results are shown below.
@@ -37,22 +46,29 @@
 | Female | 250 | 300 | 50 |
 
   **Required:**
+
     - i. What is the best statistical test for analyzing the data?
+
     - ii. State the null hypothesis of the study.
+
     - iii. At 5% significance level, does the data support the null hypothesis?
+
     - iv. Interpret your results. **[09]**
 
 ### Question 5
+
 - (a) What is a stochastic disturbance term? Write down the significance of a stochastic disturbance term in regression analysis. **[05]**
 - (b) What is ordinary least squares (OLS) method? How will you estimate the regression coefficients using ordinary least squares method in a simple regression analysis? **[05]**
 - (c) Explain the properties of ordinary least squares (OLS) method. **[05]**
 
 ### Question 6
+
 - (a) What do you mean by the multi-collinearity problem in a multiple regression model? Explain different sources of multi-collinearity problem. **[05]**
 - (b) What are the practical consequences of multi-collinearity problem in regression analysis? **[05]**
 - (c) How multi-collinearity problem in a multiple regression model can be detected? Explain its remedial measures. **[05]**
 
 ### Question 7
+
 A computer output of the statistical analysis is given below:
 
 **Descriptive Statistics**
@@ -94,6 +110,7 @@ a. Predictors: (Constant), Fixed Capital, Employment
 | Total | 129639787386.200 | 19 | | | |
 
 a. Dependent Variable: GDP
+
 b. Predictors: (Constant), Fixed Capital, Employment
 
 **Coefficients$^a$**
@@ -107,20 +124,25 @@ b. Predictors: (Constant), Fixed Capital, Employment
 a. Dependent Variable: GDP
 
 **Required:**
+
 - (a) Calculate partial correlation coefficients.
 - (b) Determine 95% confidence interval for partial regression coefficients.
 - (c) Interpret above results. **[15]**
 
 ---
+
 ## 2024 Final Examination
+
 **Tracking Ref:** ACC 303 | BBA 5th Semester 2024
 
 ### Question 1
+
 - (a) What is sampling? Explain the importance of sampling in solving business problem. **[05]**
 - (b) Explain different types of sampling along with their situational suitability. **[05]**
 - (c) What is sampling error? Describe different types of sampling errors. **[05]**
 
 ### Question 2
+
 - (a) What is estimation? Distinguish between point and interval estimation. **[03]**
 - (b) Suppose the following ten values represent random observations from a normal parent population of size 500:
   2, 6, 7, 9, 5, 1, 0, 3, 5, 4.
@@ -134,12 +156,14 @@ a. Dependent Variable: GDP
     - ii. What would be the size of the sample if infinite universe is assumed? **[05]**
 
 ### Question 3
+
 - (a) The procedure of testing hypothesis requires a researcher to adopt several steps. Describe in brief all such steps. **[03]**
 - (b) A manufacturer considers his production process to be working properly if the mean length of the rods the manufactures is 8.5". The standard deviation of the rods always runs about 0.26". Suppose a sample of 64 rods is taken and this gives a mean length of rods equal to 8.6". What are the null and alternative hypotheses for this problem? Can you infer at 5% level of significance that the process is working properly? **[04]**
 - (c) A drug research experimental unit is testing two drugs newly developed to reduce blood pressure levels. The drugs are administered to two different sets of animals. In group one, 350 of 600 animals tested respond to drug one and in group two, 260 of 500 animals tested respond to drug two. The research unit wants to test whether there is a difference between the efficacy of the said two drugs at 5 per cent level of significance. How will you deal with this problem? **[04]**
 - (d) A sample of 10 is drawn randomly from a certain population. The sum of the squared deviations from the mean of the given sample is 50. Test the hypothesis that the variance of the population is 5 at 5 per cent level of significance. **[04]**
 
 ### Question 4
+
 - (a) Write down the procedure of testing hypothesis. **[03]**
 - (b) Define Chi-Square test. Write down the conditions for the application of Chi-square test. **[05]**
 - (c) A sample of 200 people with a particular disease was selected. Out of these 100 were given a drug and the others were not given any drug. The results are as follows:
@@ -151,14 +175,17 @@ a. Dependent Variable: GDP
 | **Total** | **100** | **100** | **200** |
 
 Test whether the drug is effective or not.
+
 (The table value of $\chi^2$ for 1 d.f. at 5% level of significance is 3.84) **[07]**
 
 ### Question 5
+
 - (a) What is the stochastic disturbance term? Discuss its significance in the regression analysis. **[05]**
 - (b) What is ordinary least square method? Discuss the properties of OLS estimators. **[05]**
 - (c) Mention the assumptions underlying the method of least squares in the classical linear regression model. **[05]**
 
 ### Question 6
+
 - (a) You are given the following information:
   $\hat{\beta}_1 = 24.4545$, $var(\hat{\beta}_1) = 41.1370$, and $se(\hat{\beta}_1) = 6.4138$
   $\hat{\beta}_2 = 0.5091$, $var(\hat{\beta}_2) = 0.0013$, and $se(\hat{\beta}_2) = 0.0357$
@@ -171,6 +198,7 @@ Test whether the drug is effective or not.
 - (c) How multicollinearity can be detected? **[05]**
 
 ### Question 7
+
 A computer output of the statistical analysis are given below:
 
 **Descriptive Statistics**
@@ -210,6 +238,7 @@ A computer output of the statistical analysis are given below:
 | Total | 71463.000 | 19 | | | |
 
 a. Predictors: (Constant), X1, X2
+
 b. Dependent Variable: Y
 
 **Coefficients$^a$**
@@ -221,25 +250,33 @@ b. Dependent Variable: Y
 | X2 | -.016 | .017 | -.159 | -.942 | .359 | .623 | 1.605 |
 
 Where,
+
 Y = Total Personal Consumption Expenditure
+
 X1 = Expenditure on durable goods
+
 X2 = Expenditure on nondurable goods
 
 **Requirements:**
+
 - (a) Interpret the results.
 - (b) Calculate all partial correlation coefficients. **[15]**
 
 ---
+
 ## 2023 Final Examination
+
 **Tracking Ref:** ACC 303 | BBA 5th Semester 2023
 
 ### Question 1
+
 - (a) What is sampling? Discuss different types of sampling. **[02]**
 - (b) Write down principal steps in sample survey. **[04]**
 - (c) Distinguish between Sampling and Non-sampling Errors. **[04]**
 - (d) What are the basic methods of drawing a Simple Random Sample? Describe one of them. **[05]**
 
 ### Question 2
+
 - (a) Define the following terms:
   Null Hypothesis and Alternative hypothesis, Type I Error and Type II Error, One Tailed and Two Tailed test. **[03]**
 - (b) A claim is made that a batch of bulbs has a mean life of 2800 hrs. From the past experience it is known that the SD of the life time is 100 hrs. A buyer specifies that he wants to test the claim against the alternative that the mean burning time is in fact below 2800 hrs. at 5% level of significance. A sample of size 25 is drawn and sample average is found to be 2750 hrs. Should the buyer accept the hypothesis that the mean life time of all bulbs in the population is 2800 hrs.? **[04]**
@@ -252,9 +289,11 @@ X2 = Expenditure on nondurable goods
 | SD of Salary | 68 | 74 |
 
 **[05]**
+
 - (d) The coefficient of correlation obtained from a random sample of 18 pairs of values is 0.45. Is this significant of correlation in the population? **[03]**
 
 ### Question 3
+
 - (a) Define estimation and distinguish between different types of estimation. **[03]**
 - (b) From a random sample of 50 civil service personnel, the mean age and the sample standard deviation were found to be 40 years and 4.5 years respectively. Construct a 95 percent confidence interval for the mean age of civil servants. **[04]**
 - (c) Discuss technique of testing hypothesis using confidence interval approach. **[04]**
@@ -264,6 +303,7 @@ X2 = Expenditure on nondurable goods
     Will there be a change in the size of the sample if we assume infinite population in the given case? If so, explain by how much? **[04]**
 
 ### Question 4
+
 - (a) What is Analysis of Variance? Mention assumptions involved in it. **[03]**
 - (b) The following table gives the retail prices of a commodity in some shops selected in three big cities:
 
@@ -274,6 +314,7 @@ X2 = Expenditure on nondurable goods
 | C | 19 | 16 | 27 | 31 |
 
 Carry out the analysis of variance to find out whether there is a significant difference in the price charged in these cities. **[06]**
+
 - (c) Two research workers classified some people in income groups on the basis of sampling studies. Their results are as follows:
 
 | **Investigators** | **Poor** | **Middle** | **Rich** | **Total** |
@@ -285,6 +326,7 @@ Carry out the analysis of variance to find out whether there is a significant di
 Show that the sampling technique of at least one research worker is defective. **[06]**
 
 ### Question 5
+
 You are given the Weekly Consumption Expenditure (Y) and the Income (X) of a sample of 10 families:
 
 | **X** | 8 | 10 | 12 | 14 | 16 | 18 | 20 | 22 |
@@ -292,18 +334,22 @@ You are given the Weekly Consumption Expenditure (Y) and the Income (X) of a sam
 | **Y** | 5 | 8 | 9 | 8 | 11 | 12 | 14 | 13 |
 
 **Requirements:**
+
 (Consider Y as the dependent variable)
+
 - (a) Estimate the parameters of this model.
 - (b) Determine the standard errors of the estimates.
 - (c) Construct 95% confidence intervals for coefficients.
 - (d) Test hypothesis for linear regression coefficient equal to 0.50. **[15]**
 
 ### Question 6
+
 - (a) What is Multicollinearity? What are its practical consequences? **[05]**
 - (b) How does one detect multicollinearity? **[05]**
 - (c) What remedial measures can be taken to alleviate the problem of multicollinearity? **[05]**
 
 ### Question 7
+
 Consider the following tables showing the computer output of three variables analysis:
 
 **Model Summary**
@@ -323,6 +369,7 @@ a. Predictors: (Constant), TFR, PGNP, FLFP
 | Total | 261636.500 | 49 | | | |
 
 a. Dependent Variable: CM
+
 b. Predictors: (Constant), TFR, PGNP, FLFP
 
 **Coefficients$^a$**
@@ -356,14 +403,18 @@ a. Dependent Variable: CM
 Where CM = Child mortality, PGNP = Per capita GNP, FLFP = Female Labor Force Participation, and TFR = Total Fertility Rate.
 
 **Required:**
+
 - (a) Calculate partial correlation coefficients $r_{23 \cdot 4}$, $r_{24 \cdot 3}$, and $r_{34 \cdot 2}$. [Consider PGNP = 2, FLFP = 3, and TFR = 4]
 - (b) Interpret Outputs. **[15]**
 
 ---
+
 ## 2021 Final Examination
+
 **Tracking Ref:** FCC 201 | BBA 3rd Semester 2021 (Applied Business Statistics)
 
 ### Question 1
+
 - (a) Give classical definition of probability. Write down the laws of probability. **[04]**
 - (b) A study showed that 75% of managers had some business education and 55% had engineering education. Further, 35% of the managers had some business education but no engineering education.
     - i. What is the probability that a manager has some business and engineering education?
@@ -378,12 +429,14 @@ Where CM = Child mortality, PGNP = Per capita GNP, FLFP = Female Labor Force Par
     - ii. Compute the variance of the number of vacant apartments each month. **[07]**
 
 ### Question 2
+
 - (a) What is sampling? Distinguish between probability sampling and non-probability sampling. **[03]**
 - (b) Define Estimation. Distinguish among different types of estimates. **[04]**
 - (c) A random sample of 200 measurements from an infinite population gave a mean value of 50 and a standard deviation of 9. Determine the 99% confidence limits for the mean value of the population. **[04]**
 - (d) What should be the size of the sample if a simple random sample from a population of 4000 items is to be drawn to estimate the percent defective within 2 percent of the true value with 95.5 per cent probability? **[04]**
 
 ### Question 3
+
 - (a) Eight coins were tossed 256 times and the following results were obtained:
 
 | **Numbers of heads** | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
@@ -391,6 +444,7 @@ Where CM = Child mortality, PGNP = Per capita GNP, FLFP = Female Labor Force Par
 | **Frequency** | 5 | 6 | 30 | 52 | 60 | 55 | 32 | 10 | 6 |
 
 Are the coins biased? Use $\chi^2$ test. **[07]**
+
 - (b) A company selects 9 salesmen at random and their sales figures for the previous month are recorded. They then undergo a course devised by a business consultant and their sales figure for the following month are compared as shown in the following table. Has the training course caused an improvement in the salesmen's ability? Use 5% level of significance.
 
 | **Salesmen** | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
@@ -401,6 +455,7 @@ Are the coins biased? Use $\chi^2$ test. **[07]**
 **[08]**
 
 ### Question 4
+
 - (a) Write down the assumptions taken for the validity of the F-test in ANOVA. **[02]**
 - (b) Set up an analysis of variance table for the following two-way design results:
   Per Acre Production Data of Wheat (in metric tons)
@@ -414,9 +469,11 @@ Are the coins biased? Use $\chi^2$ test. **[07]**
 | 4 | 8 | 7 | 4 |
 
 Also state whether variety differences are significant at 5% level. **[10]**
+
 - (c) A machine puts out 16 imperfect articles in a sample of 500. After machine is overhauled, it puts out 3 imperfect articles in a batch of 100. Has the machine improved? Test at 5% level of significance. **[03]**
 
 ### Question 5
+
 - (a) What is statistical quality control? Write down its uses. **[03]**
 - (b) Distinguish between product control and process control. **[02]**
 - (c) Track Bicycle Parts manufacturer precision ball bearings for wheel hubs, bottom brackets, head sets, and pedals. Seth Adams is responsible for quality control at Track. He has been checking the output of the 5-mm bearings used in front wheel hubs. For each of the last 10 hours, he has sampled 5 bearings, with the following results:
@@ -433,11 +490,13 @@ Also state whether variety differences are significant at 5% level. **[10]**
     - ii. Should Seth conclude that the process is in control? **[10]**
 
 ### Question 6
+
 - (a) In a certain town, male and female each from 50% of the population. It is known that 30% of the males and 7% of the females are unemployed. A research student studying the employment situation selects an unemployed person at random. What is the probability that the person so selected is (a) male (b) female? **[04]**
 - (b) Define normal distribution. What are its characteristics? Show the area under the normal curve. **[06]**
 - (c) A factory produces a mechanism which consists of three independently manufactured parts. It is known that 1% of part 1, 4% of part 2 and 3% of part 3 are defective. What is the probability that a complete mechanism is not defective? **[05]**
 
 ### Question 7
+
 - (a) Briefly state the steps of hypothesis testing? **[05]**
 - (b) What is the difference between type-1 error and type-2 error? **[03]**
 - (c) The mean production of wheat of a sample of 100 fields in 200 lbs. per acre with a standard deviation of 10 lbs. Another samples of 150 fields gives the mean of 220 lbs. with a standard deviation 12 lbs. Can the two samples be considered to have been taken from the same population whose standard deviation is 11 lbs.? Use 5% level of significance. **[05]**

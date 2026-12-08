@@ -1,22 +1,31 @@
 # Master PYQ Compilation: ACC 301 Intermediate Accounting
+
 **Institution:** University of Chittagong | **Department:** Department of Accounting
+
 **Program:** BBA 5th Semester
+
 **Standard Instructions:** Answer any FIVE questions. All parts of each question must be answered sequentially. Time: 4 Hours | Total Marks: 75
 
 --------------------------------------------------------------------------------
+
 ## Chapter 1: Cash and Receivables
+
 ### 2025 Examination - Question 1
+
 **Tracking Ref:** Course Code ACC 301 | BBA 5th Semester 2025
+
 - **(a)** Define a "compensating balance." How should a compensating balance be reported? **[03]**
 - **(b)** What is the accounts receivable turnover, and what type of information does it provide? **[02]**
 - **(c)** At the end of 2015, Sorter Company has accounts receivable of taka 900,000 and an allowance for doubtful accounts of taka 40,000. On January 16, 2016, Sorter Company determined that its receivable from Ordonez Company of taka 8,000 will not be collected, and management authorized its write-off.
 
     **Required:**
+
     - **(i)** Prepare the journal entry for Sorter Company to write off the Ordonez receivable.
     - **(ii)** What is the cash realizable value of Sorter Company's accounts receivable before the write-off of the Ordonez receivable?
     - **(iii)** What is the cash realizable value of Sorter Company's accounts receivable after the write-off of the Ordonez receivable? **[04]**
 - **(d)** Milner Family Importers sold goods to Tung Decorators for taka 30,000 on November 1, 2015, accepting Tung's taka 30,000, 6-month, 6% note. Prepare Milner's November 1 entry, December 31 annual adjusting entry, and May 1 entry for the collection of the note and interest. **[03]**
 - **(e)** Presented below is information from Lopez Computers Incorporated.
+
     $$
 	\begin{array}{|l|l|}
 	\hline
@@ -37,40 +46,71 @@
     **Required:** Prepare the necessary journal entries for Lopez Computers. **[03]**
 
 ---
+
 ### 2024 Examination - Question 1
+
 **Tracking Ref:** Course Code ACC 301 | BBA 5th Semester 2024
+
 - **(a)** Indicate three reasons why a company might sell its receivables to another company. **[02]**
 - **(b)** What is the accounts receivable turnover, and what type of information does it provide? **[02]**
 - **(c)** Restin plc uses the gross method to record sales made on credit. On June 1, 2019, it made sales of $50,000 with terms 3/15, n/45. On June 12, 2019, Restin received full payment for the June 1 sale. Prepare the required journal entries for Restin plc.
     Assuming Restin plc uses the net method to account for cash discounts. Prepare the required journal entries for Restin plc. **[03]**
 - **(d)** Milner Family Importers sold goods to Tung Decorators for $30,000 on November 1, 2019, accepting Tung's $30,000, 6-month, 6% note. Prepare Milner's November 1 entry, December 31 annual adjusting entry, and May 1, 2020, entry for the collection of the note and interest. **[03]**
 - **(e)** Presented below is information related to Sanford SA.
+
     $$
+
+
 \begin{array}{|l|l|}
+
 \hline
+
 \text{July 1} & \text{Sanford SA sold to Legler Co. merchandise having a sales price of } \\
+
 & \text{\$10,000 with terms 2/10, net/60. Sanford records its sales and receivables net.} \\
+
 \hline
+
 \text{July 5} & \text{Accounts receivable of \$12,000 (gross) are factored with Rothchild Credit} \\
+
 & \text{Corp. without guarantee at a financing charge of 9\%. Cash is received for} \\
+
 & \text{the proceeds; collections are handled by the finance company.} \\
+
 & \text{(These accounts were all past the discount period.)} \\
+
 \hline
+
 \text{July 9} & \text{Specific accounts receivable of \$9,000 (gross) are pledged to Rather Credit} \\
+
 & \text{Corp. as security for a loan of \$6,000 at a finance charge of 6\% of the amount} \\
+
 & \text{of the loan. The finance company will make the collections.} \\
+
 & \text{(All the accounts receivable are past the discount period.)} \\
+
 \hline
+
 \text{Dec 29} & \text{Legler Co. notifies Sanford that it is bankrupt and will pay only 10\% of its} \\
+
 & \text{account. Give the entry to write off the uncollectible balance using the} \\
+
 & \text{allowance method. (Note: First record the increase in the receivable on} \\
+
 & \text{July 11 when the discount period passed.)} \\
+
 \hline
+
 \text{Dec 31} & \text{Sanford conducts an individual assessment of a note receivable with a} \\
+
 & \text{carrying value of \$350,000. Sanford determines the present value of the} \\
+
 & \text{note is \$275,000.} \\
+
 \hline
+
 \end{array}
+
 $$
 
     **Instructions:** Prepare all necessary entries in general journal form for Sanford SA. **[05]**

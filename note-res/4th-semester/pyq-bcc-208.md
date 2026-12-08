@@ -65,6 +65,7 @@
   |Gen Alpha||
 
   What are the generational differences in entrepreneurial activity? Which generation group are you in? Do you think your generation has a better opportunity to become entrepreneurs than the generations of the pre-internet world?
+
 - **(c)** What are the components of a university-based entrepreneurship ecosystem? Are you studying in an entrepreneurial university? Explain your answer. **\[03]**
 
 ### 2022 Examination - Question 3
