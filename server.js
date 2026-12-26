@@ -57,28 +57,6 @@ function isIgnored(name, fullPath = '') {
   return false;
 }
 
-// Recursively find markdown files in target directory
-function scanMarkdownFiles(dirPath, relativeBase = '') {
-  const results = [];
-  try {
-    if (!fs.existsSync(dirPath)) return results;
-    const entries = fs.readdirSync(dirPath, { withFileTypes: true });
-    for (const entry of entries) {
-      const fullPath = path.join(dirPath, entry.name);
-      if (isIgnored(entry.name, fullPath)) continue;
-      const relPath = relativeBase ? `${relativeBase}/${entry.name}` : entry.name;
-      if (entry.isDirectory()) {
-        results.push(...scanMarkdownFiles(fullPath, relPath));
-      } else if (entry.name.endsWith('.md')) {
-        results.push(relPath);
-      }
-    }
-  } catch (err) {
-    console.error('Error scanning markdown files:', err);
-  }
-  return results;
-}
-
 function isSolutionPath(p = '') {
   const norm = String(p).replace(/\\/g, '/').replace(/^\/+|\/+$/g, '');
   if (!norm) return false;

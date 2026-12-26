@@ -111,7 +111,7 @@
         if (codeBlocksMap && codeBlocksMap.size > 0) {
           for (const [codeToken, codeContent] of codeBlocksMap.entries()) {
             if (innerMarkdown.includes(codeToken)) {
-              innerMarkdown = innerMarkdown.replaceAll(codeToken, codeContent);
+              innerMarkdown = innerMarkdown.replaceAll(codeToken, () => codeContent);
             }
           }
         }

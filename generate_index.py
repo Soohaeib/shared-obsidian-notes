@@ -403,8 +403,8 @@ except Exception as e:
     print(f"Notice: Vault health check skipped ({e})")
 
 # Generate Node Data for the Graph Physics Engine
-# Preferred display order: ai-comprehension, 5th-semester, 4th-semester
-preferred_order = {'ai-comprehension': 1, '5th-semester': 2, '4th-semester': 3}
+# Preferred display order for semester sections
+preferred_order = {'4th-semester': 1, '5th-semester': 2, '6th-semester': 3}
 entries.sort(key=lambda e: preferred_order.get(e[0], 99))
 
 nodes_data = [{"id": "root", "label": "Shared Vault", "url": None, "isRoot": True, "moons": 0, "status": "normal"}]

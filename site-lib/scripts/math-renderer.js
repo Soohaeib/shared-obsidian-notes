@@ -315,9 +315,7 @@
 
           let formatted = cell.content;
           formatted = formatted.replace(/\\textbf\{([^{}]+)\}/g, '<strong>$1</strong>');
-          formatted = formatted.replace(/\\textbf\{([^{}]+)\}/g, '<strong>$1</strong>');
           formatted = formatted.replace(/\\mathbf\{([^{}]+)\}/g, '<strong>$1</strong>');
-          formatted = formatted.replace(/\\text\{([^{}]+)\}/g, '$1');
           formatted = formatted.replace(/\\text\{([^{}]+)\}/g, '$1');
           formatted = formatted.replace(/\\qquad/g, '&emsp;&emsp;');
           formatted = formatted.replace(/\\quad/g, '&emsp;');
@@ -576,12 +574,32 @@
 
       const startTime = (typeof performance !== 'undefined' && performance.now) ? performance.now() : 0;
 
-      // 1. ISOLATE CODE BLOCKS (Protects fenced and inline code from math parsing)
-      text = text.replace(/(^|\n)([ \t]*)```([\s\S]+?)\n[ \t]*```/g, (match) => {
-        const token = `@@CODE_BLOCK_${++this.codeTokenIdx}@@`;
-        this.currentCodeMap.set(token, match);
-        return token;
-      });
+      // 1. ISOLATE CODE BLOCKS (Protects backtick/tilde fenced blocks including empty ones and inline code from math parsing)
+      {
+        const lines = text.split('\n');
+        const shielded = [];
+        let i = 0;
+        while (i < lines.length) {
+          const open = lines[i].replace(/\r$/, '').match(/^([ \t]*)(`{3,}|~{3,})(.*)$/);
+          if (open) {
+            const fenceChar = open[2][0];
+            const minLen = open[2].length;
+            const block = [lines[i++]];
+            const closeRe = new RegExp(`^[ \\t]*${fenceChar}{${minLen},}[ \\t]*$`);
+            while (i < lines.length) {
+              const cur = lines[i++];
+              block.push(cur);
+              if (closeRe.test(cur.replace(/\r$/, ''))) break;
+            }
+            const token = `@@CODE_BLOCK_${++this.codeTokenIdx}@@`;
+            this.currentCodeMap.set(token, block.join('\n'));
+            shielded.push(token);
+          } else {
+            shielded.push(lines[i++]);
+          }
+        }
+        text = shielded.join('\n');
+      }
       text = text.replace(/`([^`\n]+)`/g, (match) => {
         const token = `@@CODE_INLINE_${++this.codeTokenIdx}@@`;
         this.currentCodeMap.set(token, match);

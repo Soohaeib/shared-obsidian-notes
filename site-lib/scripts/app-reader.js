@@ -695,7 +695,7 @@
         targetNote = targetNote.replace(/^note-res\//i, '');
 
         // Check if hash targets another workspace folder
-        const allKnownFolders = ['ai-comprehension', '5th-semester', '4th-semester'];
+        const allKnownFolders = ['5th-semester', '4th-semester'];
         if (Array.isArray(this.manifest)) {
           this.manifest.forEach(i => { if (i.planetSlug && !allKnownFolders.includes(i.planetSlug)) allKnownFolders.push(i.planetSlug); });
         }
@@ -979,6 +979,44 @@
     }
 
     preprocessObsidianMarkdown(text) {
+      if (window.ObsidianMathRenderer) window.ObsidianMathRenderer.reset();
+      if (window.ObsidianCallouts) window.ObsidianCallouts.reset();
+      if (window.ObsidianWikiLinks) window.ObsidianWikiLinks.reset();
+
+      // Isolate fenced code blocks (``` or ~~~, including empty fences) and inline code before any Markdown/math mutations
+      const codeBlocksMap = new Map();
+      let codeBlockIdx = 0;
+      {
+        const lines = text.split('\n');
+        const shielded = [];
+        let i = 0;
+        while (i < lines.length) {
+          const open = lines[i].replace(/\r$/, '').match(/^([ \t]*)(`{3,}|~{3,})(.*)$/);
+          if (open) {
+            const fenceChar = open[2][0];
+            const minLen = open[2].length;
+            const block = [lines[i++]];
+            const closeRe = new RegExp(`^[ \\t]*${fenceChar}{${minLen},}[ \\t]*$`);
+            while (i < lines.length) {
+              const cur = lines[i++];
+              block.push(cur);
+              if (closeRe.test(cur.replace(/\r$/, ''))) break;
+            }
+            const token = `@@OBS_FENCED_BLOCK_${codeBlockIdx++}@@`;
+            codeBlocksMap.set(token, block.join('\n'));
+            shielded.push(token);
+          } else {
+            shielded.push(lines[i++]);
+          }
+        }
+        text = shielded.join('\n');
+      }
+      text = text.replace(/`[^`\n\r]+`/g, (match) => {
+        const token = `@@OBS_INLINE_CODE_${codeBlockIdx++}@@`;
+        codeBlocksMap.set(token, match);
+        return token;
+      });
+
       if (window.ObsidianCallouts) text = window.ObsidianCallouts.autoHealCallouts(text);
 
       // Heal list items that have attached unindented blockquotes and sub-items (e.g. - (c) followed by > quote and - i. sublist)
@@ -998,24 +1036,6 @@
       // Ensure markdown tables have a preceding newline if attached to paragraphs (both regular and callout lines)
       text = text.replace(/([^\n\r])\r?\n([ \t]*\|[^\n\r]+\|\r?\n[ \t]*\|[\s\-:|]+\|)/g, '$1\n\n$2');
       text = text.replace(/([^\n\r])\r?\n(>[ \t]*\|[^\n\r]+\|\r?\n>[ \t]*\|[\s\-:|]+\|)/g, '$1\n\n$2');
-
-      if (window.ObsidianMathRenderer) window.ObsidianMathRenderer.reset();
-      if (window.ObsidianCallouts) window.ObsidianCallouts.reset();
-      if (window.ObsidianWikiLinks) window.ObsidianWikiLinks.reset();
-
-      const codeBlocksMap = new Map();
-      let codeBlockIdx = 0;
-      text = text.replace(/```[\s\S]*?```/g, (match) => {
-        const token = `@@OBS_FENCED_BLOCK_${codeBlockIdx++}@@`;
-        codeBlocksMap.set(token, match);
-        return token;
-      });
-
-      text = text.replace(/`[^`\n\r]+`/g, (match) => {
-        const token = `@@OBS_INLINE_CODE_${codeBlockIdx++}@@`;
-        codeBlocksMap.set(token, match);
-        return token;
-      });
 
       text = text.replace(/%%[\s\S]*?%%/g, '');
 
@@ -1040,7 +1060,7 @@
       }
 
       for (const [token, codeContent] of codeBlocksMap.entries()) {
-        text = text.replaceAll(token, codeContent);
+        text = text.replaceAll(token, () => codeContent);
       }
 
       return text;
@@ -2090,7 +2110,7 @@
       decoded = decoded.replace(/^note-res\//i, '');
 
       const parts = decoded.split('/');
-      const allKnownFolders = ['ai-comprehension', '5th-semester', '4th-semester'];
+      const allKnownFolders = ['5th-semester', '4th-semester'];
       if (Array.isArray(this.manifest)) {
         this.manifest.forEach(i => { if (i.planetSlug && !allKnownFolders.includes(i.planetSlug)) allKnownFolders.push(i.planetSlug); });
       }

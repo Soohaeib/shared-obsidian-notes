@@ -87,55 +87,21 @@
       return clean;
     }
 
-    /**
-     * Renders any LaTeX math expressions ($...$ or $$...$$) present in diagram SVG labels.
-     */
-    renderDiagramMath(container) {
-      if (!container || typeof window === 'undefined') return;
-      const katex = window.katex;
-      if (!katex || typeof katex.renderToString !== 'function') return;
+    applySvgSizing(svgEl) {
+      if (!svgEl) return;
+      svgEl.style.display = 'block';
+      svgEl.style.margin = '0 auto';
+      svgEl.style.maxWidth = '100%';
+      svgEl.style.maxHeight = '55vh';
+      svgEl.style.width = '100%';
+      svgEl.style.height = 'auto';
+      svgEl.style.objectFit = 'contain';
+      svgEl.removeAttribute('height');
 
-      const targetElements = container.querySelectorAll('.nodeLabel, .edgeLabel, .label, text, span');
-      targetElements.forEach(el => {
-        if (el.children && el.children.length > 0 && Array.from(el.children).some(c => c.classList && c.classList.contains('katex'))) {
-          return;
-        }
-        const raw = el.innerHTML;
-        if (!raw || !raw.includes('$')) return;
-
-        let updated = raw;
-        // Display math $$...$$
-        updated = updated.replace(/(?<!\\)\$\$([\s\S]+?)(?<!\\)\$\$/g, (match, formula) => {
-          try {
-            const clean = formula.trim().replace(/^[ \t]*>+[ \t]*/gm, '');
-            return katex.renderToString(clean, {
-              displayMode: false,
-              throwOnError: false,
-              macros: window.ObsidianMathRenderer?.katexMacros || {}
-            });
-          } catch (e) {
-            return match;
-          }
-        });
-
-        // Inline math $...$
-        updated = updated.replace(/(?<!\\|\$)\$(?!\s)((?:\\.|[^$\\\n])+?)(?<!\s)\$/g, (match, formula) => {
-          try {
-            const clean = formula.trim();
-            return katex.renderToString(clean, {
-              displayMode: false,
-              throwOnError: false,
-              macros: window.ObsidianMathRenderer?.katexMacros || {}
-            });
-          } catch (e) {
-            return match;
-          }
-        });
-
-        if (updated !== raw) {
-          el.innerHTML = updated;
-        }
-      });
+      if (svgEl.viewBox && svgEl.viewBox.baseVal && svgEl.viewBox.baseVal.height > 0) {
+        const vb = svgEl.viewBox.baseVal;
+        svgEl.style.aspectRatio = `${vb.width} / ${vb.height}`;
+      }
     }
 
     initializeMermaid(mermaid, isDark = true) {
@@ -254,7 +220,7 @@
 
     isMermaidCodeElement(codeEl) {
       const cls = (codeEl.className || '').toLowerCase();
-      if (cls.includes('mermaid') || cls.includes('mindmap') || cls.includes('markmap')) {
+      if (cls.includes('mermaid') || cls.includes('mindmap')) {
         return true;
       }
       return false;
@@ -435,24 +401,9 @@
           
           const viewportContainer = container.querySelector('.mermaid-viewport-container');
           viewportContainer.innerHTML = this.sanitizeSvg(svg);
-          this.renderDiagramMath(viewportContainer);
-          
-          const svgEl = viewportContainer.querySelector('svg');
-          if (svgEl) {
-            svgEl.style.display = 'block';
-            svgEl.style.margin = '0 auto';
-            svgEl.style.maxWidth = '100%';
-            svgEl.style.maxHeight = '55vh';
-            svgEl.style.width = '100%';
-            svgEl.style.height = 'auto';
-            svgEl.style.objectFit = 'contain';
-            svgEl.removeAttribute('height');
 
-            if (svgEl.viewBox && svgEl.viewBox.baseVal && svgEl.viewBox.baseVal.height > 0) {
-              const vb = svgEl.viewBox.baseVal;
-              svgEl.style.aspectRatio = `${vb.width} / ${vb.height}`;
-            }
-          }
+          const svgEl = viewportContainer.querySelector('svg');
+          this.applySvgSizing(svgEl);
           this.attachCardInteractions(container, rawCode);
         } catch (err) {
           // If Mermaid fails, it injects a syntax error SVG itself. 
@@ -498,21 +449,7 @@
           viewportContainer.innerHTML = this.sanitizeSvg(svg);
 
           const svgEl = viewportContainer.querySelector('svg');
-          if (svgEl) {
-            svgEl.style.display = 'block';
-            svgEl.style.margin = '0 auto';
-            svgEl.style.maxWidth = '100%';
-            svgEl.style.maxHeight = '55vh';
-            svgEl.style.width = '100%';
-            svgEl.style.height = 'auto';
-            svgEl.style.objectFit = 'contain';
-            svgEl.removeAttribute('height');
-
-            if (svgEl.viewBox && svgEl.viewBox.baseVal && svgEl.viewBox.baseVal.height > 0) {
-              const vb = svgEl.viewBox.baseVal;
-              svgEl.style.aspectRatio = `${vb.width} / ${vb.height}`;
-            }
-          }
+          this.applySvgSizing(svgEl);
         } catch (err) {
           console.warn(`Mermaid retheme render failed for [${safeId}]:`, err);
         }

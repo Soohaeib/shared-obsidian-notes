@@ -11,7 +11,7 @@
 @import url("./theme.css?v=20260924");
 @import url("./obsidian.css?v=20260924");
 @import url("./workspace.css?v=20260924");
-@import url("./diagrams.css?v=20260924");
+@import url("./diagrams.css?v=20261226");
 @import url("./snippets.css?v=20260924");
 
 /* ==========================================================================
@@ -19,7 +19,6 @@
    ========================================================================== */
 
 /* Note Article Reading Typography */
-main:nth-of-type(1) > section:nth-of-type(1) > div#note-viewport:nth-of-type(1) > div#note-container:nth-of-type(1) > article#note-article:nth-of-type(1),
 article#note-article {
   max-width: none;
   width: 100%;
@@ -27,11 +26,6 @@ article#note-article {
   line-height: 1.65;
   font-size: inherit;
   color: var(--text-normal, #eceff4);
-}
-
-/* Exam documents: prioritize question scanning over generic note density. */
-article#note-article:has(h3) {
-  max-width: 920px;
 }
 
 article#note-article h1 {
@@ -82,7 +76,7 @@ article#note-article h3 + ol > li:hover {
 }
 
 @media print {
-  article#note-article:has(h3) {
+  article#note-article {
     max-width: none;
     color: #111;
   }
@@ -119,8 +113,7 @@ div.math-block span.mord {
 }
 
 /* Headings within note article */
-article#note-article h4[id*="future-value"],
-article#note-article > h4:nth-of-type(19) {
+article#note-article h4 {
   margin-top: 1.4em;
   margin-bottom: 0.45em;
   color: var(--h4-color, var(--frost1, #88c0d0));
@@ -242,17 +235,8 @@ strong.question-label.label-requirements {
   border: 1px solid rgba(180, 142, 173, 0.3);
 }
 
-/* Selected Element Direct Specificity Override */
-main:nth-of-type(1) > section:nth-of-type(1) > div#note-viewport:nth-of-type(1) > div#note-container:nth-of-type(1) > article#note-article:nth-of-type(1) > ul:nth-of-type(10) > li:nth-of-type(4),
-main:nth-of-type(1) > section:nth-of-type(1) > div#note-viewport:nth-of-type(1) > div#note-container:nth-of-type(1) > article#note-article:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(3) > p:nth-of-type(2) > strong:nth-of-type(1),
 article#note-article ul > li > p > strong.question-label {
   margin-top: 0.35em;
-  margin-bottom: 0.35em;
-}
-
-main:nth-of-type(1) > section:nth-of-type(1) > div#note-viewport:nth-of-type(1) > div#note-container:nth-of-type(1) > article#note-article:nth-of-type(1) > ul:nth-of-type(10) > li:nth-of-type(4) > p:not(:first-of-type) {
-  display: block;
-  margin-top: 0.55em;
   margin-bottom: 0.35em;
 }
 
@@ -389,14 +373,8 @@ span.math-engine-fallback code.math-inline-fallback {
   border-color: rgba(0, 0, 0, 0.1);
 }
 
-/* ==========================================================================
-   Focus Mode: Targeted UI Selectors & Heading Math Display
-   ========================================================================== */
-
-/* CSS selector 1: Targeted element inside h2 heading-2 (callout-content) */
-main:nth-of-type(1) > section:nth-of-type(1) > div#note-viewport:nth-of-type(1) > div#note-container:nth-of-type(1) > article#note-article:nth-of-type(1) > h2#heading-2:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(2),
-article#note-article h2 > div.callout > div.callout-content,
-article#note-article h2 > div > div:nth-of-type(2) {
+/* Callout layout inside headings */
+article#note-article h2 > div.callout > div.callout-content {
   font-size: 0.95rem !important;
   font-weight: 400 !important;
   line-height: 1.65 !important;
@@ -407,7 +385,6 @@ article#note-article h2 > div > div:nth-of-type(2) {
   text-transform: none !important;
 }
 
-main:nth-of-type(1) > section:nth-of-type(1) > div#note-viewport:nth-of-type(1) > div#note-container:nth-of-type(1) > article#note-article:nth-of-type(1) > h2#heading-2:nth-of-type(4) > div:nth-of-type(1),
 article#note-article h2 > div.callout {
   font-size: 0.95rem !important;
   font-weight: 400 !important;
@@ -455,8 +432,7 @@ article#note-article h2 > div.callout {
   line-height: 1.65 !important;
 }
 
-/* CSS selector 2: Note viewport container */
-main:nth-of-type(1) > section:nth-of-type(1) > div#note-viewport:nth-of-type(1),
+/* Note viewport container */
 div#note-viewport {
   position: relative !important;
   overflow-y: auto !important;
