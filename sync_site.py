@@ -471,7 +471,7 @@ def sync_vault():
     # Pass 3: Automatically invoke generate_index.py to rebuild landing page and viewers
     gen_script = os.path.join(source_dir, 'generate_index.py')
     if os.path.exists(gen_script):
-        print("[*] Pass 3: Generating folder viewers and BBA Study library home page...")
+        print("[*] Pass 3: Generating folder viewers and cosmic landing page...")
         import subprocess
         try:
             subprocess.run([sys.executable, gen_script], check=True)

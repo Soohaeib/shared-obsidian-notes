@@ -1,6 +1,6 @@
-# BBA Study — Public Course Reference Library
+# 🌌 Shared Obsidian Notes & Digital Garden Workspace
 
-A responsive public library for BBA syllabi, syllabus maps, and past-year questions, generated from the local `BBA Study` Obsidian vault. The home page provides direct semester and reference-index links; each semester opens in the Obsidian-style reader, with search, note links, and responsive side panels.
+A high-performance, platform-independent interactive digital garden and publishing workspace tailored for personal knowledge management (PKM), course notes, mathematical study guides, and visual diagrams. Built to work seamlessly with Obsidian vaults across Windows, macOS, and Linux.
 
 ---
 
@@ -34,7 +34,7 @@ A responsive public library for BBA syllabi, syllabus maps, and past-year questi
 
 ## 🌟 Overview & Architecture
 
-The public site mirrors selected, explicitly published folders from the local Obsidian vault. Its root page is a responsive course-library index, and each semester opens in a shared note reader.
+This repository acts as a published digital garden mirroring selected folders from your local Obsidian vault without any proprietary vendor lock-in.
 
 - **`BBA Study` Single Source of Truth:** Edit notes, frontmatter (`publish: true`), and wording in your local Obsidian vault (`BBA Study`). `note-res/` is a **generated mirror** populated by `sync_site.py`—do not rely on manual edits inside `note-res/`.
 - **Strict Opt-In Publishing & Solutions Blocking:** Only Markdown files explicitly tagged `publish: true` are indexed/published. `Solutions/` folders, standalone `*solution*.md` files, and `[[...solution...]]` wikilinks are blocked during sync, discovery, and linting.
@@ -56,8 +56,7 @@ The public site mirrors selected, explicitly published folders from the local Ob
 │   ├── vault-manifest.json     # Complete manifest mapping original paths to slugs
 │   ├── vault-index.json        # Index of all active notes, folders, and lookup tables
 │   ├── name-map.json           # Human-readable title mapping
-│   ├── html/landing.html       # Responsive public library home page template
-│   ├── html/viewer.html        # Shared semester folder reader template
+│   ├── html/viewer.html        # Single-page folder viewer template
 │   ├── styles/                 # Workspace styling (workspace.css, theme.css, app-custom.css)
 │   └── scripts/                # Dedicated modular runtime engines
 │       ├── app-reader.js       # Main note reader application controller

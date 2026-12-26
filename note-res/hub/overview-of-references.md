@@ -8,16 +8,9 @@ last_updated: 2026-12-26
 # BBA Study Hub — Syllabus, Maps & PYQs
 
 > [!abstract] Resource Architecture
-> - **This Site (Public):** A focused index of **Syllabi, Syllabus Maps, and Past Year Questions (PYQs)**. It does not publish persistent solution files. PYQ pages include copy and Markdown download tools for use in your own study notes.
-> - **Batch Shared Drive *(Open to All Students)*:** Instructor-provided lecture slides, handouts, textbook PDFs, and original exam scans are maintained separately from this reference site.
+> - **This Site (Public):** Intentionally minimal—publishing **Syllabi, Syllabus Maps, and Past Year Questions (PYQs)** only *(no persistent solution files)*. Use **Copy Question**, **Copy Year / Chapter**, and **Download Full `.md`** on PYQ pages to move clean LaTeX/Markdown directly into **NotebookLM** or AI study chats.
+> - **Batch Shared Drive *(Open to All Students)*:** Official course materials provided by instructors—syllabi, lecture slide decks, handouts, raw textbook PDFs, and raw exam scans. [Add Public Drive Link]
 > - **Contributor Workspace *(Private)*:** Collaborative working drafts and synthesized exam notes remain restricted to active study-group contributors inside a separate shared drive.
-
-> [!tip] How to use these references
-> 1. **Check the syllabus** to confirm the official course scope.
-> 2. **Follow the syllabus map** to plan readings and connect topics with source material.
-> 3. **Practise with chapter PYQs**, then use raw papers for full-paper exam practice.
->
-> A resource marked **Pending** has not been added to the public library yet.
 
 ---
 
