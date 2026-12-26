@@ -4,7 +4,7 @@
     "~/Documents/Obsidian Vault/BBA Study"
   ],
   "vaultExclusionPaths": [
-    
+    "Solutions"
   ],
   "excludedFolders": [
     ".git",
@@ -17,7 +17,9 @@
     "backup",
     "backups",
     "backup-directory",
-    "__pycache__"
+    "__pycache__",
+    "Solutions",
+    "solutions"
   ],
   "excludedFiles": [
     ".DS_Store",
@@ -31,7 +33,8 @@
     "^\\..*",
     ".*\\.bak$",
     ".*\\.tmp$",
-    ".*~$"
+    ".*~$",
+    "(?i).*solution.*\\.md$"
   ],
   "lockedSections": {
   }

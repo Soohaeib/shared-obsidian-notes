@@ -42,14 +42,21 @@
       text = text.replace(/^([ \t]{4,})([*+-]|\d+[\.\)]|[a-zA-Z][\.\)]|[ivxlcdmIVXLCDM]+[\.\)])\s+/gm, '  $2 ');
       text = text.replace(/([^\n\r])\r?\n[ \t]{4,}([*+-]|\d+[\.\)]|[a-zA-Z][\.\)]|[ivxlcdmIVXLCDM]+[\.\)])\s+/g, '$1\n\n  $2 ');
 
-      // 3. Ensure list items directly attached to paragraph text start on their own list block
+      // 3. Normalize listing symbols directly beside math ($ or $$)
+      text = text.replace(/^([ \t]*>?[ \t]*)([*+-]|\d+[\.\)]|[a-zA-Z][\.\)]|[ivxlcdmIVXLCDM]+[\.\)]|\([a-zA-Z0-9ivxlcdmIVXLCDM]+\))\s*(\${1,2})(?!\$)/gm, '$1$2 $3');
+
+      // 4. Ensure list items directly attached to paragraph text start on their own list block
       text = text.replace(/([^\n\r])\r?\n([ \t]*[-*+]\s+[^\n\r]+)/g, '$1\n\n$2');
       text = text.replace(/([^\n\r])\r?\n([ \t]*\d+[\.\)]\s+[^\n\r]+)/g, '$1\n\n$2');
       text = text.replace(/([^\n\r])\r?\n([ \t]*[a-zA-Z][\.\)]\s+[^\n\r]+)/g, '$1\n\n$2');
       text = text.replace(/([^\n\r])\r?\n([ \t]*[ivxlcdmIVXLCDM]+[\.\)]\s+[^\n\r]+)/g, '$1\n\n$2');
 
-      // 4. Ensure non-list text following a list item starts on its own paragraph block
+      // 5. Ensure non-list text following a list item starts on its own paragraph block
       text = text.replace(/([ \t]*(?:[-*+]|\d+[\.\)]|[a-zA-Z][\.\)]|[ivxlcdmIVXLCDM]+[\.\)])\s+[^\n\r]+)\r?\n([^\s\-*+\d>#`~|][^\n\r]*)/g, '$1\n\n$2');
+
+      // 6. Ensure markdown tables have clean blank lines before and after
+      text = text.replace(/([^\n\r])\r?\n([ \t]*\|?[^\n\r|]+\|[^\n\r]+\r?\n[ \t]*\|?[\s\-:|]+\|?)/g, '$1\n\n$2');
+      text = text.replace(/(\|[^\n\r]+\|)\r?\n([^\s|#\-*+\d>])/g, '$1\n\n$2');
 
       return text;
     }

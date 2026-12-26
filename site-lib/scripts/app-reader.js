@@ -863,6 +863,7 @@
       this.activeNoteTitle = contentTitle;
       this.activeNotePath = relPath;
       this.activeNoteRawMarkdown = rawMarkdown;
+      this.activeNoteBodyMarkdown = bodyMarkdown;
       this.activeNoteOriginalName = realFileName;
 
       const rtVal = document.getElementById('reading-time-val');
@@ -888,6 +889,7 @@
       this.initInteractiveWidgets();
       this.typesetMathJax();
       this.buildTableOfContents();
+      this.enhancePyqTools(relPath, bodyMarkdown);
       this.buildBacklinks(relPath);
       
       this.updateBreadcrumbs(this.formatFolderTitle(this.currentFolder), realFileName);
@@ -1283,9 +1285,10 @@
       const stack = [root];
 
       headings.forEach((h, index) => {
-        if (!h.id) h.id = `heading-${index}-${h.innerText.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+        const headingText = (h.getAttribute('data-heading') || h.innerText || '').trim();
+        if (!h.id) h.id = `heading-${index}-${headingText.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
         const depth = parseInt(h.tagName.substring(1), 10);
-        const node = { id: h.id, text: h.innerText.trim(), depth: depth, element: h, children: [] };
+        const node = { id: h.id, text: headingText, depth: depth, element: h, children: [] };
 
         while (stack.length > 1 && stack[stack.length - 1].depth >= depth) stack.pop();
         stack[stack.length - 1].children.push(node);
@@ -2271,6 +2274,197 @@
           showPill(3500);
         });
       }
+    }
+
+    isPyqNote(relPath = '', bodyMarkdown = '') {
+      const lowPath = String(relPath || '').toLowerCase();
+      if (/(?:^|\/)(?:pyq-|raw-pyqs?\/|raw-[a-z]{2,4}-\d+)/i.test(lowPath)) {
+        return true;
+      }
+      if (!bodyMarkdown) return false;
+      const headings = this.parseRawHeadings(bodyMarkdown);
+      const hasSection = headings.some(h => h.level === 2 && /^(?:\d{4}\b|chapter\b)/i.test(h.text));
+      const hasQuestion = headings.some(h => h.level === 3 && /^(?:question\s+\d+|\d{4}(?:\s*\([^)]*\))?\s+examination\s*-\s*question\b)/i.test(h.text));
+      return hasSection && hasQuestion;
+    }
+
+    parseRawHeadings(bodyMarkdown = '') {
+      const lines = String(bodyMarkdown || '').replace(/\r\n/g, '\n').split('\n');
+      const headings = [];
+      let inFence = false;
+      let fenceChar = '';
+      let fenceLen = 0;
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        const fenceMatch = line.match(/^[ \t]*(`{3,}|~{3,})/);
+        if (fenceMatch) {
+          const marker = fenceMatch[1];
+          if (!inFence) {
+            inFence = true;
+            fenceChar = marker[0];
+            fenceLen = marker.length;
+          } else if (marker[0] === fenceChar && marker.length >= fenceLen) {
+            inFence = false;
+            fenceChar = '';
+            fenceLen = 0;
+          }
+          continue;
+        }
+        if (inFence) continue;
+
+        const m = line.match(/^(#{1,6})[ \t]+(.+?)[ \t]*$/);
+        if (m) {
+          headings.push({
+            level: m[1].length,
+            text: m[2].replace(/[ \t]+#+[ \t]*$/, '').trim(),
+            startLine: i
+          });
+        }
+      }
+
+      for (let i = 0; i < headings.length; i++) {
+        const current = headings[i];
+        let endLine = lines.length;
+        for (let j = i + 1; j < headings.length; j++) {
+          if (headings[j].level <= current.level) {
+            endLine = headings[j].startLine;
+            break;
+          }
+        }
+        current.endLine = endLine;
+      }
+
+      return headings;
+    }
+
+    sliceRawMarkdownSection(bodyMarkdown, level, occurrenceIndex) {
+      const lines = String(bodyMarkdown || '').replace(/\r\n/g, '\n').split('\n');
+      const sameLevel = this.parseRawHeadings(bodyMarkdown).filter(h => h.level === level);
+      const target = sameLevel[occurrenceIndex];
+      if (!target) return '';
+      return lines.slice(target.startLine, target.endLine).join('\n').trim();
+    }
+
+    async copyRawMarkdown(rawSlice, successLabel) {
+      if (!rawSlice) {
+        this.showToast('No raw Markdown section found to copy');
+        return false;
+      }
+      try {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          await navigator.clipboard.writeText(rawSlice);
+        } else {
+          throw new Error('Clipboard API unavailable');
+        }
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = rawSlice;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      this.showToast(successLabel || 'Copied raw Markdown');
+      return true;
+    }
+
+    enhancePyqTools(relPath, bodyMarkdown) {
+      const article = document.getElementById('note-article');
+      if (!article) return;
+
+      const rawBody = bodyMarkdown !== undefined ? bodyMarkdown : (this.activeNoteBodyMarkdown || '');
+      if (!this.isPyqNote(relPath, rawBody)) return;
+
+      // 1. Visible Download Full .md toolbar right below the inline title
+      const inlineTitle = article.querySelector('h1.inline-title');
+      if (inlineTitle && !article.querySelector('.pyq-toolbar')) {
+        const toolbar = document.createElement('div');
+        toolbar.className = 'pyq-toolbar';
+        toolbar.innerHTML = `
+          <button type="button" class="pyq-toolbar-btn" id="btn-pyq-download-full" title="Download full raw Markdown file (.md) for NotebookLM">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Download Full .md</span>
+          </button>
+          <span class="pyq-toolbar-hint">Raw Markdown &bull; Preserves LaTeX for NotebookLM</span>
+        `;
+        inlineTitle.insertAdjacentElement('afterend', toolbar);
+        toolbar.querySelector('#btn-pyq-download-full')?.addEventListener('click', () => {
+          this.downloadMarkdownFile(this.activeNoteTitle, this.activeNotePath, this.activeNoteRawMarkdown);
+        });
+      }
+
+      // 2. Pair top-level DOM headings with raw Markdown heading occurrences strictly by index
+      const allRawHeadings = this.parseRawHeadings(rawBody);
+      const attachForLevel = (level, getButtonLabel) => {
+        const rawList = allRawHeadings.filter(h => h.level === level);
+        const domList = Array.from(article.querySelectorAll(`h${level}`))
+          .filter(el => !el.closest('.callout, blockquote'));
+
+        domList.forEach((domHeading, idx) => {
+          const rawMeta = rawList[idx];
+          if (!rawMeta || domHeading.querySelector('.pyq-copy-btn')) return;
+
+          const label = getButtonLabel(rawMeta.text);
+          if (!label) return;
+
+          domHeading.classList.add('pyq-heading-with-action');
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pyq-copy-btn';
+          btn.dataset.headingLevel = String(level);
+          btn.dataset.headingIndex = String(idx);
+          btn.title = `${label} as raw Markdown (preserves LaTeX)`;
+          btn.setAttribute('aria-label', `${label} as raw Markdown`);
+          btn.innerHTML = `
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>${label}</span>
+          `;
+
+          btn.addEventListener('click', async (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const rawSlice = this.sliceRawMarkdownSection(rawBody, level, idx);
+            const ok = await this.copyRawMarkdown(rawSlice, `Copied raw Markdown (${label})`);
+            if (ok) {
+              const span = btn.querySelector('span');
+              if (span) {
+                btn.classList.add('is-copied');
+                span.textContent = 'Copied!';
+                setTimeout(() => {
+                  btn.classList.remove('is-copied');
+                  span.textContent = label;
+                }, 1600);
+              }
+            }
+          });
+
+          domHeading.appendChild(btn);
+        });
+      };
+
+      attachForLevel(2, (text) => {
+        if (/^\d{4}\b/.test(text)) return 'Copy Year';
+        if (/^chapter\b/i.test(text)) return 'Copy Chapter';
+        return null;
+      });
+
+      attachForLevel(3, (text) => {
+        if (/^(?:question\s+\d+|\d{4}(?:\s*\([^)]*\))?\s+examination\s*-\s*question\b)/i.test(text)) {
+          return 'Copy Question';
+        }
+        return null;
+      });
     }
 
     downloadMarkdownFile(title, path, rawMarkdown) {

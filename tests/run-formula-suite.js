@@ -36,8 +36,14 @@ window.eval(mathRendererCode);
 
 const mathRenderer = window.ObsidianMathRenderer;
 
-if (!mathRenderer) {
-  console.error('[FAIL] ObsidianMathRenderer failed to initialize on window object.');
+// Load callout-renderer.js
+const calloutRendererCode = fs.readFileSync(path.resolve('site-lib/scripts/callout-renderer.js'), 'utf8');
+window.eval(calloutRendererCode);
+
+const calloutRenderer = window.ObsidianCallouts;
+
+if (!mathRenderer || !calloutRenderer) {
+  console.error('[FAIL] ObsidianMathRenderer or ObsidianCallouts failed to initialize on window object.');
   process.exit(1);
 }
 
@@ -203,11 +209,6 @@ console.log('\nTest Group 4: Authentic Source Preservation');
 console.log('\nTest Group 5: Formulas in Obsidian Callouts');
 
 {
-  // Test callout renderer integration
-  const calloutRendererCode = fs.readFileSync(path.resolve('site-lib/scripts/callout-renderer.js'), 'utf8');
-  window.eval(calloutRendererCode);
-  const calloutRenderer = window.ObsidianCallouts;
-
   assert(calloutRenderer !== undefined, 'ObsidianCallouts engine initialized');
 
   const calloutDoc = `
@@ -316,6 +317,110 @@ console.log('\nTest Group 6: Render Cache & Invalidation Logic');
   cache.rendererVersion = '2026.10.12.hybrid-v2';
   const missOnVersionBump = cache.getRenderCache(notePath, hashA, false);
   assert(missOnVersionBump === null, 'Cache invalidated automatically when renderer version changes');
+}
+
+// ============================================================================
+// TEST 7: INLINE & DISPLAY MATH BESIDE LISTING SYMBOLS
+// ============================================================================
+console.log('\nTest Group 7: Math Beside Listing Symbols (*, -, +)');
+
+{
+  const listCases = [
+    { md: '* $x = 1$', desc: 'Asterisk bullet with space before inline math' },
+    { md: '*$y = 2$', desc: 'Asterisk bullet directly touching inline math' },
+    { md: '-$z = 3$', desc: 'Dash bullet directly touching inline math' },
+    { md: '- $w = 4$', desc: 'Dash bullet with space before inline math' },
+    { md: '* $$E = mc^2$$', desc: 'Asterisk bullet with display math' },
+    { md: '- $$a^2 + b^2 = c^2$$', desc: 'Dash bullet with display math' },
+    { md: '*$$F = ma$$', desc: 'Asterisk bullet directly touching display math' },
+    { md: '-$$PV_0 = 100$$', desc: 'Dash bullet directly touching display math' }
+  ];
+
+  listCases.forEach(tc => {
+    mathRenderer.reset();
+    let tokenized = mathRenderer.extractAndTokenize(tc.md);
+    let parsedHtml = marked.parse(tokenized);
+    let finalHtml = mathRenderer.restoreTokens(parsedHtml);
+
+    const container = document.createElement('div');
+    container.innerHTML = finalHtml;
+
+    const li = container.querySelector('li');
+    const hasLi = li !== null;
+    const hasMath = container.querySelector('.math-katex, .math-mathjax') !== null;
+    assert(hasLi && hasMath, `List math rendered properly: ${tc.desc}`, `HTML: ${finalHtml.trim()}`);
+  });
+}
+
+// ============================================================================
+// TEST 8: MARKDOWN TABLES IN CALLOUTS
+// ============================================================================
+console.log('\nTest Group 8: Markdown Tables Inside Callouts');
+
+{
+  const tableCalloutDoc = `
+> [!info] Probability Distribution
+> An analyst estimates the following returns:
+> | State | Prob ($P_i$) | Return ($R_i$) |
+> | :--- | :--- | :--- |
+> | Recession | 0.20 | -10% |
+> | Boom | 0.80 | +20% |
+> Calculate expected return $\\bar{R}$.
+`;
+
+  mathRenderer.reset();
+  calloutRenderer.reset();
+
+  let processed = calloutRenderer.processCallouts(tableCalloutDoc);
+  processed = mathRenderer.extractAndTokenize(processed);
+  let parsedHtml = marked.parse(processed);
+  let finalHtml = calloutRenderer.postprocessHtml(parsedHtml);
+  finalHtml = mathRenderer.restoreTokens(finalHtml);
+
+  const container = document.createElement('div');
+  container.innerHTML = finalHtml;
+
+  const tableEl = container.querySelector('.callout .callout-content table');
+  assert(tableEl !== null, 'Table inside callout renders as authentic <table>');
+
+  const thEls = container.querySelectorAll('.callout table th');
+  assert(thEls.length === 3, 'Table inside callout has all 3 header columns');
+
+  const tdMath = container.querySelectorAll('.callout table .math-katex, .callout table .math-mathjax');
+  assert(tdMath.length >= 2, 'Math formulas rendered correctly inside callout table headers/cells');
+}
+
+// ============================================================================
+// TEST 9: CALLOUT ISOLATION FROM SETEXT HEADINGS
+// ============================================================================
+console.log('\nTest Group 9: Callout Isolation from Setext Headings');
+
+{
+  const calloutWithHrDoc = `
+## Section 1
+> [!info] Important Definition
+> Text inside callout should never be swallowed by a heading.
+---
+## Section 2
+`;
+
+  mathRenderer.reset();
+  calloutRenderer.reset();
+
+  let processed = calloutRenderer.processCallouts(calloutWithHrDoc);
+  processed = mathRenderer.extractAndTokenize(processed);
+  let parsedHtml = marked.parse(processed);
+  let finalHtml = calloutRenderer.postprocessHtml(parsedHtml);
+  finalHtml = mathRenderer.restoreTokens(finalHtml);
+
+  const container = document.createElement('div');
+  container.innerHTML = finalHtml;
+
+  const headingWithCallout = container.querySelector('h1 .callout, h2 .callout, h3 .callout');
+  assert(headingWithCallout === null, 'Callout is never wrapped inside an <H1-H6> element');
+
+  const callout = container.querySelector('.callout');
+  assert(callout !== null, 'Callout is rendered independently outside heading');
 }
 
 console.log('\n============================================================');

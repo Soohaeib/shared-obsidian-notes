@@ -123,9 +123,12 @@
           innerMarkdown = window.ObsidianWikiLinks.processMarkdownFeatures(innerMarkdown);
         }
 
+        // De-indent tables that have 2+ leading spaces to avoid unintended 4-space code block conversion
+        innerMarkdown = innerMarkdown.replace(/^[ \t]{2,}(\|.*\|)/gm, '$1');
+
         // Ensure markdown tables have proper blank lines before and after so marked parses them into <table>
-        innerMarkdown = innerMarkdown.replace(/([^\n\r])\r?\n([ \t]*\|[^\n\r]+\|\r?\n[ \t]*\|[\s\-:|]+\|)/g, '$1\n\n$2');
-        innerMarkdown = innerMarkdown.replace(/(\|[^\n\r]+\|)\r?\n([^\s|#\-*+\d>][^\n\r]*)/g, '$1\n\n$2');
+        innerMarkdown = innerMarkdown.replace(/([^\n\r])\r?\n([ \t]*\|?[^\n\r|]+\|[^\n\r]+\r?\n[ \t]*\|?[\s\-:|]+\|?)/g, '$1\n\n$2');
+        innerMarkdown = innerMarkdown.replace(/(\|[^\n\r]+\|)\r?\n([^\s|])/g, '$1\n\n$2');
 
         let innerHtml = '';
         try {
@@ -154,7 +157,9 @@
           </div>
         `;
         this.currentCalloutsMap.set(token, fullCalloutHtml);
+        resultLines.push('');
         resultLines.push(token);
+        resultLines.push('');
 
         inCallout = false;
         calloutType = '';
@@ -212,6 +217,8 @@
           if (pRegex.test(html)) html = html.replace(pRegex, () => calloutHtml);
           else html = html.replaceAll(token, () => calloutHtml);
         }
+        // Clean up any heading tags that mistakenly wrapped callouts (e.g. from setext heading syntax)
+        html = html.replace(/<h([1-6])[^>]*>\s*(<div class="callout[\s\S]*?<\/div>\s*<\/div>)\s*<\/h\1>/gi, '$2');
         // Clean up any stray paragraph tags enclosing block callout divs
         html = html.replace(/<p>\s*(<div class="callout[\s\S]*?<\/div>\s*<\/div>)\s*<\/p>/gi, '$1');
       }

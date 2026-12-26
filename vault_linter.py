@@ -27,6 +27,7 @@ class VaultLinter:
         self.asset_basename_cache = {}
         self.note_stems = {}
         self.vault_lookup = {}
+        self.blocked_solution_files = []
         self.report = {
             "summary": {
                 "totalFiles": 0,
@@ -38,6 +39,20 @@ class VaultLinter:
             },
             "issues": []
         }
+
+    @staticmethod
+    def is_solution_path(path_str: str) -> bool:
+        """Returns True for any Solutions/ folder or standalone *solution*.md file."""
+        if not path_str:
+            return False
+        norm = str(path_str).replace('\\', '/').strip('/')
+        parts = [p for p in norm.split('/') if p]
+        if not parts:
+            return False
+        if any(p.lower() in ('solutions', 'solution') for p in parts[:-1]):
+            return True
+        last = parts[-1].lower()
+        return last in ('solutions', 'solution') or (last.endswith('.md') and 'solution' in last)
 
     def slugify(self, text: str, is_directory: bool = False) -> str:
         """Standard URL-safe kebab-case slugification supporting full Unicode/i18n."""
@@ -121,15 +136,25 @@ class VaultLinter:
 
         # 2. Single rapid-read pass for markdown frontmatter/metadata
         for abs_f, rel, clean_rel, f in md_files:
+            if self.is_solution_path(clean_rel):
+                self.blocked_solution_files.append(rel)
+                continue
+
             try:
                 with open(abs_f, 'r', encoding='utf-8', errors='ignore') as fh:
                     content = fh.read()
             except Exception:
                 continue
 
-            # Respect publish: false 
-            m_pub = re.search(r'^publish:\s*(false|true)', content, flags=re.MULTILINE | re.IGNORECASE)
-            if m_pub and m_pub.group(1).lower() == 'false':
+            # Strict opt-in: require explicit publish: true in YAML frontmatter
+            is_published = False
+            if content.startswith('---'):
+                fm_end = content.find('\n---', 3)
+                if fm_end != -1:
+                    fm = content[3:fm_end]
+                    if re.search(r'^\s*publish\s*:\s*(?:true|"true"|\'true\')\s*$', fm, flags=re.MULTILINE | re.IGNORECASE):
+                        is_published = True
+            if not is_published:
                 continue
 
             self.all_notes.append(rel)
@@ -365,6 +390,14 @@ class VaultLinter:
                     })
                 continue
 
+            if 'solution' in clean_target.lower():
+                file_issues.append({
+                    "file": file_path, "line": line_no, "category": "Blocked Solution", "severity": "error",
+                    "message": f"Blocked solution wikilink '[[{inner}]]' must not be published.", "snippet": f"[[{match.group(1)}]]",
+                    "suggestion": "Remove this solution wikilink in the source vault before syncing.", "autoFixed": False
+                })
+                continue
+
             if not self.is_wikilink_resolved(clean_target):
                 file_issues.append({
                     "file": file_path, "line": line_no, "category": "WikiLink", "severity": "info",
@@ -378,6 +411,14 @@ class VaultLinter:
             embed = match.group(1)
             fname = embed.split('|')[0].strip()
             clean_fname = re.sub(r'^(?:bba study|note-res|vault)/', '', fname, flags=re.IGNORECASE).strip()
+
+            if 'solution' in clean_fname.lower():
+                file_issues.append({
+                    "file": file_path, "line": line_no, "category": "Blocked Solution", "severity": "error",
+                    "message": f"Blocked solution transclusion '![[{fname}]]' must not be published.", "snippet": f"![[{embed}]]",
+                    "suggestion": "Remove this solution embed in the source vault before syncing.", "autoFixed": False
+                })
+                continue
             
             if clean_fname.lower().endswith(('.png', '.jpg', '.jpeg', '.gif', '.svg', '.webp', '.bmp', '.mp4', '.webm')):
                 if not self.is_asset_resolved(clean_fname):
@@ -494,6 +535,18 @@ class VaultLinter:
         asset_issues = self.normalize_svg_fonts()
         fixed_count += sum(1 for issue in asset_issues if issue.get('autoFixed'))
         all_issues.extend(issue for issue in asset_issues if not issue.get('autoFixed'))
+
+        for blocked_rel in sorted(set(self.blocked_solution_files)):
+            all_issues.append({
+                "file": blocked_rel,
+                "line": 1,
+                "category": "Blocked Solution",
+                "severity": "error",
+                "message": "Blocked solution file present in note-res/. Re-sync from BBA Study to prune it.",
+                "snippet": blocked_rel,
+                "suggestion": "Remove or keep Solutions files out of the published vault.",
+                "autoFixed": False
+            })
 
         for note_path in sorted(self.all_notes):
             issues = self.lint_file(note_path)

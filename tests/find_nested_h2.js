@@ -10,11 +10,47 @@ global.document = dom.window.document;
 window.katex = katex;
 window.marked = marked;
 
+const renderer = new marked.Renderer();
+renderer.heading = function(...args) {
+  let headingText = '';
+  let headingLevel = 1;
+  let headingRaw = '';
+
+  if (args[0] && typeof args[0] === 'object') {
+    headingText = args[0].text || '';
+    headingLevel = args[0].depth || 1;
+    headingRaw = args[0].raw || headingText;
+  } else {
+    headingText = typeof args[0] === 'string' ? args[0] : String(args[0] || '');
+    headingLevel = args[1] || 1;
+    headingRaw = typeof args[2] === 'string' ? args[2] : headingText;
+  }
+
+  if (/^\s*@@OBS_CALLOUT_BLOCK_\d+@@\s*$/.test(headingText) || /^\s*@@OBS_CALLOUT_BLOCK_\d+@@\s*$/.test(headingRaw)) {
+    return (headingText || headingRaw).trim();
+  }
+
+  const plainHeading = String(headingRaw || headingText || '')
+    .replace(/@@[A-Z0-9_]+@@/g, '')
+    .replace(/<[^>]+>/g, '')
+    .trim();
+
+  const slug = plainHeading
+    .toLowerCase()
+    .replace(/[^\w\s-]/g, '')
+    .replace(/\s+/g, '-')
+    .replace(/^-+|-+$/g, '') || `heading-${headingLevel}`;
+
+  const safeDataHeading = plainHeading.replace(/"/g, '&quot;');
+  return `<h${headingLevel} id="${slug}" data-heading="${safeDataHeading}">${headingText}</h${headingLevel}>`;
+};
+marked.use({ renderer });
+
 eval(fs.readFileSync('site-lib/scripts/extended-markdown-features.js', 'utf8'));
 eval(fs.readFileSync('site-lib/scripts/math-renderer.js', 'utf8'));
 eval(fs.readFileSync('site-lib/scripts/callout-renderer.js', 'utf8'));
 
-// Emulate full app-reader preprocessing & rendering
+// Full app-reader emulation using the actual files on disk
 function renderFile(rawMarkdown) {
   let text = rawMarkdown;
   if (text.startsWith('---')) {
@@ -49,6 +85,7 @@ function renderFile(rawMarkdown) {
 
   if (window.ObsidianCallouts) {
     text = window.ObsidianCallouts.processCallouts(text, codeBlocksMap);
+    text = text.replace(/(@@OBS_CALLOUT_BLOCK_\d+@@)\r?\n([ \t]*[-=*_]{2,}[ \t]*$)/gm, '$1\n\n$2');
   }
 
   if (window.ObsidianMathRenderer) {
@@ -71,10 +108,27 @@ function renderFile(rawMarkdown) {
     renderedHtml = window.ObsidianExtendedMarkdown.postprocess(renderedHtml);
   }
 
-  renderedHtml = renderedHtml.replace(/<h([1-6])([^>]*)id="([^"]*)"([^>]*)>/gi, (match, level, before, id, after) => {
+  const seenHeadingIds = new Map();
+  renderedHtml = renderedHtml.replace(/<h([1-6])([^>]*)id="([^"]*)"([^>]*)>([\s\S]*?)<\/h\1>/gi, (match, level, before, id, after, innerText) => {
     let cleanId = id.replace(/-?katex_(inline|block)_\d+/gi, '').replace(/-+$/, '').replace(/^-+/, '');
-    if (!cleanId) cleanId = `heading-${level}`;
-    return `<h${level}${before}id="${cleanId}"${after}>`;
+    if (!cleanId || cleanId === `heading-${level}`) {
+      const textOnly = innerText
+        .replace(/<annotation[\s\S]*?<\/annotation>/gi, '')
+        .replace(/<[^>]+>/g, '')
+        .trim()
+        .toLowerCase()
+        .replace(/[^\w\s-]/g, '')
+        .replace(/\s+/g, '-')
+        .replace(/^-+|-+$/g, '');
+      cleanId = textOnly ? `heading-${level}-${textOnly}` : `heading-${level}`;
+    }
+    let uniqueId = cleanId;
+    const count = seenHeadingIds.get(cleanId) || 0;
+    seenHeadingIds.set(cleanId, count + 1);
+    if (count > 0) {
+      uniqueId = `${cleanId}-${count}`;
+    }
+    return `<h${level}${before}id="${uniqueId}"${after}>${innerText}</h${level}>`;
   });
 
   return renderedHtml;
@@ -93,12 +147,11 @@ function findNotes(dir) {
 const notes = findNotes('note-res');
 console.log(`Scanning ${notes.length} notes for h2 containing div/ul...`);
 
+let badNotesCount = 0;
+let duplicateIdsCount = 0;
+
 for (const n of notes) {
   const content = fs.readFileSync(n, 'utf8');
-  // quick check: does it have at least 10 headings?
-  const headingMatches = content.match(/^## /gm);
-  if (!headingMatches || headingMatches.length < 5) continue;
-
   const html = renderFile(content);
   dom.window.document.body.innerHTML = `
     <main>
@@ -114,19 +167,27 @@ for (const n of notes) {
     </main>
   `;
 
-  // Check if any h2 contains a div or ul
-  const nestedH2 = dom.window.document.querySelectorAll('article#note-article h2 div, article#note-article h2 ul');
-  if (nestedH2.length > 0) {
-    console.log(`\n!!! FOUND NOTE WITH NESTED H2 CONTENT: ${n}`);
-    console.log(`Nested elements in h2 count: ${nestedH2.length}`);
-    const badH2 = dom.window.document.querySelectorAll('article#note-article h2');
-    badH2.forEach((h, idx) => {
-      if (h.querySelector('div, ul')) {
-        console.log(`  h2 #${idx + 1} (id="${h.id}") contains: ${h.querySelectorAll('*').length} elements. Inner snippet: ${h.innerHTML.slice(0, 200)}`);
-      }
-    });
-
-    const matchSel1 = dom.window.document.querySelector('main:nth-of-type(1) > section:nth-of-type(1) > div#note-viewport:nth-of-type(1) > div#note-container:nth-of-type(1) > article#note-article:nth-of-type(1) > h2#heading-2:nth-of-type(10) > div:nth-of-type(1) > div:nth-of-type(2) > ul:nth-of-type(12) > li:nth-of-type(2) > ul:nth-of-type(1) > li:nth-of-type(3) > p:nth-of-type(1)');
-    console.log('Matches EXACT selector 1?', matchSel1 !== null);
+  // Check if any heading contains block elements (div, ul, ol, table)
+  const nestedInHeadings = dom.window.document.querySelectorAll('article#note-article h1 div, article#note-article h2 div, article#note-article h3 div, article#note-article h1 ul, article#note-article h2 ul, article#note-article h3 ul');
+  if (nestedInHeadings.length > 0) {
+    badNotesCount++;
+    console.log(`\n!!! FOUND NOTE WITH NESTED HEADING CONTENT: ${n}`);
+    console.log(`Nested elements in headings count: ${nestedInHeadings.length}`);
   }
+
+  // Check for duplicate heading IDs
+  const headings = dom.window.document.querySelectorAll('article#note-article h1, article#note-article h2, article#note-article h3, article#note-article h4, article#note-article h5, article#note-article h6');
+  const ids = new Set();
+  headings.forEach(h => {
+    if (h.id) {
+      if (ids.has(h.id)) {
+        duplicateIdsCount++;
+        console.log(`Duplicate heading id found in ${n}: "${h.id}"`);
+      }
+      ids.add(h.id);
+    }
+  });
 }
+
+console.log(`\nScan complete! Notes with nested heading corruption: ${badNotesCount}`);
+console.log(`Duplicate heading IDs found: ${duplicateIdsCount}`);

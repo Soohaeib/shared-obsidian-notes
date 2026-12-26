@@ -79,27 +79,35 @@ function scanMarkdownFiles(dirPath, relativeBase = '') {
   return results;
 }
 
-// Dynamic Vault Discovery API
+function isSolutionPath(p = '') {
+  const norm = String(p).replace(/\\/g, '/').replace(/^\/+|\/+$/g, '');
+  if (!norm) return false;
+  const parts = norm.split('/').filter(Boolean);
+  if (parts.slice(0, -1).some(seg => seg.toLowerCase() === 'solutions' || seg.toLowerCase() === 'solution')) {
+    return true;
+  }
+  const last = parts[parts.length - 1].toLowerCase();
+  return last === 'solutions' || last === 'solution' || (last.endsWith('.md') && last.includes('solution'));
+}
+
+// Dynamic Vault Discovery API (strictly backed by site-lib/vault-manifest.json)
 app.get('/api/vault-discovery', (req, res) => {
-  const reqFolder = req.query.folder;
+  const reqFolder = req.query.folder ? String(req.query.folder).replace(/\\/g, '/').replace(/^\/+|\/+$/g, '') : '';
+  const manifestPath = path.join(__dirname, 'site-lib', 'vault-manifest.json');
   let files = [];
-  
-  if (reqFolder) {
-    // Check inside note-res first
-    const containerDirPath = path.join(__dirname, VAULT_CONTAINER, reqFolder);
-    if (fs.existsSync(containerDirPath)) {
-      files = scanMarkdownFiles(containerDirPath, `${VAULT_CONTAINER}/${reqFolder}`);
-    } else {
-      const rootDirPath = path.join(__dirname, reqFolder);
-      if (fs.existsSync(rootDirPath)) {
-        files = scanMarkdownFiles(rootDirPath, reqFolder);
+
+  if (fs.existsSync(manifestPath)) {
+    try {
+      const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf-8'));
+      if (Array.isArray(manifest)) {
+        files = manifest
+          .filter(item => item && item.type === 'file' && item.isMarkdown && item.slugPath)
+          .filter(item => !isSolutionPath(item.slugPath) && !isSolutionPath(item.originalPath || ''))
+          .filter(item => !reqFolder || item.planetSlug === reqFolder || item.slugPath.startsWith(`${reqFolder}/`))
+          .map(item => `${VAULT_CONTAINER}/${item.slugPath}`);
       }
-    }
-  } else {
-    // Return all discovered markdown files across container
-    const containerPath = path.join(__dirname, VAULT_CONTAINER);
-    if (fs.existsSync(containerPath)) {
-      files = scanMarkdownFiles(containerPath, VAULT_CONTAINER);
+    } catch (err) {
+      console.error('Error reading vault-manifest.json:', err);
     }
   }
 
@@ -134,6 +142,18 @@ app.get('/api/vault-health', (req, res) => {
     },
     issues: []
   });
+});
+
+// Block direct HTTP access to Solutions folders or standalone *solution*.md files
+app.use((req, res, next) => {
+  let decodedPath = req.path.split('?')[0];
+  try {
+    decodedPath = decodeURIComponent(decodedPath);
+  } catch (e) {}
+  if (isSolutionPath(decodedPath)) {
+    return res.status(404).send('Not Found');
+  }
+  next();
 });
 
 // Middleware for setting proper MIME types and disabling caching

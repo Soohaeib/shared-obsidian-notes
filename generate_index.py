@@ -128,22 +128,43 @@ def is_ignored_file(name):
         return True
     return False
 
+SOLUTION_FOLDER_NAMES = {'solutions', 'solution'}
+
+def is_solution_path(path_str: str) -> bool:
+    """Returns True for any Solutions/ folder or standalone *solution*.md file."""
+    if not path_str:
+        return False
+    norm = str(path_str).replace('\\', '/').strip('/')
+    parts = [p for p in norm.split('/') if p]
+    if not parts:
+        return False
+    if any(p.lower() in SOLUTION_FOLDER_NAMES for p in parts[:-1]):
+        return True
+    last = parts[-1].lower()
+    if last in SOLUTION_FOLDER_NAMES:
+        return True
+    if last.endswith('.md') and 'solution' in last:
+        return True
+    return False
+
 def is_publishable(file_path):
-    """Returns False ONLY if markdown file has publish: false in its YAML frontmatter."""
+    """Strict opt-in: returns True ONLY if markdown file has explicit publish: true in YAML frontmatter."""
     if not str(file_path).endswith('.md'):
         return True
+    if is_solution_path(str(file_path)):
+        return False
     try:
         with open(file_path, 'r', encoding='utf-8', errors='ignore') as f:
-            content = f.read(4096) # Read first 4KB for frontmatter
+            content = f.read(8192)
             if content.startswith('---'):
                 fm_end = content.find('\n---', 3)
                 if fm_end != -1:
                     frontmatter = content[3:fm_end]
-                    if re.search(r'^\s*publish\s*:\s*(?:false|"false")\s*$', frontmatter, re.IGNORECASE | re.MULTILINE):
-                        return False
+                    if re.search(r'^\s*publish\s*:\s*(?:true|"true"|\'true\')\s*$', frontmatter, re.IGNORECASE | re.MULTILINE):
+                        return True
     except Exception:
         pass
-    return True
+    return False
 
 # Scan directories inside note-res
 container_path = os.path.join(source_dir, vault_container)
@@ -212,15 +233,34 @@ if not os.path.exists(manifest_path):
 with open(manifest_path, 'r', encoding='utf-8') as f:
     raw_manifest = json.load(f)
 
-# Filter out any manifest items matching vault exclusion paths
+# Clean stale solution / obsolete path entries from name_map
+name_map = {
+    k: v for k, v in name_map.items()
+    if not is_solution_path(k) and 'non-circular-guides' not in k.lower()
+}
+
+# Filter out excluded, solution, or non-opt-in manifest items
 manifest = []
+skipped_untagged = []
 for item in raw_manifest:
     orig = item.get('originalPath', '')
     slug = item.get('slugPath', '')
     planet = item.get('planetSlug', '')
     if is_path_excluded(orig) or is_path_excluded(slug) or is_path_excluded(planet):
         continue
+    if is_solution_path(orig) or is_solution_path(slug):
+        continue
+    if item.get('type') == 'file' and item.get('isMarkdown'):
+        abs_md = os.path.join(source_dir, vault_container, *slug.split('/'))
+        if os.path.exists(abs_md) and not is_publishable(abs_md):
+            skipped_untagged.append(orig or slug)
+            continue
     manifest.append(item)
+
+if skipped_untagged:
+    print(f"[!] WARNING (generate_index.py): Skipped {len(skipped_untagged)} manifest note(s) lacking 'publish: true':")
+    for s_path in sorted(skipped_untagged):
+        print(f"    - [MISSING publish: true] {s_path}")
 
 # 2. Build Data Structures from Manifest
 all_md_files = []

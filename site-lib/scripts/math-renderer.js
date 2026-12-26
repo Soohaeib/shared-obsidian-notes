@@ -588,7 +588,27 @@
         return token;
       });
 
-      // 2. EXTRACT DISPLAY MATH ($$ ... $$)
+      // 2. NORMALIZE LISTING SYMBOLS DIRECTLY BESIDE MATH ($ or $$)
+      // Handles *$, -$, +$, 1.$, 1)$, (a)$, *$$...$$, etc. with or without space
+      text = text.replace(/^([ \t]*>?[ \t]*)([*+-]|\d+[\.\)]|[a-zA-Z][\.\)]|[ivxlcdmIVXLCDM]+[\.\)]|\([a-zA-Z0-9ivxlcdmIVXLCDM]+\))\s*(\${1,2})(?!\$)/gm, '$1$2 $3');
+
+      // 3. EXTRACT DISPLAY MATH IN LIST ITEMS (- $$...$$, * $$...$$)
+      text = text.replace(/(^|\n)([ \t]*)([*+-]|\d+[\.\)]|[a-zA-Z][\.\)]|[ivxlcdmIVXLCDM]+[\.\)]|\([a-zA-Z0-9ivxlcdmIVXLCDM]+\))[ \t]+(?<!\\)\$\$([\s\S]*?)(?<!\\)\$\$/g, (match, prefix, indent, marker, formula) => {
+        if (/^\s*$/.test(formula)) return match;
+        const token = `@@KATEX_BLOCK_${++this.mathTokenIdx}@@`;
+        this.currentBlocksMap.set(token, this.renderExpression(formula, true));
+        return `${prefix}${indent}${marker} ${token}`;
+      });
+
+      // 4. EXTRACT DISPLAY MATH INSIDE TABLE CELLS (| $$...$$ |) WITHOUT BREAKING ROW NEWLINES
+      text = text.replace(/(\|[^\n\r]*?)(?<!\\)\$\$([\s\S]*?)(?<!\\)\$\$([^\n\r]*?\|)/g, (match, before, formula, after) => {
+        if (/^\s*$/.test(formula)) return match;
+        const token = `@@KATEX_BLOCK_${++this.mathTokenIdx}@@`;
+        this.currentBlocksMap.set(token, this.renderExpression(formula, true));
+        return `${before}${token}${after}`;
+      });
+
+      // 5. EXTRACT STANDALONE DISPLAY MATH ($$ ... $$)
       text = text.replace(/(^|\n)([ \t]*)(?<!\\)\$\$([\s\S]*?)(?<!\\)\$\$/g, (match, prefix, indent, formula) => {
         if (/^\s*$/.test(formula)) return match;
         const token = `@@KATEX_BLOCK_${++this.mathTokenIdx}@@`;
@@ -596,25 +616,39 @@
         return `${prefix}\n${indent}${token}\n\n`;
       });
 
-      // 3. EXTRACT LATEX DISPLAY BLOCKS (\[ ... \])
+      // 6. EXTRACT REMAINING DISPLAY MATH ($$ ... $$ anywhere in text, blockquotes, or callouts)
+      text = text.replace(/(?<!\\)\$\$([\s\S]*?)(?<!\\)\$\$/g, (match, formula) => {
+        if (/^\s*$/.test(formula)) return match;
+        const token = `@@KATEX_BLOCK_${++this.mathTokenIdx}@@`;
+        this.currentBlocksMap.set(token, this.renderExpression(formula, true));
+        return ` ${token} `;
+      });
+
+      // 7. EXTRACT LATEX DISPLAY BLOCKS (\[ ... \])
       text = text.replace(/(^|\n)([ \t]*)(?<!\\)\\\[([\s\S]*?)(?<!\\)\\\]/g, (match, prefix, indent, formula) => {
         if (/^\s*$/.test(formula)) return match;
         const token = `@@KATEX_BLOCK_${++this.mathTokenIdx}@@`;
         this.currentBlocksMap.set(token, this.renderExpression(formula, true));
         return `${prefix}\n${indent}${token}\n\n`;
       });
+      text = text.replace(/(?<!\\)\\\[([\s\S]*?)(?<!\\)\\\]/g, (match, formula) => {
+        if (/^\s*$/.test(formula)) return match;
+        const token = `@@KATEX_BLOCK_${++this.mathTokenIdx}@@`;
+        this.currentBlocksMap.set(token, this.renderExpression(formula, true));
+        return ` ${token} `;
+      });
 
-      // 4. EXTRACT NAKED ENVIRONMENTS (\begin{...} ... \end{...})
+      // 8. EXTRACT NAKED ENVIRONMENTS (\begin{...} ... \end{...})
       text = this.extractNakedEnvironments(text);
 
-      // 5. EXTRACT LATEX INLINE (\( ... \))
+      // 9. EXTRACT LATEX INLINE (\( ... \))
       text = text.replace(/(?<!\\)\\\(([\s\S]+?)(?<!\\)\\\)/g, (match, formula) => {
         const token = `@@KATEX_INLINE_${++this.mathTokenIdx}@@`;
         this.currentInlinesMap.set(token, this.renderExpression(formula, false));
         return token;
       });
 
-      // 6. EXTRACT COMMONMARK $ ... $ (Protects standard currency like $100 and $200)
+      // 10. EXTRACT COMMONMARK $ ... $ (Protects standard currency like $100 and $200)
       text = text.replace(/(?<!\\|\$)\$(?!\s)((?:\\.|[^$\\\n])+?)(?<!\s)\$/g, (match, formula) => {
         const token = `@@KATEX_INLINE_${++this.mathTokenIdx}@@`;
         this.currentInlinesMap.set(token, this.renderExpression(formula, false));

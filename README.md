@@ -21,8 +21,7 @@ A high-performance, platform-independent interactive digital garden and publishi
 - [Quick Start Guide](#-quick-start-guide)
 - [Obsidian Vault Sync Workflows](#-obsidian-vault-sync-workflows)
   - [1. Automated One-Time Sync](#1-automated-one-time-sync)
-  - [2. Live Real-Time Watcher](#2-live-real-time-watcher)
-  - [3. Manual Vault Management](#3-manual-vault-management)
+  - [2. Manual Index Rebuild](#2-manual-index-rebuild)
 - [Configuration Reference (`locations.json`)](#-configuration-reference-locationsjson)
   - [Configuration Schema & Properties](#configuration-schema--properties)
   - [Exclusion Strategy & Rules](#exclusion-strategy--rules)
@@ -37,7 +36,8 @@ A high-performance, platform-independent interactive digital garden and publishi
 
 This repository acts as a published digital garden mirroring selected folders from your local Obsidian vault without any proprietary vendor lock-in.
 
-- **`note-res/` Single Source of Truth:** Stores all synchronized markdown notes, syllabi, previous year questions (PYQs), study roadmaps, and visual SVG diagrams.
+- **`BBA Study` Single Source of Truth:** Edit notes, frontmatter (`publish: true`), and wording in your local Obsidian vault (`BBA Study`). `note-res/` is a **generated mirror** populated by `sync_site.py`—do not rely on manual edits inside `note-res/`.
+- **Strict Opt-In Publishing & Solutions Blocking:** Only Markdown files explicitly tagged `publish: true` are indexed/published. `Solutions/` folders, standalone `*solution*.md` files, and `[[...solution...]]` wikilinks are blocked during sync, discovery, and linting.
 - **Dynamic & Static Dual Mode:** Functions as both a static export (ready for GitHub Pages or static web hosts with `.nojekyll`) and an interactive Node.js / Express workspace server with live API discovery.
 - **Modular Client Architecture:** Clean separation of concerns with standalone runtime scripts for Callouts, WikiLinks, Math, Mermaid diagrams, and Media previewing in `site-lib/scripts/`.
 
@@ -194,21 +194,11 @@ npm run sync
 python3 sync_site.py && python3 generate_index.py
 ```
 
-### 2. Live Real-Time Watcher
-Monitors your local Obsidian vault in the background and continuously updates `note-res/` when notes or assets change:
+### 2. Manual Index Rebuild
+After editing `BBA Study`, always run `npm run sync` so `note-res/` stays in sync. To rebuild viewers and indexes from the current `site-lib/vault-manifest.json` without re-copying from your local vault:
 ```bash
-npm run watch
-# or directly:
-python3 sync_site.py --watch
+python3 generate_index.py
 ```
-
-### 3. Manual Vault Management
-If managing files manually without local vault sync:
-- Place or edit markdown notes and asset folders directly in `note-res/`.
-- Rebuild indexes and viewers:
-  ```bash
-  npm run build
-  ```
 
 ---
 
@@ -289,9 +279,8 @@ The built-in multi-pass slug engine:
 | :--- | :--- |
 | `npm run dev` | Starts the local Express server on port 3000. |
 | `npm run start` | Production start command for container environments. |
-| `npm run sync` | Pulls updates from local Obsidian Vault and rebuilds all indexes. |
-| `npm run watch` | Starts the continuous live file watcher. |
-| `npm run build` | Rebuilds `site-lib/vault-index.json`, manifests, and HTML viewer pages. |
+| `npm run sync` | Pulls `publish: true` updates from `BBA Study`, blocks Solutions, prunes stale files, and rebuilds indexes. |
+| `npm run build` | Same sync + index generation pipeline (`sync_site.py` && `generate_index.py`). |
 | `npm run setup` | Initial workspace bootstrap and full index regeneration. |
 | `python3 vault_linter.py` | Runs vault health check and generates diagnostic reports. |
 | `python3 vault_linter.py --fix` | Automatically fixes unbalanced math and malformed callouts. |

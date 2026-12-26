@@ -87,6 +87,57 @@
       return clean;
     }
 
+    /**
+     * Renders any LaTeX math expressions ($...$ or $$...$$) present in diagram SVG labels.
+     */
+    renderDiagramMath(container) {
+      if (!container || typeof window === 'undefined') return;
+      const katex = window.katex;
+      if (!katex || typeof katex.renderToString !== 'function') return;
+
+      const targetElements = container.querySelectorAll('.nodeLabel, .edgeLabel, .label, text, span');
+      targetElements.forEach(el => {
+        if (el.children && el.children.length > 0 && Array.from(el.children).some(c => c.classList && c.classList.contains('katex'))) {
+          return;
+        }
+        const raw = el.innerHTML;
+        if (!raw || !raw.includes('$')) return;
+
+        let updated = raw;
+        // Display math $$...$$
+        updated = updated.replace(/(?<!\\)\$\$([\s\S]+?)(?<!\\)\$\$/g, (match, formula) => {
+          try {
+            const clean = formula.trim().replace(/^[ \t]*>+[ \t]*/gm, '');
+            return katex.renderToString(clean, {
+              displayMode: false,
+              throwOnError: false,
+              macros: window.ObsidianMathRenderer?.katexMacros || {}
+            });
+          } catch (e) {
+            return match;
+          }
+        });
+
+        // Inline math $...$
+        updated = updated.replace(/(?<!\\|\$)\$(?!\s)((?:\\.|[^$\\\n])+?)(?<!\s)\$/g, (match, formula) => {
+          try {
+            const clean = formula.trim();
+            return katex.renderToString(clean, {
+              displayMode: false,
+              throwOnError: false,
+              macros: window.ObsidianMathRenderer?.katexMacros || {}
+            });
+          } catch (e) {
+            return match;
+          }
+        });
+
+        if (updated !== raw) {
+          el.innerHTML = updated;
+        }
+      });
+    }
+
     initializeMermaid(mermaid, isDark = true) {
       try {
         mermaid.initialize({
@@ -384,6 +435,7 @@
           
           const viewportContainer = container.querySelector('.mermaid-viewport-container');
           viewportContainer.innerHTML = this.sanitizeSvg(svg);
+          this.renderDiagramMath(viewportContainer);
           
           const svgEl = viewportContainer.querySelector('svg');
           if (svgEl) {

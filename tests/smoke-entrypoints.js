@@ -14,7 +14,7 @@ const entrypoints = [
   { name: 'Root Landing Page', file: 'index.html', isViewer: false },
   { name: '4th Semester Entrypoint', file: 'note-res/4th-semester/index.html', isViewer: true },
   { name: '5th Semester Entrypoint', file: 'note-res/5th-semester/index.html', isViewer: true },
-  { name: 'AI Comprehension Entrypoint', file: 'note-res/ai-comprehension/index.html', isViewer: true }
+  { name: '6th Semester Entrypoint', file: 'note-res/6th-semester/index.html', isViewer: true }
 ];
 
 console.log('============================================================');
