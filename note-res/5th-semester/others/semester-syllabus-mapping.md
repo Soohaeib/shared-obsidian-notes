@@ -10,6 +10,7 @@ tags:
   - auditing
   - study-plan
 date: 2026-08-26
+publish: true
 ---
 
 # Comprehensive Syllabus Mapping Tracker

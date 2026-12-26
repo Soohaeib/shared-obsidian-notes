@@ -1,3 +1,7 @@
+---
+publish: true
+---
+
 # Master PYQ Compilation: ACC 303 Advanced Statistical Techniques
 
 **Institution:** University of Chittagong | **Department:** Department of Accounting

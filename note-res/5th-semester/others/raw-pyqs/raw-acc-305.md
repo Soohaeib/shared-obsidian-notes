@@ -1,3 +1,7 @@
+---
+publish: true
+---
+
 # Auditing and Assurance
 
 **Institution:** University of Chittagong | **Department:** Department of Accounting

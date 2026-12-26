@@ -1,3 +1,7 @@
+---
+publish: true
+---
+
 # Insurance and Risk Management (BCC 206)
 
 ## Chapter 1: Introduction to Risk Management

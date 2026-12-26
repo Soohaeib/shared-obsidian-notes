@@ -1,3 +1,7 @@
+---
+publish: true
+---
+
 # Course Code: BCC 206
 
 ## Course Title: Insurance and Risk Management

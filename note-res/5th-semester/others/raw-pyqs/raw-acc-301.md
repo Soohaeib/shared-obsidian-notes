@@ -1,3 +1,7 @@
+---
+publish: true
+---
+
 # Intermediate Accounting
 
 **Institution:** University of Chittagong | **Department:** Department of Accounting

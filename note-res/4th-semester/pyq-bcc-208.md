@@ -1,3 +1,7 @@
+---
+publish: true
+---
+
 # Entrepreneurship Development (BCC 208)
 
 ## Chapter 1: Introduction to Entrepreneurship

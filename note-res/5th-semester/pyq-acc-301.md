@@ -1,3 +1,7 @@
+---
+publish: true
+---
+
 # Master PYQ Compilation: ACC 301 Intermediate Accounting
 
 **Institution:** University of Chittagong | **Department:** Department of Accounting

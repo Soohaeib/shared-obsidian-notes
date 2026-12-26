@@ -1,3 +1,7 @@
+---
+publish: true
+---
+
 # Business Ethics (BCC 207)
 
 ## Chapter 1: Introduction to Business Ethics

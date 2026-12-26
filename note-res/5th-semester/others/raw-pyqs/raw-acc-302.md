@@ -1,3 +1,7 @@
+---
+publish: true
+---
+
 # Financial Management
 
 **Institution:** University of Chittagong | **Department:** Department of Accounting

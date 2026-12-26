@@ -1,3 +1,7 @@
+---
+publish: true
+---
+
 # Master PYQ Compilation: ACC 304 Cost Accounting-I
 
 **Institution:** University of Chittagong | **Department:** Department of Accounting

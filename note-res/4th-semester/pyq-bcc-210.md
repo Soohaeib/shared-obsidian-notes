@@ -1,3 +1,7 @@
+---
+publish: true
+---
+
 # Bangladesh Studies and Economic Development (BCC 210)
 
 ## Part A - Chapter 1: History of Bangladesh

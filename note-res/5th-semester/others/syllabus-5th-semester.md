@@ -1,3 +1,7 @@
+---
+publish: true
+---
+
 # Department of Accounting
 
 ## University of Chittagong

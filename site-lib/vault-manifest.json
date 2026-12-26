@@ -1,5 +1,15 @@
 [
   {
+    "type": "file",
+    "originalName": "Overview of references",
+    "originalPath": "Overview of references.md",
+    "slugPath": "overview-of-references.md",
+    "planetSlug": "overview-of-references.md",
+    "isHome": false,
+    "title": "BBA Study Hub \u2014 Syllabus, Maps & PYQs",
+    "isMarkdown": true
+  },
+  {
     "type": "folder",
     "originalName": "6th Semester",
     "originalPath": "6th Semester",

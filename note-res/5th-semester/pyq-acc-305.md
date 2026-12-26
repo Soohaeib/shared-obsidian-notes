@@ -1,3 +1,7 @@
+---
+publish: true
+---
+
 # Master PYQ Compilation: ACC 305 Auditing and Assurance
 
 **Institution:** University of Chittagong | **Department:** Department of Accounting

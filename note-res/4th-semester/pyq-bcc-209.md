@@ -1,3 +1,7 @@
+---
+publish: true
+---
+
 # Organisational Behaviour (BCC 209)
 
 ## Chapter 1: Introduction

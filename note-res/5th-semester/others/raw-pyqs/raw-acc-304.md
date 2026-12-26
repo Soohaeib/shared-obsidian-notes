@@ -1,3 +1,7 @@
+---
+publish: true
+---
+
 # Cost Accounting-I
 
 **Institution:** University of Chittagong | **Department:** Department of Accounting

@@ -1,3 +1,7 @@
+---
+publish: true
+---
+
 # Master PYQ Compilation: ACC 302 Financial Management
 
 **Institution:** University of Chittagong | **Department:** Department of Accounting

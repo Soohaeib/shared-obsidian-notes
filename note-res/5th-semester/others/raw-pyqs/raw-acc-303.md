@@ -1,3 +1,7 @@
+---
+publish: true
+---
+
 # Advanced Statistical Techniques
 
 **Institution:** University of Chittagong | **Department:** Department of Accounting
