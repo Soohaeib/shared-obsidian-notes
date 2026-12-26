@@ -63,58 +63,31 @@ publish: true
 - **(e)** Presented below is information related to Sanford SA.
 
     $$
-
-
 \begin{array}{|l|l|}
-
 \hline
-
 \text{July 1} & \text{Sanford SA sold to Legler Co. merchandise having a sales price of } \\
-
 & \text{\$10,000 with terms 2/10, net/60. Sanford records its sales and receivables net.} \\
-
 \hline
-
 \text{July 5} & \text{Accounts receivable of \$12,000 (gross) are factored with Rothchild Credit} \\
-
 & \text{Corp. without guarantee at a financing charge of 9\%. Cash is received for} \\
-
 & \text{the proceeds; collections are handled by the finance company.} \\
-
 & \text{(These accounts were all past the discount period.)} \\
-
 \hline
-
 \text{July 9} & \text{Specific accounts receivable of \$9,000 (gross) are pledged to Rather Credit} \\
-
 & \text{Corp. as security for a loan of \$6,000 at a finance charge of 6\% of the amount} \\
-
 & \text{of the loan. The finance company will make the collections.} \\
-
 & \text{(All the accounts receivable are past the discount period.)} \\
-
 \hline
-
 \text{Dec 29} & \text{Legler Co. notifies Sanford that it is bankrupt and will pay only 10\% of its} \\
-
 & \text{account. Give the entry to write off the uncollectible balance using the} \\
-
 & \text{allowance method. (Note: First record the increase in the receivable on} \\
-
 & \text{July 11 when the discount period passed.)} \\
-
 \hline
-
 \text{Dec 31} & \text{Sanford conducts an individual assessment of a note receivable with a} \\
-
 & \text{carrying value of \$350,000. Sanford determines the present value of the} \\
-
 & \text{note is \$275,000.} \\
-
 \hline
-
 \end{array}
-
 $$
 
     **Instructions:** Prepare all necessary entries in general journal form for Sanford SA. **[05]**
@@ -311,7 +284,7 @@ $$
     \hline
     \text{II} & \text{March 1, 2019, expenditure included land costs of \$150,000} & \\
     \hline
-    \text{II} & \text{Interest revenue earned in 2019 on funds related to specific borrowing} & \$49,000 \\
+    \text{III} & \text{Interest revenue earned in 2019 on funds related to specific borrowing} & \$49,000 \\
     \hline
     \end{array}
     $$

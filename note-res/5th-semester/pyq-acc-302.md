@@ -14,11 +14,9 @@ publish: true
 
 ## Chapter 1: An Overview of Financial Management
 
-### 2025 Final Examination
+### 2025 Examination - Question 1
 
 **Tracking Ref:** Course Code ACC 302 | BBA 5th Semester 2025
-
-#### Question 1
 
 - **(a)** "Investment, financing and dividend decisions are all interrelated." Comment. **[03]**
 - **(c)** Explain why the following statements appearing in the objectives of two well-known listed companies are not necessarily contradictory?
@@ -31,11 +29,9 @@ publish: true
 
 ---
 
-### 2024 Final Examination
+### 2024 Examination - Question 1
 
 **Tracking Ref:** Course Code ACC 302 | BBA 5th Semester 2024
-
-#### Question 1
 
 - **(a)** What are the possible alternative financial goals of the organization? Which one do you recommend and why? **[06]**
 - **(b)** Point out the decisions that are made by financial manager. Explain. **[05]**
@@ -43,11 +39,9 @@ publish: true
 
 ---
 
-### 2023 Final Examination
+### 2023 Examination - Question 1
 
 **Tracking Ref:** Course Code ACC 302 | BBA 5th Semester 2023
-
-#### Question 1
 
 - **(a)** "The profit maximization is not an operationally feasible criterion." Do you agree? Illustrate your views. Assuming wealth maximization to be the objective of financial management, show how the financing, investment and dividend decisions of a company can help to attain this objective. **[07]**
 - **(b)** Why is it necessary for business students who do not plan to major in finance to understand the basics of finance? **[04]**
@@ -55,11 +49,9 @@ publish: true
 
 ---
 
-### 2021 Final Examination
+### 2021 Examination - Question 1
 
 **Tracking Ref:** Course Code ACC 302 / FCC 209 | BBA 5th Semester 2021
-
-#### Question 1
 
 - **(a)** Define financial management. Why is it necessary for business students who do not plan to major in finance to understand the basics of finance? **[05]**
 - **(b)** "The ultimate goal of a business firm is to maximize wealth, not to maximize profit." Explain the statement logically. **[05]**
@@ -69,11 +61,9 @@ publish: true
 
 ## Chapter 2: Risk and Returns
 
-### 2025 Final Examination
+### 2025 Examination - Question 2
 
 **Tracking Ref:** Course Code ACC 302 | BBA 5th Semester 2025
-
-#### Question 2
 
 - **(a)** Explain the following statement: "Most investors are risk averse." **[03]**
 - **(b)** "An asset held as part of a portfolio is generally less risky than the same asset held in isolation." Do you agree with this statement? Why or why not? **[03]**
@@ -88,7 +78,9 @@ publish: true
     - **v.** Calculate the required return of a portfolio that has Tk. 7,500 invested in BSCCL stock and Tk. 2,500 invested in BSC stock.
     - **vi.** If the market risk premium increased to 6 percent, which of the two stocks would have the largest increase in their required return? **[09]**
 
-#### Question 3
+### 2025 Examination - Question 3
+
+**Tracking Ref:** Course Code ACC 302 | BBA 5th Semester 2025
 
 - **(a)** **Scenario:**
     Assume that there are three stocks in a portfolio - stock-1, stock-2, and stock-3. The expected return vector of this portfolio is $E(R)$ and the weighting vector of this portfolio is $w$ where,
@@ -103,11 +95,15 @@ publish: true
     - **ii.** Compute portfolio risk (use vector multiplication). **[07]**
     - **iii.** Compute minimum and maximum portfolio return. **[02]**
 
-#### Question 4
+### 2025 Examination - Question 4
+
+**Tracking Ref:** Course Code ACC 302 | BBA 5th Semester 2025
 
 - **(c)** How can investors be classified in terms of their risk preference? **[05]**
 
-#### Question 6
+### 2025 Examination - Question 6
+
+**Tracking Ref:** Course Code ACC 302 | BBA 5th Semester 2025
 
 - **(c)** An investor purchases one European call option on a stock that is currently trading at $40 per share. The option has a strike price of $35 and a premium of $5, and it expires in three months.
 
@@ -119,11 +115,9 @@ publish: true
 
 ---
 
-### 2024 Final Examination
+### 2024 Examination - Question 2
 
 **Tracking Ref:** Course Code ACC 302 | BBA 5th Semester 2024
-
-#### Question 2
 
 - **(a)** Explain why you agree or disagree with this statement "Most investors are risk-averse". **[03]**
 - **(b)** **Data:**
@@ -156,11 +150,9 @@ publish: true
 
 ---
 
-### 2023 Final Examination
+### 2023 Examination - Question 2
 
 **Tracking Ref:** Course Code ACC 302 | BBA 5th Semester 2023
-
-#### Question 2
 
 - **(a)** Explain the concept of systematic and unsystematic risk. How can an investor mitigate unsystematic risk? **[04]**
 - **(b)** Explain the Capital Market Line (CML) and its significance in the context of the Capital Asset Pricing Model (CAPM). **[04]**
@@ -187,18 +179,18 @@ publish: true
     - **I.** Calculate the expected rate of return, $\hat{k}$, for Stock B ($\hat{k}_A = 12\%$.)
     - **II.** Calculate the standard deviation of expected returns for Stock A (That for Stock B is 20.35 percent.) Now calculate the coefficient of variation for Stock B. Is it possible that most investors might regard Stock B as being *less* risky than Stock A? Explain. **[07]**
 
-#### Question 7
+### 2023 Examination - Question 7
+
+**Tracking Ref:** Course Code ACC 302 | BBA 5th Semester 2023
 
 - **(i)** Business risk and its determinants **[03]**
 - **(iii)** Stand-alone and portfolio risk and their measures **[03]**
 
 ---
 
-### 2021 Final Examination
+### 2021 Examination - Question 2
 
 **Tracking Ref:** Course Code ACC 302 / FCC 209 | BBA 5th Semester 2021
-
-#### Question 2
 
 - **(a)** Define risk. Distinguish between business risk and financial risk. **[04]**
 - **(b)** In general, can the riskiness of a portfolio be reduced to zero by increasing the number of stocks in the portfolio? Explain. **[03]**
@@ -229,16 +221,16 @@ publish: true
 
 ## Chapter 3: Cost of Capital
 
-### 2025 Final Examination
+### 2025 Examination - Question 3
 
 **Tracking Ref:** Course Code ACC 302 | BBA 5th Semester 2025
-
-#### Question 3
 
 - **(b)** A firm's equity beta is 0.9. The risk-free rate is 4% and the expected market return is 11%. Calculate the cost of equity. **[02]**
 - **(c)** A firm's stock is currently being traded at $40. The expected dividend next year is $2.50 and dividends are expected to grow at 5% per year indefinitely. Estimate the cost of equity capital. **[02]**
 
-#### Question 4
+### 2025 Examination - Question 4
+
+**Tracking Ref:** Course Code ACC 302 | BBA 5th Semester 2025
 
 - **(a)** A two-year bond has a face value of $1,000 and a coupon rate of 8% paid annually. The probability of default each year is 4%. If default occurs, the recovery value is $500. The bond is issued at par.
 
@@ -248,7 +240,9 @@ publish: true
 
     **Required:** Estimate the appropriate discount rate for the project. **[05]**
 
-#### Question 6
+### 2025 Examination - Question 6
+
+**Tracking Ref:** Course Code ACC 302 | BBA 5th Semester 2025
 
 - **(b)** A company issues a $1,000 par bond, paying a 10% annual coupon semiannually for 6 years. The required annual rate of return is 12%.
 
@@ -256,11 +250,9 @@ publish: true
 
 ---
 
-### 2024 Final Examination
+### 2024 Examination - Question 3
 
 **Tracking Ref:** Course Code ACC 302 | BBA 5th Semester 2024
-
-#### Question 3
 
 - **(a)** General Electric Company (GEC) uses only debt and common equity. It can borrow unlimited amounts at an interest rate of $r_d = 9\%$ as long as it finances at its target capital structure, which calls for 35% debt and 65% common equity. Its last dividend ($D_0$) was Tk 2.20, its expected constant growth rate is 6%, and its common stock sells for Tk 26. GEC's tax rate is 40%. Two projects are available: Project A has a rate of return of 12% and Project B's return is 11%. These two projects are equally risky and about as risky as the firm's existing assets.
 
@@ -279,11 +271,9 @@ publish: true
 
 ---
 
-### 2023 Final Examination
+### 2023 Examination - Question 3
 
 **Tracking Ref:** Course Code ACC 302 | BBA 5th Semester 2023
-
-#### Question 3
 
 - **(a)** Discuss why the cost of capital is considered the minimum required rate of return on an investment. How does it influence a firm's investment decisions? **[03]**
 - **(b)** Explain the impact of a company's capital structure on its overall cost of capital. How does the mix of debt and equity financing influence this cost? **[03]**
@@ -294,17 +284,17 @@ publish: true
     - **I.** Find the component costs of debt, preferred stock, and common stock.
     - **II.** What is the WACC? **[09]**
 
-#### Question 7
+### 2023 Examination - Question 7
+
+**Tracking Ref:** Course Code ACC 302 | BBA 5th Semester 2023
 
 - **(v)** Weighted average cost of capital **[03]**
 
 ---
 
-### 2021 Final Examination
+### 2021 Examination - Question 3
 
 **Tracking Ref:** Course Code ACC 302 / FCC 209 | BBA 5th Semester 2021
-
-#### Question 3
 
 - **(a)** Which method of calculating the cost of equity shares would be most appropriate for the following firms:
     - **i.** A profitable firm that has never paid a dividend, but has had steady growth in earnings.
@@ -324,11 +314,9 @@ publish: true
 
 ## Chapter 4: Leverage and Capital Structure
 
-### 2025 Final Examination
+### 2025 Examination - Question 5
 
 **Tracking Ref:** Course Code ACC 302 | BBA 5th Semester 2025
-
-#### Question 5
 
 - **(a)** A firm operates in a perfect capital market where the Modigliani-Miller (MM) assumptions hold and there are no taxes. The firm's overall cost of capital (cost of assets) is 12 percent. The firm is financed with $4 million of debt and $6 million of equity. The cost of debt is 7 percent.
 
@@ -353,11 +341,9 @@ publish: true
 
 ---
 
-### 2024 Final Examination
+### 2024 Examination - Question 4
 
 **Tracking Ref:** Course Code ACC 302 | BBA 5th Semester 2024
-
-#### Question 4
 
 - **(a)** Explain this statement "Using financial leverage has both good and bad effects". **[03]**
 - **(b)** Explain what asymmetric information means, and how signals affect capital structure decisions. **[04]**
@@ -370,11 +356,9 @@ publish: true
 
 ---
 
-### 2023 Final Examination
+### 2023 Examination - Question 6
 
 **Tracking Ref:** Course Code ACC 302 | BBA 5th Semester 2023
-
-#### Question 6
 
 - **(a)** Define optimal capital structure. Briefly outline the four primary factors that influence the capital structure decisions. **[05]**
 - **(b)** Briefly explain the (i) MM theory; (ii) Trade-off theory; and (iii) the Signaling theory. **[05]**
@@ -385,17 +369,17 @@ publish: true
     - **i)** What is the breakeven point? Illustrate by means of a chart.
     - **ii)** What would happen to the breakeven point if the selling price was raised to $31? What is the significance of this analysis? **[05]**
 
-#### Question 7
+### 2023 Examination - Question 7
+
+**Tracking Ref:** Course Code ACC 302 | BBA 5th Semester 2023
 
 - **(ii)** Operating leverage **[03]**
 
 ---
 
-### 2021 Final Examination
+### 2021 Examination - Question 7
 
 **Tracking Ref:** Course Code ACC 302 / FCC 209 | BBA 5th Semester 2021
-
-#### Question 7
 
 - **(a)** **Required:** Write short notes on:
     - **i.** Optimal Capital Structure
@@ -405,21 +389,17 @@ publish: true
 
 ## Chapter 5: Working Capital Management
 
-### 2025 Final Examination
+### 2025 Examination - Question 1
 
 **Tracking Ref:** Course Code ACC 302 | BBA 5th Semester 2025
-
-#### Question 1
 
 - **(b)** To avoid the problem of shortage and surplus of funds, what is required in Financial management? Name the concept and explain four points of importance. **[04]**
 
 ---
 
-### 2024 Final Examination
+### 2024 Examination - Question 5
 
 **Tracking Ref:** Course Code ACC 302 | BBA 5th Semester 2024
-
-#### Question 5
 
 - **(a)** Delineate the alternative current asset financing policies with suitable diagram. **[05]**
 - **(b)** What is cash conversion cycle? Define its three components. **[03]**
@@ -433,11 +413,9 @@ publish: true
 
 ---
 
-### 2023 Final Examination
+### 2023 Examination - Question 4
 
 **Tracking Ref:** Course Code ACC 302 | BBA 5th Semester 2023
-
-#### Question 4
 
 - **(a)** Discuss the operating cycle and the cash conversion cycle. How do these cycles affect a company's liquidity and working capital requirements? **[03]**
 - **(b)** Compare and contrast aggressive, conservative, and moderate working capital policies. What are the risks and benefits associated with each policy? **[04]**
@@ -473,11 +451,9 @@ publish: true
 
 ---
 
-### 2021 Final Examination
+### 2021 Examination - Question 4
 
 **Tracking Ref:** Course Code ACC 302 / FCC 209 | BBA 5th Semester 2021
-
-#### Question 4
 
 - **(a)** Define working capital and working capital management. Discuss the significance of working capital management policy in case of a manufacturing enterprise. **[06]**
 - **(b)** **Data:**
@@ -510,11 +486,9 @@ publish: true
 
 ## Chapter 6: Capital Budgeting Decisions
 
-### 2025 Final Examination
+### 2025 Examination - Question 7
 
 **Tracking Ref:** Course Code ACC 302 | BBA 5th Semester 2025
-
-#### Question 7
 
 A firm is evaluating a proposal to install a new production machine to expand its operations. The project requires careful estimation of cash flows considering depreciation tax shield and interest tax shield.
 
@@ -544,11 +518,9 @@ A firm is evaluating a proposal to install a new production machine to expand it
 
 ---
 
-### 2024 Final Examination
+### 2024 Examination - Question 6
 
 **Tracking Ref:** Course Code ACC 302 | BBA 5th Semester 2024
-
-#### Question 6
 
 - **(a)** If two mutually exclusive projects were being compared, would a high cost of capital favor the longer-term or the shorter-term project? Why? If the cost of capital declined, would that lead firms to invest more in longer-term projects or shorter-term projects? Would a decline (or an increase) in the WACC cause changes in the IRR ranking of mutually exclusive projects? Explain. **[04]**
 - **(b)** An electric utility is considering a new power plant in Chattogram. Power from the plant would be sold in the Hathazari area, where it is badly needed. Because the firm has received a permit, the plant would be legal, but it would cause some air pollution. The company could spend an additional Tk 40 million at Year 0 to mitigate the environmental problem, but it would not be required to do so. The plant without mitigation would cost Tk 240 million, and the expected cash inflows would be Tk 80 million per year for 5 years. If the firm does invest in mitigation, the annual inflows would be Tk 84 million. Unemployment in the area where the plant would be built is high, and the plant would provide about 350 good jobs. The risk-adjusted WACC is 17%.
@@ -561,11 +533,9 @@ A firm is evaluating a proposal to install a new production machine to expand it
 
 ---
 
-### 2023 Final Examination
+### 2023 Examination - Question 5
 
 **Tracking Ref:** Course Code ACC 302 | BBA 5th Semester 2023
-
-#### Question 5
 
 - **(a)** Explain the concept of mutually exclusive projects. How should a firm decide between two mutually exclusive projects? **[03]**
 - **(b)** Why is NPV considered a superior method for evaluating capital investment projects? **[03]**
@@ -597,11 +567,9 @@ A firm is evaluating a proposal to install a new production machine to expand it
 
 ---
 
-### 2021 Final Examination
+### 2021 Examination - Question 5
 
 **Tracking Ref:** Course Code ACC 302 / FCC 209 | BBA 5th Semester 2021
-
-#### Question 5
 
 - **(a)** What is profitability index? Which one is the superior ranking criterion, profitability index (PI) or net present value (NPV)? Explain. **[04]**
 - **(b)** **Data:**
@@ -629,11 +597,9 @@ A firm is evaluating a proposal to install a new production machine to expand it
 
 ## Chapter 7: Dividend Policy
 
-### 2025 Final Examination
+### 2025 Examination - Question 6
 
 **Tracking Ref:** Course Code ACC 302 | BBA 5th Semester 2025
-
-#### Question 6
 
 - **(a)** A company has reported earnings per share of $4.00 and maintains a dividend payout ratio of 40 percent. The company's return on equity is 15 percent, and the required rate of return on the stock is 12 percent. The company is expected to experience high growth for the next four years, after which it will settle into a stable growth rate of 5 percent indefinitely.
 
@@ -641,11 +607,9 @@ A firm is evaluating a proposal to install a new production machine to expand it
 
 ---
 
-### 2024 Final Examination
+### 2024 Examination - Question 7
 
 **Tracking Ref:** Course Code ACC 302 | BBA 5th Semester 2024
-
-#### Question 7
 
 - **(a)** Would it ever be rational for a firm to borrow money in order to pay cash dividends? **[02]**
 - **(b)** What is the difference between a stock dividend and a stock split? As a stockholder, would you prefer to see your company declare a 100% stock dividend or a two-for-one split? Assume that either action is feasible. **[03]**
@@ -680,21 +644,17 @@ A firm is evaluating a proposal to install a new production machine to expand it
 
 ---
 
-### 2023 Final Examination
+### 2023 Examination - Question 7
 
 **Tracking Ref:** Course Code ACC 302 | BBA 5th Semester 2023
-
-#### Question 7
 
 - **(iv)** Factors influencing dividend policy **[03]**
 
 ---
 
-### 2021 Final Examination
+### 2021 Examination - Question 6
 
 **Tracking Ref:** Course Code ACC 302 / FCC 209 | BBA 5th Semester 2021
-
-#### Question 6
 
 - **(a)** Explain the logic of the residual dividend model, the steps a firm would take to implement it, and why it is more likely to be used to establish a long-run payout target than to set the actual year-by-year payout ratio. **[05]**
 - **(b)** The Well Corporation expects next year's net income to be Tk 150 million. The firm's debt ratio is currently 40 percent. Well has Tk 120 million of profitable investment opportunities, and it wishes to maintain its existing debt ratio.
@@ -707,11 +667,9 @@ A firm is evaluating a proposal to install a new production machine to expand it
 
 ## Chapter 8: Financial Management Practice in Bangladesh
 
-### 2021 Final Examination
+### 2021 Examination - Question 7
 
 **Tracking Ref:** Course Code ACC 302 / FCC 209 | BBA 5th Semester 2021
-
-#### Question 7
 
 - **(b)** State the main duties and powers of the CFOs of public sector enterprises in Bangladesh. How economic efficiency of Bangladesh can be enhanced by the use of modern capital budgeting techniques? **[05]**
 - **(c)** Discuss the problems of financing in private sector enterprises of Bangladesh. Suggest some remedies to overcome those problems. **[05]**

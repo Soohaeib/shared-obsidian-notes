@@ -53,41 +53,76 @@ def is_solution_path(path_str: str) -> bool:
         return True
     return False
 
+def opening_fence(line: str):
+    """Return a CommonMark fenced-code opener as (character, length), or None."""
+    body = line.rstrip("\r\n")
+    match = re.match(r"^ {0,3}(`{3,}|~{3,})(.*)$", body)
+    if not match:
+        return None
+    markers, info = match.groups()
+    if markers[0] == "`" and "`" in info:
+        return None
+    return markers[0], len(markers)
+
+
+def closes_fence(line: str, fence):
+    """Match a closing fence by character and minimum delimiter length."""
+    body = line.rstrip("\r\n")
+    character, length = fence
+    return re.fullmatch(rf" {{0,3}}{re.escape(character)}{{{length},}}[ \t]*", body) is not None
+
+
 def strip_solution_wikilinks(content: str):
-    """Strips [[...solution...]] wikilinks outside code fences/inline code when mirroring notes."""
+    """Strip solution wikilinks outside CommonMark fenced and inline code."""
     removed = []
-
-    def mask_code(m):
-        return m.group(0)
-
-    # Split content preserving fenced code blocks and inline code tokens
     code_tokens = {}
     token_idx = 0
 
-    def stash(m):
+    def stash(value):
         nonlocal token_idx
         key = f"\x00CODE_{token_idx}\x00"
         token_idx += 1
-        code_tokens[key] = m.group(0)
+        code_tokens[key] = value
         return key
 
-    masked = re.sub(r'(?m)^[ \t]*(`{3,}|~{3,}).*?^\1', stash, content, flags=re.DOTALL)
-    masked = re.sub(r'`[^`\n]+`', stash, masked)
+    # Mask whole fenced blocks, accepting longer valid closing fences.
+    masked_parts = []
+    fence = None
+    fenced_lines = []
+    for line in content.splitlines(keepends=True):
+        if fence is None:
+            opener = opening_fence(line)
+            if opener is None:
+                masked_parts.append(line)
+            else:
+                fence = opener
+                fenced_lines = [line]
+        else:
+            fenced_lines.append(line)
+            if closes_fence(line, fence):
+                masked_parts.append(stash("".join(fenced_lines)))
+                fence = None
+                fenced_lines = []
+
+    if fence is not None:
+        masked_parts.append(stash("".join(fenced_lines)))
+    masked = "".join(masked_parts)
+
+    # Keep inline code intact too.
+    masked = re.sub(r"`[^`\n]+`", lambda m: stash(m.group(0)), masked)
 
     def replace_link(m):
-        is_embed = m.group(1) == '!'
+        is_embed = m.group(1) == "!"
         inner = m.group(2)
-        target, sep, alias = inner.partition('|')
+        target, sep, alias = inner.partition("|")
         removed.append(m.group(0))
         if is_embed:
-            return ''
-        return alias.strip() if (sep and alias.strip()) else '[Solution omitted]'
+            return ""
+        return alias.strip() if (sep and alias.strip()) else "[Solution omitted]"
 
     sanitized = SOLUTION_WIKILINK_RE.sub(replace_link, masked)
-
-    for key, val in code_tokens.items():
-        sanitized = sanitized.replace(key, val)
-
+    for key, value in code_tokens.items():
+        sanitized = sanitized.replace(key, value)
     return sanitized, removed
 
 def extract_metadata(file_path):
@@ -264,6 +299,10 @@ def sync_vault():
                 src_file = os.path.join(root, file)
                 rel_file = os.path.relpath(src_file, src_vault).replace(os.sep, "/")
 
+                if file.endswith('.md') and '/' not in rel_file:
+                    print(f"[!] WARNING: Skipping root-level Markdown file '{rel_file}'. Place it inside a subfolder such as 'Hub/' so it belongs to a planet.")
+                    continue
+
                 if is_solution_path(rel_file):
                     blocked_solutions.append(rel_file)
                     continue
@@ -432,7 +471,7 @@ def sync_vault():
     # Pass 3: Automatically invoke generate_index.py to rebuild landing page and viewers
     gen_script = os.path.join(source_dir, 'generate_index.py')
     if os.path.exists(gen_script):
-        print("[*] Pass 3: Generating folder viewers and cosmic landing page...")
+        print("[*] Pass 3: Generating folder viewers and BBA Study library home page...")
         import subprocess
         try:
             subprocess.run([sys.executable, gen_script], check=True)

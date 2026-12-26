@@ -209,6 +209,10 @@ publish: true
 - **3. (a)** Describe the three main phases of the audit. **[05]**
 - **(c)** What do you mean by fraud risk? From the following transactions identify whether it is 'financial reporting fraud' or 'misappropriation of assets fraud'.
     1. Using company car for personal use **[06]**
+    2. Delaying expenses, bringing forward revenues
+    3. Recording Fictitious revenues
+    4. Theft of stocks by employees
+    5. Understating expenses
 
 ### 2021 Examination - Question 4
 

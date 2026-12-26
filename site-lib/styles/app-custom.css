@@ -723,3 +723,104 @@ article#note-article h3.pyq-heading-with-action {
     display: none !important;
   }
 }
+
+/* Consistent touch targets and readable branding in the note reader. */
+#site-home-link {
+  width: auto !important;
+  min-width: 36px !important;
+  max-width: 156px !important;
+  padding-inline: 10px !important;
+  gap: 7px;
+  justify-content: flex-start !important;
+}
+
+#site-home-link .site-brand-label {
+  display: inline-block !important;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  :root { --header-height: 56px; }
+
+  header.obsidian-app-header {
+    height: var(--header-height) !important;
+    min-height: var(--header-height) !important;
+    max-height: var(--header-height) !important;
+    padding-inline: 8px !important;
+    gap: 6px !important;
+  }
+
+  header.obsidian-app-header button.tool-btn,
+  header.obsidian-app-header .header-title-badge,
+  header.obsidian-app-header #site-home-link,
+  header.obsidian-app-header .header-search-bar {
+    min-width: 44px !important;
+    min-height: 44px !important;
+    width: 44px !important;
+    height: 44px !important;
+    max-width: 44px !important;
+    max-height: 44px !important;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  header.obsidian-app-header .header-title-badge {
+    width: auto !important;
+    min-width: 44px !important;
+    max-width: 130px !important;
+    padding-inline: 8px !important;
+    gap: 7px;
+  }
+
+  header.obsidian-app-header #site-home-link {
+    width: auto !important;
+    min-width: 44px !important;
+    max-width: 130px !important;
+    padding-inline: 8px !important;
+  }
+
+  header.obsidian-app-header .header-search-bar {
+    display: inline-flex !important;
+    flex: none;
+    padding: 0 !important;
+    justify-content: center !important;
+  }
+
+  header.obsidian-app-header .header-search-bar .search-bar-placeholder,
+  header.obsidian-app-header .header-search-bar .search-bar-shortcut {
+    display: none !important;
+  }
+
+  .obsidian-sidebar.left,
+  .obsidian-sidebar.right,
+  .mobile-sidebar-backdrop {
+    top: var(--header-height) !important;
+  }
+
+  .obsidian-sidebar.left,
+  .obsidian-sidebar.right {
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .options-menu-wrapper .workspace-options-popover {
+    max-height: calc(100dvh - 72px) !important;
+  }
+}
+
+@media (max-width: 380px) {
+  header.obsidian-app-header #site-home-link .site-brand-label { display: none !important; }
+  header.obsidian-app-header .header-title-badge {
+    width: 44px !important;
+    max-width: 44px !important;
+    padding-inline: 0 !important;
+  }
+  header.obsidian-app-header #site-home-link {
+    width: 44px !important;
+    max-width: 44px !important;
+    padding-inline: 0 !important;
+  }
+}

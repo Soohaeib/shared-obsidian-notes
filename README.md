@@ -1,6 +1,6 @@
-# 🌌 Shared Obsidian Notes & Digital Garden Workspace
+# BBA Study — Public Course Reference Library
 
-A high-performance, platform-independent interactive digital garden and publishing workspace tailored for personal knowledge management (PKM), course notes, mathematical study guides, and visual diagrams. Built to work seamlessly with Obsidian vaults across Windows, macOS, and Linux.
+A responsive public library for BBA syllabi, syllabus maps, and past-year questions, generated from the local `BBA Study` Obsidian vault. The home page provides direct semester and reference-index links; each semester opens in the Obsidian-style reader, with search, note links, and responsive side panels.
 
 ---
 
@@ -34,7 +34,7 @@ A high-performance, platform-independent interactive digital garden and publishi
 
 ## 🌟 Overview & Architecture
 
-This repository acts as a published digital garden mirroring selected folders from your local Obsidian vault without any proprietary vendor lock-in.
+The public site mirrors selected, explicitly published folders from the local Obsidian vault. Its root page is a responsive course-library index, and each semester opens in a shared note reader.
 
 - **`BBA Study` Single Source of Truth:** Edit notes, frontmatter (`publish: true`), and wording in your local Obsidian vault (`BBA Study`). `note-res/` is a **generated mirror** populated by `sync_site.py`—do not rely on manual edits inside `note-res/`.
 - **Strict Opt-In Publishing & Solutions Blocking:** Only Markdown files explicitly tagged `publish: true` are indexed/published. `Solutions/` folders, standalone `*solution*.md` files, and `[[...solution...]]` wikilinks are blocked during sync, discovery, and linting.
@@ -48,14 +48,16 @@ This repository acts as a published digital garden mirroring selected folders fr
 ```text
 ├── locations.json              # Core path mapping, sync configuration & exclusion rules
 ├── note-res/                   # Primary container for all active notes and study folders
-│   ├── 4th Semester/           # BCC course notes, PYQs, and solution guides
-│   ├── 5th Semester/           # ACC course notes, syllabi, and raw PYQ collections
-│   └── AI Curated Notes/       # Structured notes, phase roadmaps, and SVG assets
+│   ├── Hub/                     # Published landing hub, including Overview of references.md
+│   ├── 6th Semester/            # ACC syllabi and upcoming course notes
+│   ├── 5th Semester/            # ACC course notes, syllabi, and raw PYQ collections
+│   └── 4th Semester/            # BCC course notes and PYQs
 ├── site-lib/                   # Client runtime assets & engines
 │   ├── vault-manifest.json     # Complete manifest mapping original paths to slugs
 │   ├── vault-index.json        # Index of all active notes, folders, and lookup tables
 │   ├── name-map.json           # Human-readable title mapping
-│   ├── html/viewer.html        # Single-page folder viewer template
+│   ├── html/landing.html       # Responsive public library home page template
+│   ├── html/viewer.html        # Shared semester folder reader template
 │   ├── styles/                 # Workspace styling (workspace.css, theme.css, app-custom.css)
 │   └── scripts/                # Dedicated modular runtime engines
 │       ├── app-reader.js       # Main note reader application controller
@@ -212,9 +214,7 @@ All synchronization rules and exclusions are configured in `locations.json`:
   "sourceVaultPaths": [
     "~/Documents/Obsidian Vault/BBA Study"
   ],
-  "vaultExclusionPaths": [
-    "/Expansion of Class Notes"
-  ],
+  "vaultExclusionPaths": [],
   "excludedFolders": [
     ".git",
     ".github",
@@ -242,9 +242,7 @@ All synchronization rules and exclusions are configured in `locations.json`:
     ".*\\.tmp$",
     ".*~$"
   ],
-  "lockedSections": {
-    "ai-comprehension": "NOTES_CURATED"
-  }
+  "lockedSections": {}
 }
 ```
 
@@ -254,11 +252,11 @@ All synchronization rules and exclusions are configured in `locations.json`:
 | :--- | :--- | :--- |
 | **`targetVaultDirectory`** | The root container inside the repo where synchronized notes live. | `"note-res"` |
 | **`sourceVaultPaths`** | Array of local paths to your Obsidian Vaults. Tilde (`~`) is expanded automatically. | `["~/Documents/Obsidian Vault/BBA Study"]` |
-| **`vaultExclusionPaths`** | Subfolders or paths inside the vault to strictly omit from syncing. | `["/Expansion of Class Notes"]` |
+| **`vaultExclusionPaths`** | Subfolders or paths inside the vault to strictly omit from syncing. | `[]` |
 | **`excludedFolders`** | System, VCS, build, and temporary folders to ignore globally. | `[".git", "node_modules", ".obsidian", ".trash"]` |
 | **`excludedFiles`** | System and lockfiles to ignore globally. | `[".DS_Store", "desktop.ini", "Thumbs.db"]` |
 | **`excludedPatterns`** | Regular expressions matching transient/backup file names. | `["^\\..*", ".*\\.bak$", ".*\\.tmp$"]` |
-| **`lockedSections`** | Optional section keys requiring passcode access. | `{"ai-comprehension": "NOTES_CURATED"}` |
+| **`lockedSections`** | Optional planet keys requiring passcode access. | `{}` |
 
 ---
 

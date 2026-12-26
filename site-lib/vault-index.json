@@ -20,95 +20,95 @@
     "5th-semester/pyq-acc-303.md",
     "5th-semester/pyq-acc-304.md",
     "5th-semester/pyq-acc-305.md",
-    "6th-semester/syllabus-6th-semester.md",
-    "overview-of-references.md"
+    "6th-semester/others/syllabus-6th-semester.md",
+    "hub/overview-of-references.md"
   ],
   "folders": [
     "4th-semester",
     "5th-semester",
     "6th-semester",
-    "overview-of-references.md"
+    "hub"
   ],
   "lookup": {
-    "Overview of references": {
-      "path": "overview-of-references.md",
-      "folder": "overview-of-references.md",
-      "relInFolder": "",
-      "title": "BBA Study Hub \u2014 Syllabus, Maps & PYQs",
-      "originalName": "Overview of references",
-      "isHome": false
-    },
-    "overview of references": {
-      "path": "overview-of-references.md",
-      "folder": "overview-of-references.md",
-      "relInFolder": "",
-      "title": "BBA Study Hub \u2014 Syllabus, Maps & PYQs",
-      "originalName": "Overview of references",
-      "isHome": false
-    },
-    "overview-of-references.md": {
-      "path": "overview-of-references.md",
-      "folder": "overview-of-references.md",
-      "relInFolder": "",
-      "title": "BBA Study Hub \u2014 Syllabus, Maps & PYQs",
-      "originalName": "Overview of references",
-      "isHome": false
-    },
-    "overview-of-references": {
-      "path": "overview-of-references.md",
-      "folder": "overview-of-references.md",
-      "relInFolder": "",
-      "title": "BBA Study Hub \u2014 Syllabus, Maps & PYQs",
-      "originalName": "Overview of references",
-      "isHome": false
-    },
-    "BBA Study Hub \u2014 Syllabus, Maps & PYQs": {
-      "path": "overview-of-references.md",
-      "folder": "overview-of-references.md",
-      "relInFolder": "",
-      "title": "BBA Study Hub \u2014 Syllabus, Maps & PYQs",
-      "originalName": "Overview of references",
-      "isHome": false
-    },
-    "bba study hub \u2014 syllabus, maps & pyqs": {
-      "path": "overview-of-references.md",
-      "folder": "overview-of-references.md",
-      "relInFolder": "",
-      "title": "BBA Study Hub \u2014 Syllabus, Maps & PYQs",
-      "originalName": "Overview of references",
-      "isHome": false
-    },
     "Syllabus 6th Semester": {
-      "path": "6th-semester/syllabus-6th-semester.md",
+      "path": "6th-semester/others/syllabus-6th-semester.md",
       "folder": "6th-semester",
-      "relInFolder": "syllabus-6th-semester.md",
+      "relInFolder": "others/syllabus-6th-semester.md",
       "title": "Syllabus 6th Semester",
       "originalName": "Syllabus 6th Semester",
-      "isHome": false
+      "isHome": true
     },
     "syllabus 6th semester": {
-      "path": "6th-semester/syllabus-6th-semester.md",
+      "path": "6th-semester/others/syllabus-6th-semester.md",
       "folder": "6th-semester",
-      "relInFolder": "syllabus-6th-semester.md",
+      "relInFolder": "others/syllabus-6th-semester.md",
       "title": "Syllabus 6th Semester",
       "originalName": "Syllabus 6th Semester",
-      "isHome": false
+      "isHome": true
     },
-    "6th-semester/syllabus-6th-semester.md": {
-      "path": "6th-semester/syllabus-6th-semester.md",
+    "6th-semester/others/syllabus-6th-semester.md": {
+      "path": "6th-semester/others/syllabus-6th-semester.md",
       "folder": "6th-semester",
-      "relInFolder": "syllabus-6th-semester.md",
+      "relInFolder": "others/syllabus-6th-semester.md",
       "title": "Syllabus 6th Semester",
       "originalName": "Syllabus 6th Semester",
-      "isHome": false
+      "isHome": true
     },
     "syllabus-6th-semester": {
-      "path": "6th-semester/syllabus-6th-semester.md",
+      "path": "6th-semester/others/syllabus-6th-semester.md",
       "folder": "6th-semester",
-      "relInFolder": "syllabus-6th-semester.md",
+      "relInFolder": "others/syllabus-6th-semester.md",
       "title": "Syllabus 6th Semester",
       "originalName": "Syllabus 6th Semester",
-      "isHome": false
+      "isHome": true
+    },
+    "Overview of references": {
+      "path": "hub/overview-of-references.md",
+      "folder": "hub",
+      "relInFolder": "overview-of-references.md",
+      "title": "BBA Study Hub \u2014 Syllabus, Maps & PYQs",
+      "originalName": "Overview of references",
+      "isHome": true
+    },
+    "overview of references": {
+      "path": "hub/overview-of-references.md",
+      "folder": "hub",
+      "relInFolder": "overview-of-references.md",
+      "title": "BBA Study Hub \u2014 Syllabus, Maps & PYQs",
+      "originalName": "Overview of references",
+      "isHome": true
+    },
+    "hub/overview-of-references.md": {
+      "path": "hub/overview-of-references.md",
+      "folder": "hub",
+      "relInFolder": "overview-of-references.md",
+      "title": "BBA Study Hub \u2014 Syllabus, Maps & PYQs",
+      "originalName": "Overview of references",
+      "isHome": true
+    },
+    "overview-of-references": {
+      "path": "hub/overview-of-references.md",
+      "folder": "hub",
+      "relInFolder": "overview-of-references.md",
+      "title": "BBA Study Hub \u2014 Syllabus, Maps & PYQs",
+      "originalName": "Overview of references",
+      "isHome": true
+    },
+    "BBA Study Hub \u2014 Syllabus, Maps & PYQs": {
+      "path": "hub/overview-of-references.md",
+      "folder": "hub",
+      "relInFolder": "overview-of-references.md",
+      "title": "BBA Study Hub \u2014 Syllabus, Maps & PYQs",
+      "originalName": "Overview of references",
+      "isHome": true
+    },
+    "bba study hub \u2014 syllabus, maps & pyqs": {
+      "path": "hub/overview-of-references.md",
+      "folder": "hub",
+      "relInFolder": "overview-of-references.md",
+      "title": "BBA Study Hub \u2014 Syllabus, Maps & PYQs",
+      "originalName": "Overview of references",
+      "isHome": true
     },
     "PYQ ACC 305": {
       "path": "5th-semester/pyq-acc-305.md",
@@ -1674,7 +1674,11 @@
     "4th-semester/others/ob-lo-notes.md": "OB LO Notes",
     "6th-semester": "6th Semester",
     "6th-semester/syllabus-6th-semester.md": "Syllabus 6th Semester",
-    "overview-of-references.md": "BBA Study Hub \u2014 Syllabus, Maps & PYQs"
+    "overview-of-references.md": "BBA Study Hub \u2014 Syllabus, Maps & PYQs",
+    "6th-semester/others": "Others",
+    "6th-semester/others/syllabus-6th-semester.md": "Syllabus 6th Semester",
+    "hub": "Hub",
+    "hub/overview-of-references.md": "BBA Study Hub \u2014 Syllabus, Maps & PYQs"
   },
   "lockedSections": {}
 }

@@ -2,6 +2,7 @@
 aliases: [6th Semester Syllabus, ACC 306-310 Syllabus]
 tags: [syllabus, bba, 6th-semester, accounting]
 publish: true
+home: true
 ---
 # Department of Accounting — University of Chittagong
 ## 6th Semester Detailed Syllabi (BBA)

@@ -4,7 +4,7 @@ publish: true
 
 # Bangladesh Studies and Economic Development (BCC 210)
 
-## Part A - Chapter 1: History of Bangladesh
+## Chapter 1 (Part A): History of Bangladesh
 
 ### 2024 Examination - Question 1
 
@@ -22,7 +22,7 @@ publish: true
 
 - **(a)** Write a brief on the history of Bangladesh mentioning Pakistan movement and the birth of Pakistan, language movement (1948-1952), Juktafront election of 1954, six points program of 1966, mass upsurge of 1969, election of 1970 and birth of Bangladesh in 1971. **\[09]**
 
-## Part A - Chapter 2: Physical and Natural Resources of Bangladesh
+## Chapter 2 (Part A): Physical and Natural Resources of Bangladesh
 
 ### 2024 Examination - Question 2
 
@@ -48,7 +48,7 @@ publish: true
 
 - **(b)** Mention some mineral resources of Bangladesh. What are the environmental problems arises with economic development? Explain. **\[7]**
 
-## Part A - Chapter 3: Political, Administrative and Legal Structure of Bangladesh
+## Chapter 3 (Part A): Political, Administrative and Legal Structure of Bangladesh
 
 ### 2023 Examination - Question 1
 
@@ -62,7 +62,7 @@ publish: true
 
 - **(b)** What do you know about the constitution of Bangladesh? Discuss the features of constitution-1972 of people's republic of Bangladesh.
 
-## Part A - Chapter 4: Socio-culture of Bangladesh
+## Chapter 4 (Part A): Socio-culture of Bangladesh
 
 ### 2023 Examination - Question 2
 
@@ -72,7 +72,7 @@ publish: true
 
 - **(c)** Briefly discuss the social and cultural problems of Bangladesh.
 
-## Part B - Chapter 1: Concepts and Approaches of Economics of Development
+## Chapter 1 (Part B): Concepts and Approaches of Economics of Development
 
 ### 2024 Examination - Question 3
 
@@ -114,7 +114,7 @@ publish: true
 
 - **(a)** Distinguish between economic growth and economic development? How can you measure the Human Development Index (HDI)? **\[7]**
 
-## Part B - Chapter 2: Development Theories and Growth Models
+## Chapter 2 (Part B): Development Theories and Growth Models
 
 ### 2024 Examination - Question 5
 
@@ -192,7 +192,7 @@ publish: true
 
 - **(b)** Discuss the theories of balanced and unbalanced growth. Which model do you support to be applicable for developing country like Bangladesh? **\[8]**
 
-## Part B - Chapter 3: Fundamental Issues and Strategies of Economic Development of Bangladesh
+## Chapter 3 (Part B): Fundamental Issues and Strategies of Economic Development of Bangladesh
 
 ### 2024 Examination - Question 4
 
@@ -262,7 +262,7 @@ publish: true
 
 - **(b)** Explain the problems of technology transfer to LDCs from developed countries. What is the appropriate package of technology transfer in Bangladesh? **\[7]**
 
-## Part B - Chapter 4: Local and International Measures for Economic Development
+## Chapter 4 (Part B): Local and International Measures for Economic Development
 
 ### 2024 Examination - Question 2
 
@@ -362,7 +362,7 @@ publish: true
 
 - **(b)** Explain the effects and safe limits of deficit financing on economic development in Bangladesh. **\[7]**
 
-## Part B - Chapter 5: Comparative Analysis of Developed countries and Lessons for Bangladesh
+## Chapter 5 (Part B): Comparative Analysis of Developed countries and Lessons for Bangladesh
 
 ### 2024 Examination - Question 7
 

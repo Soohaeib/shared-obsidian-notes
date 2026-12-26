@@ -1,15 +1,5 @@
 [
   {
-    "type": "file",
-    "originalName": "Overview of references",
-    "originalPath": "Overview of references.md",
-    "slugPath": "overview-of-references.md",
-    "planetSlug": "overview-of-references.md",
-    "isHome": false,
-    "title": "BBA Study Hub \u2014 Syllabus, Maps & PYQs",
-    "isMarkdown": true
-  },
-  {
     "type": "folder",
     "originalName": "6th Semester",
     "originalPath": "6th Semester",
@@ -17,13 +7,37 @@
     "planetSlug": "6th-semester"
   },
   {
+    "type": "folder",
+    "originalName": "Others",
+    "originalPath": "6th Semester/Others",
+    "slugPath": "6th-semester/others",
+    "planetSlug": "6th-semester"
+  },
+  {
     "type": "file",
     "originalName": "Syllabus 6th Semester",
-    "originalPath": "6th Semester/Syllabus 6th Semester.md",
-    "slugPath": "6th-semester/syllabus-6th-semester.md",
+    "originalPath": "6th Semester/Others/Syllabus 6th Semester.md",
+    "slugPath": "6th-semester/others/syllabus-6th-semester.md",
     "planetSlug": "6th-semester",
-    "isHome": false,
+    "isHome": true,
     "title": "",
+    "isMarkdown": true
+  },
+  {
+    "type": "folder",
+    "originalName": "Hub",
+    "originalPath": "Hub",
+    "slugPath": "hub",
+    "planetSlug": "hub"
+  },
+  {
+    "type": "file",
+    "originalName": "Overview of references",
+    "originalPath": "Hub/Overview of references.md",
+    "slugPath": "hub/overview-of-references.md",
+    "planetSlug": "hub",
+    "isHome": true,
+    "title": "BBA Study Hub \u2014 Syllabus, Maps & PYQs",
     "isMarkdown": true
   },
   {

@@ -19,7 +19,7 @@ publish: true
 ### Question 1
 
 - (a) "Investment, financing and dividend decisions are all interrelated." Comment. **[03]**
-- (b) "To avoid the problem of shortage and surplus of funds, what is required in Financial management? Name the concept and explain four points of importance. **[04]**
+- (b) To avoid the problem of shortage and surplus of funds, what is required in Financial management? Name the concept and explain four points of importance. **[04]**
 - (c) Explain why the following statements appearing in the objectives of two well-known listed companies are not necessarily contradictory? **[04]**
   > "We never confuse why we exist - to create the maximum possible returns to our shareholders."
   > "In everything the company does, it is committed to creating wealth always with integrity, for our employees, customers, suppliers and the community in which we operate."
@@ -125,7 +125,7 @@ A firm is evaluating a proposal to install a new production machine to expand it
 
 - (a) What are the possible alternative financial goals of the organization? Which one do you recommend and why? **[06]**
 - (b) Point out the decisions that are made by financial manager. Explain. **[05]**
-- (c) What do mean by agency costs? How can this costs be minimized? **[04]**
+- (c) What do you mean by agency costs? How can this costs be minimized? **[04]**
 
 ### Question 2
 
@@ -397,7 +397,9 @@ Also assume that Intex Corporation is going to invest one-third of its available
 | **Value of average stock maintained:** | |
 | &nbsp;&nbsp;Raw material | 325 |
 | &nbsp;&nbsp;Work-in-progress | 355 |
-| &nbsp;&nbsp;Finished Goods | 265 | **[09]**
+| &nbsp;&nbsp;Finished Goods | 265 |
+
+**[09]**
 
 ### Question 5
 

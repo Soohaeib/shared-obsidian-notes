@@ -314,8 +314,6 @@ Selling expenses......$80,000
 
 **Tracking Ref:** Course Code ACC 310 | BBA 6th Semester 2022
 
-- **3.** The annual requirement of the materials is 5000 tons. The delivery cost per order is $1,200 and the annual stock holding cost is estimated at 20 per cent of the average inventory. The purchase department wants you the following purchase options and advise which among them will be the most economical order quantity, presenting the information in a tabular form. The purchase quantity options to be considered are: 400 tons, 500 tons, 1,000 tons, 2000 tons, and 3,000 tons.
-
 The following cost and inventory data are taken from the accounting records of Mason Company for the year ended 31st December 2021:
 
 Finished goods inventory, beginning......$40,000
@@ -740,6 +738,8 @@ $$
 
 **[6]**
 
+- **3.** The annual requirement of the materials is 5000 tons. The delivery cost per order is $1,200 and the annual stock holding cost is estimated at 20 per cent of the average inventory. The purchase department wants you the following purchase options and advise which among them will be the most economical order quantity, presenting the information in a tabular form. The purchase quantity options to be considered are: 400 tons, 500 tons, 1,000 tons, 2000 tons, and 3,000 tons.
+
 --------------------------------------------------------------------------------
 
 ## Chapter 4: Labor Costing
@@ -889,7 +889,7 @@ Normal working hours per day is 8 hours. Normal rate per hour is $15. Overtime r
     iv. Additional production bonus is taka 10 for each percentage of actual production exceeding 80% actual production over standard (e.g., 79% nil, 81% taka 10, 82% taka 20, and so on).
     v. Fixed dearness allowance: taka 100 per month.
 
-Standard production for an employee in the Finishing Department is 20 units per hour in an 8-hour day. The hourly wage rate is 100 Taka. Calculate the employee's earnings under each of the following conditions:
+- **(d)** Standard production for an employee in the Finishing Department is 20 units per hour in an 8-hour day. The hourly wage rate is 100 Taka. Calculate the employee's earnings under each of the following conditions:
 
 - **i.** If an incentive plan is used, with the worker receiving 90% of time saved each day, and records indicate:
 
@@ -1016,7 +1016,7 @@ Normal working hours per day is 8 hours. Normal rate per hour is $15. Overtime r
 **Tracking Ref:** Course Code ACC 304 | BBA 5th Semester 2024
 
 - **6. a)** Define overhead cost. Explain different types of overhead cost. **[03]**
-- **b)** XYZ company has decided to distribute the cost of service departments by algebraic method. The production departments are Department A and Department B. The service departments are Boiler house and Pump room. The maonthly data are:
+- **b)** XYZ company has decided to distribute the cost of service departments by algebraic method. The production departments are Department A and Department B. The service departments are Boiler house and Pump room. The monthly data are:
 
 $$
 \renewcommand{\arraystretch}{1.2}

@@ -404,6 +404,8 @@
           leftSidebar.classList.remove('collapsed');
           btnLeft.classList.add('active');
         }
+        btnLeft.setAttribute('aria-expanded', String(this.isLeftOpen));
+        leftSidebar.toggleAttribute('inert', !this.isLeftOpen);
       }
 
       if (rightSidebar && btnRight) {
@@ -414,6 +416,8 @@
           rightSidebar.classList.remove('collapsed');
           btnRight.classList.add('active');
         }
+        btnRight.setAttribute('aria-expanded', String(this.isRightOpen));
+        rightSidebar.toggleAttribute('inert', !this.isRightOpen);
       }
 
       const noteContainer = document.getElementById('note-container');
@@ -456,8 +460,10 @@
       if (mobileBackdrop) {
         if (window.innerWidth <= 768 && (this.isLeftOpen || this.isRightOpen)) {
           mobileBackdrop.classList.add('is-active');
+          mobileBackdrop.setAttribute('aria-hidden', 'false');
         } else {
           mobileBackdrop.classList.remove('is-active');
+          mobileBackdrop.setAttribute('aria-hidden', 'true');
         }
       }
     }
@@ -525,7 +531,7 @@
         this.themeMode = 'dark'; this.theme = 'dark';
         localStorage.setItem('obsidian_theme_mode', 'dark');
         this.applyPreferences();
-        this.showToast('Cosmic dark mode activated');
+        this.showToast('Dark mode activated');
       });
 
       document.getElementById('opt-btn-mode-light')?.addEventListener('click', () => {
@@ -1707,7 +1713,7 @@
       const formatted = this.formatFolderTitle(this.currentFolder);
       const sidebarTitle = document.querySelector('.sidebar-title');
       if (sidebarTitle) sidebarTitle.innerText = `${formatted} Notes`;
-      if (!document.title.includes(formatted)) document.title = `BBA ${formatted} — Shared Obsidian Notes`;
+      if (!document.title.includes(formatted)) document.title = `BBA ${formatted} — BBA Study`;
     }
 
     updateBreadcrumbs(folder, fileName) {

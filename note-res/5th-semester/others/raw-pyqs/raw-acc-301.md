@@ -275,8 +275,8 @@ The comparative statement of financial position and income statement for Shi Gro
 **Required:**
 
 - (a) Compare and contrast the direct method and the indirect method for reporting cash flows from operating activities. **[03]**
-- (b) Prepare a statement of cash flows for Shai Group for the year ended December 31, 2025, using the indirect method. **[08]**
-- (c) Using the direct method, calculate only the net cash flow from operating activities for Shai Group for the year ended December 31, 2025. **[04]**
+- (b) Prepare a statement of cash flows for Shi Group for the year ended December 31, 2025, using the indirect method. **[08]**
+- (c) Using the direct method, calculate only the net cash flow from operating activities for Shi Group for the year ended December 31, 2025. **[04]**
 
 ### Question 7
 
@@ -364,7 +364,7 @@ Prepare all necessary entries in general journal form for Sanford SA. **[05]**
 |      | 10-year, 11% bond, December 31, 2012, interest payable annually        | $40,000,000 |
 |      | 6-year, 10% note, dated December 31, 2016, interest payable annually   | $16,000,000 |
 | II   | March 1, 2019, expenditure included land costs of $150,000             |             |
-| II   | Interest revenue earned in 2019 on funds related to specific borrowing | $49,000     |
+| III  | Interest revenue earned in 2019 on funds related to specific borrowing | $49,000     |
 
 **Instructions:**
 
