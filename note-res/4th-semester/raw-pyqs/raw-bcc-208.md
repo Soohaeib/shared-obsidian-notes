@@ -11,18 +11,26 @@ tags: [bba, 4th-semester, bcc-208, raw-pyq]
 **Standard Format:** 4 Hours | 75 Marks | Answer any FIVE questions sequentially/serially *(2021: Q7 mandatory + any 4 from Q1–Q6)*.
 
 ---
+
 ## 2024 Final Examination
+
 **Tracking Ref:** Course Code BCC-208 | BBA 4th Semester 2024
+
 ### Question 1
+
 - (a) Define entrepreneur, corporate entrepreneurship and entrepreneurship. **[03]**
 - (b) Discuss the qualities of successful entrepreneur. **[04]**
 - (c) Explain the steps of entrepreneurial process. **[08]**
+
 ### Question 2
+
 - (a) Briefly explain the difference between opportunity and ideas. **[02]**
 - (b) Identify and describe techniques entrepreneurs use to generate ideas. **[05]**
 - (c) Define business plan. Explain the two primary reasons for writing a business plan. **[03]**
 - (d) Suppose one of your friends wants to start a business. Give him a guideline for writing a business plan. **[05]**
+
 ### Question 3
+
 - (a) Explain the role of feasibility analysis in developing successful business ideas. **[02]**
 - (b) Mention the four main components of a properly conducted feasibility analysis. **[02]**
 - (c) Point out some methods used for an effective product/service feasibility analysis. **[03]**
@@ -33,7 +41,9 @@ tags: [bba, 4th-semester, bcc-208, raw-pyq]
     - i. Which part of Tariq's feasibility analysis seems most critical to decide before launching? Why?
     - ii. How could Tariq use low-cost experiments to test farmers' willingness to pay?
     - iii. What "fatal flaw" could still threaten this business, even if everything looks feasible?
+
 ### Question 4
+
 - (a) What is the best time for a firm to develop its business model? **[02]**
 - (b) Mention 2 reasons for writing a business plan. Who reads the plan and what are they looking for when doing so? **[03]**
 - (c) Briefly point out the main contents of a business plan. **[04]**
@@ -43,13 +53,17 @@ tags: [bba, 4th-semester, bcc-208, raw-pyq]
     - i. Identify the key components of Rafiq's business plan.
     - ii. How does Ecopack's value proposition address a market need in Bangladesh?
     - iii. How can a strong business plan help Rafiq secure funding from investors?
+
 ### Question 5
+
 - (a) What are the prerequisites for building a strong ethical culture in a firm? **[03]**
 - (b) Briefly discuss the 4 main financial objectives of an entrepreneurial firm. **[04]**
 - (c) What is forecast? What factors does a firm use to create its forecasts of future income and expenses? **[03]**
 - (d) Define liability of newness. How can a new venture overcome the liability of newness? **[03]**
 - (e) Why do firms prepare pro forma balance sheet? **[02]**
+
 ### Question 6
+
 - (a) Why do startup firms need capital investments? Will they be able to sustain themselves without the capital investment? **[03]**
 - (b) What are the sources of personal financing available to entrepreneurs? **[03]**
 - (c) Define intellectual property. What are the four key forms of intellectual property? **[03]**
@@ -59,7 +73,9 @@ tags: [bba, 4th-semester, bcc-208, raw-pyq]
     - i. What forms of intellectual property protection are most relevant to Nusrat's business?
     - ii. How can trademark registration help protect Heritage Threads?
     - iii. What steps should Nusrat take immediately to safeguard her brand and designs?
+
 ### Question 7
+
 - (a) The Ahmed family has been running a traditional handicraft business in Kushtia for over 30 years. Initially started by the father, the business specialized in producing hand woven nakshi kantha and jute-based products, which became popular among local buyers and tourists. With time, the second generation—two sons and a daughter—joined the venture. However, conflicts have arisen regarding the business's future direction.
 
     The father prefers to maintain the traditional model, focusing on loyal local customers. On the other hand, the younger members want to modernize operations—introducing e-commerce, targeting international markets, and adopting professional management practices. Disagreements over succession planning, profit-sharing, and decision-making have created tension.
@@ -80,9 +96,13 @@ tags: [bba, 4th-semester, bcc-208, raw-pyq]
     - iv. What policy measures could further encourage women entrepreneurship in Bangladesh?
 
 ---
+
 ## 2023 Final Examination
+
 **Tracking Ref:** Course Code BCC 208 | BBA 4th Semester 2023
+
 ### Question 1
+
 - (a) Define Entrepreneurship. "Entrepreneurs Are Born, Not Made"- is it a myth or reality? Explain. **[04]**
 - (b) Briefly explain the steps of the entrepreneurial process. **[05]**
 - (c) Arif Hossain, from Sylhet, Bangladesh, grew up in a modest farming family. Despite financial struggles, his parents emphasized the importance of education. After completing his business administration degree, Arif developed an interest in entrepreneurship, seeing it as a way to solve local challenges.
@@ -95,16 +115,22 @@ tags: [bba, 4th-semester, bcc-208, raw-pyq]
     - i. Explain why educated people like Arif Hossain choose to start their businesses.
     - ii. How did Green Harvest affect farms and the farming business?
     - iii. What entrepreneurial traits did Arif exhibit?
+
 ### Question 2
+
 - (a) Briefly explain the difference between opportunity and idea. **[02]**
 - (b) Identify and describe techniques entrepreneurs use to generate ideas. **[05]**
 - (c) Define the business plan. Explain the two primary reasons for writing a business plan. **[03]**
 - (d) Suppose one of your friends wants to start a business. Give him a guideline for writing a business plan. **[05]**
+
 ### Question 3
+
 - (a) Define feasibility analysis and explain its importance briefly. **[04]**
 - (b) Imagine, after graduation, you want to start a restaurant at your university campus. What factors should you consider in conducting a market feasibility analysis for your business? How can you assess the financial feasibility? **[06]**
 - (c) Explain the internal and external growth strategy for entrepreneurial firms. **[05]**
+
 ### Question 4
+
 - (a) Alacritech, a start-up firm, accused Microsoft of violating two of its patents on technology designed to improve the speed of network-connected computers. Initially, Alacritech shared its technology with Microsoft, hoping the company would license it. However, Microsoft declined and later introduced a similar technology called Chimney. After Alacritech's second attempt to license the technology was rejected, it filed a lawsuit claiming patent infringement. Microsoft argued that its technology was developed independently. The U.S. District Court in San Francisco issued a preliminary injunction preventing Microsoft from selling products with the disputed technology. Eventually, the case was settled out of court, with Microsoft agreeing to license Alacritech's technology. **[03+02=05]**
 
     **Required:**
@@ -113,15 +139,21 @@ tags: [bba, 4th-semester, bcc-208, raw-pyq]
 - (b) Define trade secrets with example. **[02]**
 - (c) Define intellectual property. How does it differ from other properties like land, buildings, etc.? **[05]**
 - (d) Define copyright. What is protected by copyright? **[03]**
+
 ### Question 5
+
 - (a) Would you prefer to be a social entrepreneur, a commercial entrepreneur with social values, or a sustainable entrepreneur? Explain. **[04]**
 - (b) Imagine you want to start a business. As an entrepreneur, explain the sources from where you can arrange funds to start or grow your business. **[07]**
 - (c) State the problems and constraints faced by the entrepreneur of Bangladesh. **[04]**
+
 ### Question 6
+
 - (a) What are the ethical considerations in entrepreneurship development? **[06]**
 - (b) Describe the key aspects of standard business models and disruptive business models. **[06]**
 - (c) State the elements of a new venture team. **[03]**
+
 ### Question 7
+
 - (a) Read the following case:
 
     > [!example] Case Study: TOMS Shoes - A Business with Purpose
@@ -151,13 +183,19 @@ tags: [bba, 4th-semester, bcc-208, raw-pyq]
     - ii. How does Anika's business contribute to Bangladesh's economic and social development?
 
 ---
+
 ## 2022 Final Examination
+
 **Tracking Ref:** Course Code BCC 208 | BBA 4th Semester (Final-term) 2022
+
 ### Question 1
+
 - (a) Define Entrepreneur and Entrepreneurship. "All you need is money to be an entrepreneur." Is it a myth or reality? Explain. **[05]**
 - (b) Do you agree with the notion that entrepreneurs are born and not made? Explain your answer. **[04]**
 - (c) Briefly explain the skills and abilities required to execute a business idea effectively. **[06]**
+
 ### Question 2
+
 - (a) Read the following case:
 
     > [!example] Case Study: Rajesh & GreenFields
@@ -177,7 +215,9 @@ tags: [bba, 4th-semester, bcc-208, raw-pyq]
 
     What are the generational differences in entrepreneurial activity? Which generation group are you in? Do you think your generation has a better opportunity to become entrepreneurs than the generations of pre-internet world?
 - (c) What are the components of a university based entrepreneurship ecosystem? Are you studying in an entrepreneurial university? Explain your answer. **[03]**
+
 ### Question 3
+
 - (a) Read the following case:
 
     > [!example] Case Study: Sarah's Renewable Energy Startup
@@ -193,17 +233,23 @@ tags: [bba, 4th-semester, bcc-208, raw-pyq]
     - i. From the above case, discuss the characteristics of firms with higher entrepreneurial intensity. **[2.5]**
     - ii. How does google differ from a conservative firm? **[2.5]**
 - (c) What are the four specific areas of risk that entrepreneurs face? How can an entrepreneur deal with stress? **[05]**
+
 ### Question 4
+
 - (a) You are planning to start a 'Female only Gym' inside or near the Chittagong University campus. The Gym will have the following advantages, among others: Privacy and comfort, developing a supportive community, tailored workouts and classes, fostering self-esteem to the female students, safety concerns, reducing gender stereotypes in the society, health and hygiene support.
     - i. Prepare a concept statement for 'Female only Gym'. **[06]**
     - ii. Briefly explain how will you conduct organizational and financial feasibility analysis for your new venture. **[04]**
 - (b) What are the causes of small business failure? Draw a funding matrix to show a balanced debt-equity ratio for the business. **[05]**
+
 ### Question 5
+
 - (a) Write your understanding of a business plan. What are the advantages of preparing a business plan for a new venture? **[04]**
 - (b) Briefly explain the differences among a summary business plan, a full business plan, and an operational business plan. **[05]**
 - (c) If you are developing a completely new product or service, what type of information should you include in your business plan regarding the status of the development efforts? **[04]**
 - (d) Who reads the business plan? **[02]**
+
 ### Question 6
+
 - (a) Read the following case:
 
     > [!example] Case Study: Dhaka Commercial Evictions
@@ -221,16 +267,22 @@ tags: [bba, 4th-semester, bcc-208, raw-pyq]
     - ii. If you started a business, how would you go about determining the proper licenses and permits to obtain, and whether there are additional government regulations that affect the product or service you plan to offer? Relate your answer to the above case. **[04]**
 - (b) Discuss the actions founders can take to establish a strong ethical culture in their entrepreneurial ventures.
 - (c) Discuss the steps entrepreneurs can take to avoid legal disputes and complications.
+
 ### Question 7
+
 - (a) Describe a new-venture team and discuss the primary elements that form such a team.
 - (b) What are the common mistakes made in putting together a new-venture team
 - (c) Is it possible for a firm to grow too fast? What are the warning signs that a business is growing too fast?
 - (d) Discuss the six most common reasons firms pursue growth.
 
 ---
+
 ## 2021 Final Examination
+
 **Tracking Ref:** Course Code ACC-307 | BBA 6th Semester 2021 *(Answer Q7 mandatory + any 4 from Q1–Q6)*
+
 ### Question 1
+
 - (a) Define the term: 'corporate entrepreneurship'. Name some organizations with high entrepreneurial intensity. **[03]**
 - (b) Do entrepreneurs suffer more from mental disorders than other people? Answer the question considering the dark side of entrepreneurship. **[04]**
 - (c) Islam is a successful first-generation entrepreneur who migrated from a remote village of Sonagazi, Noakhali to Chittagong City. He started out as a mechanic in Chittagong and dreamed of building a better future for his next generation. Islam was thrifty and disciplined. Although in a low-status occupation, he was very proud of how hard he worked. He took a few attempts with calculated risk and that paid off until he could open his own garage and he now runs a successful franchise business of several dozen oil and lube operations, where he trains other mechanics.
@@ -243,20 +295,28 @@ tags: [bba, 4th-semester, bcc-208, raw-pyq]
     - i. In your own experience, what are the social and cultural reasons that Islam's children are underachievers?
     - ii. Do you know people who are like Islam's children? Are you like them?
     - iii. What would you recommend 'to kick some sense' into their heads?
+
 ### Question 2
+
 - (a) "Digital social media explore opportunities for women entrepreneurship in Bangladesh". Explain from a critical perspective. **[04]**
 - (b) How does cultural diversity affect entrepreneurship development? Explain your answer from theoretical background. **[04]**
 - (c) Identify and explain the technical aspects that stimulate entrepreneurship development. **[04]**
 - (d) What are the basic principles of entrepreneurship cycle? **[03]**
+
 ### Question 3
+
 - (a) What are the personnel management problems faced by the small entrepreneurs in Bangladesh. Suggest some remedies for them. **[05]**
 - (b) What are the government and non-government supporting institutions to entrepreneurship development in Bangladesh. Elaborate the function of SME Foundation and BSCIC regarding entrepreneurship development. **[05]**
 - (c) What are the causes of small business failure? **[05]**
+
 ### Question 4
+
 - (a) Identify the challenges in new product development. **[04]**
 - (b) Discuss the steps in conducting marketing research. **[06]**
 - (c) What problems do small firms face in financing? Explain briefly. **[05]**
+
 ### Question 5
+
 - (a) You are planning to open a restaurant near the CU Railway Station targeting the students of CU. Your target customer will be those students who either earn a good amount (more than Tk. 20,000) or received the same from their parents. Prepare a concept statement for the restaurant. Briefly write how would you use the concept statement to conduct a buying intention survey. **[06]**
 - (b) What are the differences between a full business plan and operational plan. Describe the red flags in writing business plans. **[05]**
 - (c) The following figure shows Dell's approach to selling PCs versus Traditional Manufacturers'. Based on the figure, describe the concept of business model innovation. **[04]**
@@ -278,10 +338,13 @@ end
 ```
 
 ### Question 6
+
 - (a) Suppose you, as an owner, are struggling to tackle the legal complexities of your start-up business. What are some of the more important criteria you will consider when selecting a consultant lawyer for your new firm? **[05]**
 - (b) Briefly discuss the stages in the organizational life cycle. **[05]**
 - (c) What are the steps involved in setting up a franchise system? Differentiate between a product and trademark franchise and a business format franchise with appropriate example. **[05]**
+
 ### Question 7
+
 > [!info] Article Text Reference: Failures in the Bangladeshi Market & Global Context **[15]**
 >
 > In the age of mass digitalization, BTCL launched locally assembled laptop branded as Doel. It was assumed that Doel would capture entire market of Bangladesh. But Bangladeshi locally assembled laptop Doel failed in marketing competition with HP, Asus and other globally recognized brands. The consumers of Bangladesh are habituated to buy at lower price, but when it comes to the question of electric equipment, they like to purchase the one of higher quality in spite of premium pricing. This is cent percent true for products like laptop. If you offer someone a laptop of low configuration, he will rather buy a mobile of better configuration with the same price. If you think consumers compromise with brand quality in all cases, you are wrong. 'One size fits all' is a mass marketing concept which has become back dated recently.
@@ -300,63 +363,95 @@ end
 - (c) Is it possible for something to be an enticing business idea but a poor business? Explain your answer with an appropriate example from the above article.
 
 ---
+
 ## 2020 Final Examination
+
 **Tracking Ref:** Course Code ACC 307 | BBA 6th Semester 2020
+
 ### Question 1
+
 - (a) Define entrepreneur and entrepreneurship. **[03]**
 - (b) Explain the major tasks of an entrepreneur. **[05]**
 - (c) What are the essential characteristics of an entrepreneur? Explain in brief **[04]**
 - (d) Differentiate entrepreneur and intrapreneur. **[03]**
+
 ### Question 2
+
 - (a) What is the difference between an opportunity and idea? **[03]**
 - (b) Describe the three general approaches entrepreneurs use to identify opportunities. **[06]**
 - (c) Explain how to use the techniques to generate new business ideas. **[06]**
+
 ### Question 3
+
 - (a) What is feasibility analysis? **[03]**
 - (b) When to conduct a feasibility analysis? **[03]**
 - (c) Discuss different forms of feasibility analysis. **[09]**
+
 ### Question 4
+
 - (a) What is a business model? Identify the two potential fatal flaws of a business model **[04]**
 - (b) Explain the difference among a summary business plan, a full business plan and an operational business plan. **[03]**
 - (c) Discuss the four major components of a business model. **[08]**
+
 ### Question 5
+
 - (a) What do you mean by a founder's agreement? **[03]**
 - (b) Describe how to create a strong ethical culture in an entrepreneurial venture. **[05]**
 - (c) Discuss the four major forms of intellectual property **[07]**
+
 ### Question 6
+
 - (a) Why do most new ventures need financing or funding? **[03]**
 - (b) Discuss the primary elements of a new venture team. **[05]**
 - (c) Describe the internal and external strategies for firms' growth. **[07]**
+
 ### Question 7
+
 - (a) What are the problems affecting entrepreneurial development in Bangladesh? What roles can trade associations play in solving these problems? **[06]**
 - (b) Why is training and development needed for entrepreneurial success? What types of training do the entrepreneurs of Bangladesh receive regularly? **[05]**
 - (c) Identify the role and scope of social media for the small entrepreneurial development. **[04]**
 
 ---
+
 ## 2019 Final Examination
+
 **Tracking Ref:** Course Code ED 307 | BBA 6th Semester 2019
+
 ### Question 1
+
 - (a) Give two definitions each of 'entrepreneur' and 'entrepreneurship'. **[02]**
 - (b) Discuss the qualities of a successful entrepreneur. **[05]**
 - (c) Discuss the importance of entrepreneurship development in Bangladesh. **[05]**
 - (d) State the individual problems of entrepreneurship development. **[03]**
+
 ### Question 2
+
 - (a) What do you mean by entrepreneurial stress? What are the causes of entrepreneurial stress? How would you deal with this stress? **[10]**
 - (b) State the needs and objectives of entrepreneurship development programs. **[05]**
+
 ### Question 3
+
 - (a) Name the Psychological theories of entrepreneurship development. Discuss the 'Achievement Motivation Theory' of ED. **[06]**
 - (b) What do you mean by locus of control? State the 'locus of control theory' of ED. **[06]**
 - (c) Briefly discuss the 'Social Cohesion Theory' of ED. **[03]**
+
 ### Question 4
+
 - (a) What are the secrets of success of small business? **[04]**
 - (b) Explain the symptoms of small business failure and contrast these symptoms from the symptoms of large scale business failure. **[06]**
 - (c) Do you see any evidence of the increasing or decreasing importance of small business in a country like Bangladesh? Explain. **[05]**
+
 ### Question 5
+
 - (a) Some entrepreneurs do not like to seek new venture financing because they feel that venture capitalists are greedy. In your opinion, is this true? Do these capitalists want too much? **[07]**
 - (b) In a new-venture evaluation, what are the four stages through which a proposal typically goes? Describe each in detail. **[08]**
+
 ### Question 6
+
 - (a) What is entrepreneurship development cycle? Briefly discuss the activities included in the ED cycle. **[11]**
 - (b) Discuss the goals and objectives of Bangladesh Small and Cottage Industries Corporation. **[04]**
+
 ### Question 7
+
 - (a) What is a business plan? State the importance of business plan. **[07]**
 - (b) What is debt finance? Discuss the merits and demerits of debt financing for BMRE of an industry. **[08]**

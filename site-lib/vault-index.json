@@ -292,19 +292,19 @@
       "isHome": false
     },
     "PYQ \u2014 ACC 301 Intermediate Accounting": {
-      "path": "5th-semester/raw-pyqs/raw-acc-301.md",
+      "path": "5th-semester/sorted-pyqs/pyq-acc-301.md",
       "folder": "5th-semester",
-      "relInFolder": "raw-pyqs/raw-acc-301.md",
+      "relInFolder": "sorted-pyqs/pyq-acc-301.md",
       "title": "PYQ \u2014 ACC 301 Intermediate Accounting",
-      "originalName": "Raw ACC 301",
+      "originalName": "PYQ ACC 301",
       "isHome": false
     },
     "pyq \u2014 acc 301 intermediate accounting": {
-      "path": "5th-semester/raw-pyqs/raw-acc-301.md",
+      "path": "5th-semester/sorted-pyqs/pyq-acc-301.md",
       "folder": "5th-semester",
-      "relInFolder": "raw-pyqs/raw-acc-301.md",
+      "relInFolder": "sorted-pyqs/pyq-acc-301.md",
       "title": "PYQ \u2014 ACC 301 Intermediate Accounting",
-      "originalName": "Raw ACC 301",
+      "originalName": "PYQ ACC 301",
       "isHome": false
     },
     "PYQ ACC 304": {
@@ -524,6 +524,22 @@
       "isHome": false
     },
     "raw-acc-301": {
+      "path": "5th-semester/raw-pyqs/raw-acc-301.md",
+      "folder": "5th-semester",
+      "relInFolder": "raw-pyqs/raw-acc-301.md",
+      "title": "PYQ \u2014 ACC 301 Intermediate Accounting",
+      "originalName": "Raw ACC 301",
+      "isHome": false
+    },
+    "Raw PYQ \u2014 ACC 301 Intermediate Accounting": {
+      "path": "5th-semester/raw-pyqs/raw-acc-301.md",
+      "folder": "5th-semester",
+      "relInFolder": "raw-pyqs/raw-acc-301.md",
+      "title": "PYQ \u2014 ACC 301 Intermediate Accounting",
+      "originalName": "Raw ACC 301",
+      "isHome": false
+    },
+    "raw pyq \u2014 acc 301 intermediate accounting": {
       "path": "5th-semester/raw-pyqs/raw-acc-301.md",
       "folder": "5th-semester",
       "relInFolder": "raw-pyqs/raw-acc-301.md",
