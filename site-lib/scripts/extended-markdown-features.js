@@ -67,8 +67,8 @@
     postprocess(html) {
       if (!html || typeof html !== 'string') return html;
 
-      // 1. Transform sub-list items starting with (a), a., i., I., 1), (1), etc. into styled list items
-      const sublistMarkerRegex = /<li>(\s*(?:<p>\s*)?)((?:\([a-zA-Z0-9ivxlcdmIVXLCDM]+\)|(?:[a-zA-Z]|\d+|[ivxlcdmIVXLCDM]+)[\.\)])(?:\s*[-–—]\s*)?)\s*/g;
+      // 1. Transform sub-list items starting with (a), **(a)**, a., i., I., **I.**, **i)**, 1), (1), etc. into styled list items
+      const sublistMarkerRegex = /<li>(\s*(?:<p>\s*)?)(?:<(?:strong|b)>)?((?:\([a-zA-Z0-9ivxlcdmIVXLCDM]+\)|(?:[a-zA-Z]|\d+|[ivxlcdmIVXLCDM]+)[\.\)])(?:\s*[-–—]\s*)?)(?:<\/(?:strong|b)>)?[ \t]*/g;
       html = html.replace(sublistMarkerRegex, (match, pTag, marker) => {
         const cleanMarker = marker.trim().replace(/[-–—]$/, '').trim();
         return `<li class="sublist-item">${pTag || ''}<span class="sublist-marker">${cleanMarker}</span> `;

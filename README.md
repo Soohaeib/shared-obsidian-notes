@@ -1,319 +1,96 @@
-# 🌌 Shared Obsidian Notes & Digital Garden Workspace
+# BBA Study
 
-A high-performance, platform-independent interactive digital garden and publishing workspace tailored for personal knowledge management (PKM), course notes, mathematical study guides, and visual diagrams. Built to work seamlessly with Obsidian vaults across Windows, macOS, and Linux.
+**BBA Study** is a fast, clean, distraction-free study hub published from an Obsidian vault. It brings together semester overviews, official syllabi, syllabus mappings, and past year questions (PYQs) with crisp mathematical typesetting, diagrams, interactive navigation, and one-click raw Markdown copying for AI study tools like NotebookLM.
 
----
-
-## 📑 Table of Contents
-
-- [Overview & Architecture](#-overview--architecture)
-- [Workspace Directory Structure](#-workspace-directory-structure)
-- [Media, SVGs & Asset Management](#-media-svgs--asset-management)
-  - [Folder Naming: Does it have to be `assets`?](#folder-naming-does-it-have-to-be-assets)
-  - [Supported Embedding Syntaxes](#supported-embedding-syntaxes)
-  - [Interactive Vector SVG Lightbox](#interactive-vector-svg-lightbox)
-- [Core Engines & Capabilities](#-core-engines--capabilities)
-  - [1. Authentic Obsidian Callouts](#1-authentic-obsidian-callouts)
-  - [2. Dedicated WikiLink & Reference Resolver](#2-dedicated-wikilink--reference-resolver)
-  - [3. KaTeX LaTeX Mathematics](#3-katex-latex-mathematics)
-  - [4. Mermaid Diagramming](#4-mermaid-diagramming)
-  - [5. Vault Health Linter & Auto-Fixer](#5-vault-health-linter--auto-fixer)
-- [Quick Start Guide](#-quick-start-guide)
-- [Obsidian Vault Sync Workflows](#-obsidian-vault-sync-workflows)
-  - [1. Automated One-Time Sync](#1-automated-one-time-sync)
-  - [2. Manual Index Rebuild](#2-manual-index-rebuild)
-- [Configuration Reference (`locations.json`)](#-configuration-reference-locationsjson)
-  - [Configuration Schema & Properties](#configuration-schema--properties)
-  - [Exclusion Strategy & Rules](#exclusion-strategy--rules)
-- [Cross-Platform Sanitization & Slug Engine](#-cross-platform-sanitization--slug-engine)
-- [Scripts & Command Reference](#-scripts--command-reference)
-- [GitHub Authentication & Obsidian Sync](#-github-authentication--obsidian-sync)
-- [Deployment Guide](#-deployment-guide)
+> **Source of truth:** All notes are authored inside the local **`BBA Study`** Obsidian vault. The published `note-res/` directory is a generated mirror — always edit notes in Obsidian and run sync rather than editing `note-res/` directly.
 
 ---
 
-## 🌟 Overview & Architecture
+## Documentation Guides
 
-This repository acts as a published digital garden mirroring selected folders from your local Obsidian vault without any proprietary vendor lock-in.
+This repository includes three guides tailored to different roles:
 
-- **`BBA Study` Single Source of Truth:** Edit notes, frontmatter (`publish: true`), and wording in your local Obsidian vault (`BBA Study`). `note-res/` is a **generated mirror** populated by `sync_site.py`—do not rely on manual edits inside `note-res/`.
-- **Strict Opt-In Publishing & Solutions Blocking:** Only Markdown files explicitly tagged `publish: true` are indexed/published. `Solutions/` folders, standalone `*solution*.md` files, and `[[...solution...]]` wikilinks are blocked during sync, discovery, and linting.
-- **Dynamic & Static Dual Mode:** Functions as both a static export (ready for GitHub Pages or static web hosts with `.nojekyll`) and an interactive Node.js / Express workspace server with live API discovery.
-- **Modular Client Architecture:** Clean separation of concerns with standalone runtime scripts for Callouts, WikiLinks, Math, Mermaid diagrams, and Media previewing in `site-lib/scripts/`.
-
----
-
-## 📂 Workspace Directory Structure
-
-```text
-├── locations.json              # Core path mapping, sync configuration & exclusion rules
-├── note-res/                   # Primary container for all active notes and study folders
-│   ├── Hub/                     # Published landing hub, including Overview of references.md
-│   ├── 6th Semester/            # ACC syllabi and upcoming course notes
-│   ├── 5th Semester/            # ACC course notes, syllabi, and raw PYQ collections
-│   └── 4th Semester/            # BCC course notes and PYQs
-├── site-lib/                   # Client runtime assets & engines
-│   ├── vault-manifest.json     # Complete manifest mapping original paths to slugs
-│   ├── vault-index.json        # Index of all active notes, folders, and lookup tables
-│   ├── name-map.json           # Human-readable title mapping
-│   ├── html/viewer.html        # Single-page folder viewer template
-│   ├── styles/                 # Workspace styling (workspace.css, theme.css, app-custom.css)
-│   └── scripts/                # Dedicated modular runtime engines
-│       ├── app-reader.js       # Main note reader application controller
-│       ├── callout-renderer.js # Obsidian callout engine with folding and icons
-│       ├── wikilink-resolver.js# WikiLinks, embeds, tags, footnotes & highlights
-│       ├── math-renderer.js    # KaTeX inline and display math processor
-│       ├── media-preview.js    # SVG vector & image interactive pan/zoom lightbox
-│       └── mermaid-renderer.js # Live Mermaid diagram generator
-├── generate_index.py           # Rebuilds search indexes, name maps & viewer pages
-├── sync_site.py                # Automated multi-pass sync & manifest builder
-├── vault_linter.py             # Vault diagnostic, syntax validator & auto-fixer
-├── server.js                   # Node.js / Express workspace server
-├── metadata.json               # AI Studio applet metadata & configuration
-└── package.json                # Node.js project manifest and scripts
-```
+| Guide | Who It's For |
+| :--- | :--- |
+| **[README.md](README.md)** *(this file)* | General readers, students, and anyone exploring or running the site. |
+| **[docs/NOTE_AUTHORING_GUIDE.md](docs/NOTE_AUTHORING_GUIDE.md)** | Authors writing or organizing notes inside the `BBA Study` Obsidian vault so they pass linting and render perfectly. |
+| **[docs/DEVELOPER_GUIDE.md](docs/DEVELOPER_GUIDE.md)** | Developers who want to understand every detail of the architecture, theme system, rendering engines, sync pipeline, and tests. |
 
 ---
 
-## 🖼️ Media, SVGs & Asset Management
+## What's Inside
 
-### Folder Naming: Does it have to be `assets`?
-
-**No, the folder does NOT strictly have to be named `assets`.**
-
-The sync engine (`sync_site.py`) and the resolver engine (`wikilink-resolver.js`) are designed with maximum flexibility:
-
-1. **Any Folder Name Supported:** You can store your SVGs and media in `assets/`, `attachments/`, `images/`, `media/`, `diagrams/`, `figures/`, or directly in the same directory as your markdown notes.
-2. **Automatic Global Discovery:** When `sync_site.py` runs, it indexes all media assets (`.svg`, `.png`, `.jpg`, `.jpeg`, `.gif`, `.webp`, etc.) into `site-lib/vault-manifest.json` and copies them to `note-res/`.
-3. **Three-Tier Resolution:** When a note references an asset, `wikilink-resolver.js` resolves it using:
-   - Exact filename match in the manifest.
-   - Global vault lookup index.
-   - Relative normalized path fallback.
-
-> **Tip for Obsidian Configuration:** In Obsidian **Settings → Files and links → Default location for new attachments**, you can use whatever structure you prefer (e.g. *In subfolder under current folder* with subfolder name `assets` or `attachments`).
-
-### Supported Embedding Syntaxes
-
-You can embed SVGs and images using any standard Obsidian or Markdown notation:
-
-- **Obsidian WikiLink Embeds:**
-  ```markdown
-  ![[financial-curves.svg]]
-  ![[assets/financial-curves.svg]]
-  ![[npv-profile.svg|650]]          <!-- With custom width in pixels -->
-  ![[sml-plot.svg|Capital Asset Pricing Model]] <!-- With custom caption -->
-  ```
-- **Standard Markdown Embeds:**
-  ```markdown
-  ![Financial Curves](assets/financial-curves.svg)
-  ![NPV Profile](./diagrams/npv-profile.svg)
-  ```
-
-### Interactive Vector SVG Lightbox
-
-All rendered SVGs and images include an interactive corner expand button. Clicking the button opens the dedicated vector lightbox (`site-lib/scripts/media-preview.js`) featuring:
-- **Vector-Fidelity Rendering:** SVGs are rendered as pure vectors (not rasterized), ensuring crisp lines at any zoom level.
-- **Smooth Navigation:** Mouse drag-to-pan, cursor-anchored wheel zoom (0.2x to 6.0x), and touch gestures (single-finger pan, 2-finger pinch zoom, double-tap reset).
-- **Floating Controls:** Zoom In (`+`), Zoom Out (`-`), Reset to 100% (`0`), and instant SVG / Image Download.
+- **Hub (Central Sun):** Clicking the central Sun on the landing page opens the `Hub` folder containing *Overview of References*, the master navigation map for the entire study collection.
+- **Semester Workspaces (Orbiting Planets):** Each semester (`4th Semester`, `5th Semester`, `6th Semester`, etc.) orbits the Sun with a dotted ring reflecting content completion across overview, syllabus, mapping, PYQs, and raw PYQs.
+- **Published Scope Only:**
+  - `Overview of References.md` (central hub)
+  - Semester overviews (`overview-of-*`)
+  - Official syllabi (`syllabus-*`) and `semester-syllabus-mapping.md`
+  - Past Year Questions: chapter-grouped (`pyq-*.md`) and year-grouped (`raw-pyqs/raw-*.md`)
+- **Solutions Blocked by Policy:** `Solutions/` folders, `*solution*.md` files, and `[[...solution...]]` wikilinks are automatically blocked from syncing, indexing, discovery, and linting.
 
 ---
 
-## ⚡ Core Engines & Capabilities
+## Reader Features
 
-### 1. Authentic Obsidian Callouts
-Supported by `site-lib/scripts/callout-renderer.js`:
-- **Standard Types:** `[!note]`, `[!abstract]`, `[!info]`, `[!todo]`, `[!tip]`, `[!success]`, `[!question]`, `[!warning]`, `[!failure]`, `[!danger]`, `[!bug]`, `[!example]`, `[!quote]`.
-- **Foldable Callouts:** `[!type]+` (expanded by default) and `[!type]-` (collapsed by default) with smooth fold/expand animations and chevron toggles.
-- **Rich Content Support:** Nested KaTeX math (`$...$`), WikiLinks (`[[...]]`), code blocks, and lists inside callout bodies and titles.
-
-### 2. Dedicated WikiLink & Reference Resolver
-Supported by `site-lib/scripts/wikilink-resolver.js`:
-- **Internal Note Links:** `[[Note Title]]` and `[[Note Title|Custom Label]]` with local-first precedence and cross-folder navigation.
-- **Section/Heading Links:** `[[#Heading]]` or `[[Note#Heading]]`.
-- **Text Highlights:** `==highlighted text==` rendered as `<mark>`.
-- **Footnotes:** `[^1]` inline references linked to `[^1]: Footnote content` sections.
-- **Task Checkboxes:** Interactive disabled checkboxes for `- [ ]` and `- [x]`.
-- **Block Anchors & Tags:** Anchor tags `^custom-id` and tag badges `#tag-name`.
-
-### 3. KaTeX LaTeX Mathematics
-Supported by `site-lib/scripts/math-renderer.js`:
-- **Inline Math:** `$E(R_i) = R_f + \beta_i [E(R_m) - R_f]$`
-- **Display Math Blocks:**
-  ```latex
-  $$
-  NPV = \sum_{t=1}^{n} \frac{CF_t}{(1 + r)^t} - CF_0
-  $$
-  ```
-- Fast, client-side KaTeX rendering with automatic token protection to prevent Markdown parsers from mangling mathematical operators (`_`, `*`, `^`, `\`).
-
-### 4. Mermaid Diagramming
-Supported by `site-lib/scripts/mermaid-renderer.js`:
-- Renders flowchart, sequence, class, state, entity-relationship, and Gantt diagrams from standard ````mermaid```` code fences.
-- Automatically adjusts colors to match light and dark themes.
-
-### 5. Vault Health Linter & Auto-Fixer
-Supported by `vault_linter.py`:
-- Scans notes for unbalanced math delimiters, broken callout formatting, missing heading spaces, and unresolved asset paths.
-- Generates `site-lib/vault-health.json` with detailed diagnostics and health scores.
-- Run `python3 vault_linter.py --fix` to automatically repair common syntax issues.
+- **Distraction-Free Floating Panels:** Both the left file tree and right outline/graph panel float smoothly over the margins without squeezing the note column.
+- **Collapsible Right Panel:** **Contents** (table of contents) opens expanded by default with Markdown hash indicators (`#`, `##`, `###`) and live heading filtering; **Interactive Graph** and **Linked References** stay neatly collapsed until needed.
+- **Unified Dark & Light Cosmic Themes:** Both themes share the same celestial identity with a subtle static nebula backdrop and distinct, high-contrast colors for every heading level (`H1`–`H6`), bold text, and italics.
+- **Raw Markdown PYQ Copy Tools:** Every Year/Chapter heading, Question heading, and individual `(a)`, `(b)`, `(c)` part has a compact icon button (hover for tooltip) to copy that exact raw Markdown slice—preserving LaTeX and tables for AI study assistants. Use **Reader Settings → Download Full .md** to export the whole note.
+- **Rich Math, Tables & Diagrams:** Hybrid KaTeX + MathJax math rendering, scrollable aligned Markdown tables, Mermaid flowcharts/sequence diagrams with crisp vector zooming, and Obsidian callouts.
+- **Instant Search & Preview:** Press `Ctrl+K` (`Cmd+K` on macOS) to search locally or across all semesters, and hover over internal links for quick previews that dismiss automatically the moment you navigate.
+- **Vault Health Indicator:** Inspect note syntax health right from the Reader Settings menu.
 
 ---
 
-## 🚀 Quick Start Guide
+## Quick Start
 
 ### Prerequisites
-- **Node.js** (v18 or higher)
-- **Python** (3.8 or higher, uses standard library only)
+- **Node.js** v18+
+- **Python** 3.8+ (standard library only)
 
-### Installation & Run
+### Run Locally
 
-1. **Install Node.js dependencies:**
-   ```bash
-   npm install
-   ```
-
-2. **Sync vault & build indexes:**
-   ```bash
-   npm run sync
-   ```
-
-3. **Start the local workspace server:**
-   ```bash
-   npm run dev
-   ```
-   Open [http://localhost:3000](http://localhost:3000) in your browser.
-
----
-
-## 🔄 Obsidian Vault Sync Workflows
-
-### 1. Automated One-Time Sync
-Pulls modifications from your local Obsidian vault paths configured in `locations.json`, processes frontmatter, updates the manifest, and rebuilds all viewer indexes:
 ```bash
+# 1. Install dependencies
+npm install
+
+# 2. Run the local server
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+### Sync & Rebuild
+
+```bash
+# Sync publish: true notes from your local BBA Study vault and rebuild all pages
 npm run sync
-# or directly:
-python3 sync_site.py && python3 generate_index.py
-```
 
-### 2. Manual Index Rebuild
-After editing `BBA Study`, always run `npm run sync` so `note-res/` stays in sync. To rebuild viewers and indexes from the current `site-lib/vault-manifest.json` without re-copying from your local vault:
-```bash
+# Rebuild indexes & viewer HTML from the existing note-res/ mirror (no local vault needed)
 python3 generate_index.py
+
+# Check note formatting compliance (read-only)
+python3 vault_linter.py --verbose --no-write
 ```
 
 ---
 
-## ⚙️ Configuration Reference (`locations.json`)
-
-All synchronization rules and exclusions are configured in `locations.json`:
-
-```json
-{
-  "targetVaultDirectory": "note-res",
-  "sourceVaultPaths": [
-    "~/Documents/Obsidian Vault/BBA Study"
-  ],
-  "vaultExclusionPaths": [],
-  "excludedFolders": [
-    ".git",
-    ".github",
-    ".obsidian",
-    ".trash",
-    "node_modules",
-    "guide",
-    "site-lib",
-    "backup",
-    "backups",
-    "backup-directory",
-    "__pycache__"
-  ],
-  "excludedFiles": [
-    ".DS_Store",
-    "desktop.ini",
-    "Thumbs.db",
-    "ehthumbs.db",
-    "package-lock.json",
-    "bun.lock"
-  ],
-  "excludedPatterns": [
-    "^\\..*",
-    ".*\\.bak$",
-    ".*\\.tmp$",
-    ".*~$"
-  ],
-  "lockedSections": {}
-}
-```
-
-### Configuration Schema & Properties
-
-| Key | Description | Example |
-| :--- | :--- | :--- |
-| **`targetVaultDirectory`** | The root container inside the repo where synchronized notes live. | `"note-res"` |
-| **`sourceVaultPaths`** | Array of local paths to your Obsidian Vaults. Tilde (`~`) is expanded automatically. | `["~/Documents/Obsidian Vault/BBA Study"]` |
-| **`vaultExclusionPaths`** | Subfolders or paths inside the vault to strictly omit from syncing. | `[]` |
-| **`excludedFolders`** | System, VCS, build, and temporary folders to ignore globally. | `[".git", "node_modules", ".obsidian", ".trash"]` |
-| **`excludedFiles`** | System and lockfiles to ignore globally. | `[".DS_Store", "desktop.ini", "Thumbs.db"]` |
-| **`excludedPatterns`** | Regular expressions matching transient/backup file names. | `["^\\..*", ".*\\.bak$", ".*\\.tmp$"]` |
-| **`lockedSections`** | Optional planet keys requiring passcode access. | `{}` |
-
----
-
-## 🛡️ Cross-Platform Sanitization & Slug Engine
-
-Obsidian allows characters in file titles that are illegal on Windows or problematic in web URLs (such as `:`, `?`, `*`, `"`, `|`, `<`, `>`, `\`).
-
-The built-in multi-pass slug engine:
-- Converts titles into URL-safe kebab-case slugs without broken `%20` encodings.
-- Handles ampersands cleanly (`&` becomes `and`).
-- Maintains a bidirectional lookup map (`name-map.json` and `vault-manifest.json`) so original note titles and display names remain intact in navigation, headers, and WikiLinks.
-
----
-
-## 📜 Scripts & Command Reference
+## Key Commands
 
 | Command | Purpose |
 | :--- | :--- |
-| `npm run dev` | Starts the local Express server on port 3000. |
-| `npm run start` | Production start command for container environments. |
-| `npm run sync` | Pulls `publish: true` updates from `BBA Study`, blocks Solutions, prunes stale files, and rebuilds indexes. |
-| `npm run build` | Same sync + index generation pipeline (`sync_site.py` && `generate_index.py`). |
-| `npm run setup` | Initial workspace bootstrap and full index regeneration. |
-| `python3 vault_linter.py` | Runs vault health check and generates diagnostic reports. |
-| `python3 vault_linter.py --fix` | Automatically fixes unbalanced math and malformed callouts. |
+| `npm run dev` | Starts the local Express server on port `3000`. |
+| `npm run start` | Production server entry point (`node server.js`). |
+| `npm run sync` | Runs `sync_site.py --once` and `generate_index.py`. |
+| `npm run build` | Alias for the full sync + build pipeline. |
+| `npm test` | Runs the formula suite, entrypoint smoke tests, and vault math validator. |
+| `python3 vault_linter.py --verbose` | Runs full note compliance checks and updates `site-lib/vault-health.json`. |
+| `python3 vault_linter.py --fix` | Auto-repairs safe syntax issues (heading spacing, callout spacing, media paths). |
+| `python3 vault_linter.py /path/to/BBA\ Study --direct --check-unpublished --no-write --verbose` | Lints your local Obsidian vault before syncing without modifying site files. |
 
 ---
 
-## 🔐 GitHub Authentication & Obsidian Sync
+## Hosting
 
-If pushing notes via Obsidian Git or command line:
-
-### Recommended: Personal Access Token (PAT)
-1. Go to **GitHub.com** → **Settings** → **Developer Settings** → **Personal access tokens** → **Tokens (classic)**.
-2. Click **Generate new token (classic)** with the **`repo`** scope enabled.
-3. In Obsidian Git settings, paste the token under **Authentication → Token**.
-4. For terminal Git, set the remote URL:
-   ```bash
-   git remote set-url origin https://<YOUR_TOKEN>@github.com/<USERNAME>/<REPO_NAME>.git
-   ```
-
-### Alternative: SSH Key Authentication
-```bash
-ssh-keygen -t ed25519 -C "your_email@example.com"
-git remote set-url origin git@github.com:<USERNAME>/<REPO_NAME>.git
-```
-
----
-
-## 🌐 Deployment Guide
-
-### GitHub Pages / Static Hosting
-1. Run `npm run build` to generate all static HTML viewers and JSON indexes.
-2. Ensure `.nojekyll` is in the repository root (prevents GitHub Pages from ignoring directories).
-3. Deploy the repository to GitHub Pages, Cloudflare Pages, or Vercel.
-
-### Node.js / Container Deployment
-1. Set `"start": "node server.js"` in `package.json` (already configured).
-2. Server listens on port `3000` (or `process.env.PORT`).
-3. Provides both static file hosting and dynamic `/api/vault-discovery` endpoints.
-
+The site works both as a **static build** (GitHub Pages with `.nojekyll`, Cloudflare Pages, Netlify, Vercel) and as a **Node.js/Express server** (`server.js`) exposing `/api/vault-discovery` and `/api/vault-health`.

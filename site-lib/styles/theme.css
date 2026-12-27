@@ -106,86 +106,86 @@ body {
 }
 
 /* ==========================================================================
-   DARK MODE (Authentic Obsidian Nord Palette)
+   DARK MODE (Cosmic Charcoal — Matches Landing Page)
    ========================================================================== */
 :root,
 .theme-dark,
 [data-theme-mode="dark"],
 [data-theme="nord"][data-theme-mode="dark"],
 [data-theme="cosmic"][data-theme-mode="dark"] {
-  /* Nord Aurora & Frost Spectrum */
-  --color-purple: #b48ead;
-  --color-cyan: #88c0d0;
-  --color-blue: #81a1c1;
-  --color-green: #a3be8c;
-  --color-yellow: #ebcb8b;
-  --color-orange: #d08770;
-  --color-red: #bf616a;
+  /* Cosmic Accent Spectrum */
+  --color-purple: #a882ff;
+  --color-cyan: #7dd3fc;
+  --color-blue: #60a5fa;
+  --color-green: #86efac;
+  --color-yellow: #facc15;
+  --color-orange: #fb923c;
+  --color-red: #f87171;
 
-  /* Nord Dark Canvas Hierarchy */
-  --background-primary: #2e3440;
-  --background-primary-alt: #242933;
-  --canvas-dot-color: rgba(236, 239, 244, 0.05);
-  --background-secondary: #3b4252;
-  --background-secondary-alt: #434c5e;
-  --background-modifier-border: rgba(255, 255, 255, 0.08);
-  --background-modifier-hover: rgba(136, 192, 208, 0.12);
-  --background-modifier-active: rgba(136, 192, 208, 0.22);
-  --background-glass: rgba(46, 52, 64, 0.88);
+  /* Deep Cosmic Charcoal Hierarchy (matches obsidian.css on landing page) */
+  --background-primary: #1c1c1c;
+  --background-primary-alt: #161618;
+  --canvas-dot-color: rgba(255, 255, 255, 0.05);
+  --background-secondary: #232326;
+  --background-secondary-alt: #2b2b30;
+  --background-modifier-border: rgba(255, 255, 255, 0.09);
+  --background-modifier-hover: rgba(168, 130, 255, 0.12);
+  --background-modifier-active: rgba(168, 130, 255, 0.22);
+  --background-glass: rgba(28, 28, 30, 0.86);
 
-  /* Translucent & Glass Panes */
-  --glass-bg: rgba(59, 66, 82, 0.85);
-  --glass-border: rgba(136, 192, 208, 0.20);
-  --glass-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
-  --header-glass-bg: rgba(46, 52, 64, 0.92);
-  --sidebar-glass-bg: rgba(46, 52, 64, 0.85);
-  --btn-glass-bg: rgba(255, 255, 255, 0.06);
+  /* Translucent Frosted Glass Panes */
+  --glass-bg: rgba(28, 28, 32, 0.82);
+  --glass-border: rgba(168, 130, 255, 0.18);
+  --glass-shadow: 0 18px 48px rgba(0, 0, 0, 0.5);
+  --header-glass-bg: rgba(24, 24, 28, 0.82);
+  --sidebar-glass-bg: rgba(22, 22, 26, 0.94);
+  --btn-glass-bg: rgba(255, 255, 255, 0.05);
   --btn-glass-border: rgba(255, 255, 255, 0.10);
-  --btn-glass-hover: rgba(136, 192, 208, 0.18);
-  --btn-glass-hover-border: rgba(136, 192, 208, 0.45);
-  --btn-glass-glow: 0 0 12px rgba(136, 192, 208, 0.3);
-  --hover-preview-bg: rgba(46, 52, 64, 0.96);
+  --btn-glass-hover: rgba(168, 130, 255, 0.16);
+  --btn-glass-hover-border: rgba(168, 130, 255, 0.45);
+  --btn-glass-glow: 0 0 14px rgba(168, 130, 255, 0.30);
+  --hover-preview-bg: rgba(28, 28, 32, 0.96);
 
-  /* Distinct Text Types for Optimal Long-Form Reading */
-  --text-normal: #eceff4;       /* Snow storm light */
-  --text-muted: #d8dee9;        /* Snow storm dark */
-  --text-faint: #4c566a;        /* Polar night faint */
-  --bold-color: #ffffff;        /* High-contrast crisp bold */
-  --italic-color: #88c0d0;      /* Frost cyan nuance */
+  /* Crisp Reading Typography */
+  --text-normal: #e4e4ec;
+  --text-muted: #b4b4c2;
+  --text-faint: #78788a;
+  --bold-color: #fde68a;
+  --italic-color: #f0abfc;
 
-  /* Interactive Elements (Nord Frost) */
-  --interactive-accent: #88c0d0;
-  --interactive-accent-hover: #8fbcbb;
-  --interactive-accent-rgb: 136, 192, 208;
-  --interactive-accent-subtle: rgba(136, 192, 208, 0.14);
-  --interactive-accent-glow: 0 0 14px rgba(136, 192, 208, 0.35);
-  --link-url: #88c0d0;
+  /* Interactive Elements (Cosmic Violet) */
+  --interactive-accent: #a882ff;
+  --interactive-accent-hover: #bc9dff;
+  --interactive-accent-rgb: 168, 130, 255;
+  --interactive-accent-subtle: rgba(168, 130, 255, 0.14);
+  --interactive-accent-glow: 0 0 14px rgba(168, 130, 255, 0.35);
+  --link-url: #a882ff;
 
-  /* Nord Heading Hierarchy */
-  --h1-color: #bf616a; /* Aurora Red */
-  --h2-color: #88c0d0; /* Frost Cyan */
-  --h3-color: #a3be8c; /* Aurora Green */
-  --h4-color: #b48ead; /* Aurora Purple */
-  --h5-color: #ebcb8b; /* Aurora Yellow */
-  --h6-color: #d8dee9; /* Snow Storm */
+  /* Distinct Celestial Heading Hierarchy (Shared Across Both Themes) */
+  --h1-color: #ffffff;
+  --h2-color: #c4b5fd;
+  --h3-color: #67e8f9;
+  --h4-color: #6ee7b7;
+  --h5-color: #93c5fd;
+  --h6-color: #fda4af;
 
   /* Text Emphasis & Code Blocks */
-  --text-highlight-bg: #ebcb8b;
-  --text-highlight-fg: #2e3440;
-  --text-accent: #88c0d0;
-  --text-accent-hover: #81a1c1;
+  --text-highlight-bg: #fde047;
+  --text-highlight-fg: #1c1c1c;
+  --text-accent: #a882ff;
+  --text-accent-hover: #c4b5fd;
 
-  --tag-color: #88c0d0;
-  --tag-background: rgba(136, 192, 208, 0.14);
-  --tag-background-hover: rgba(136, 192, 208, 0.25);
+  --tag-color: #c4b5fd;
+  --tag-background: rgba(168, 130, 255, 0.14);
+  --tag-background-hover: rgba(168, 130, 255, 0.25);
 
-  --checkbox-color: #88c0d0;
-  --code-normal: #88c0d0;
-  --code-background: #3b4252;
-  --table-header-background: #3b4252;
-  --table-row-even-background: rgba(59, 66, 82, 0.5);
-  --table-row-odd-background: rgba(46, 52, 64, 0.35);
-  --table-row-background-hover: rgba(136, 192, 208, 0.12);
+  --checkbox-color: #a882ff;
+  --code-normal: #c4b5fd;
+  --code-background: #28282e;
+  --table-header-background: #26262c;
+  --table-row-even-background: rgba(255, 255, 255, 0.025);
+  --table-row-odd-background: rgba(255, 255, 255, 0.008);
+  --table-row-background-hover: rgba(168, 130, 255, 0.10);
 }
 
 /* ==========================================================================
@@ -215,59 +215,59 @@ body {
   --background-modifier-active: rgba(37, 99, 235, 0.16);
   --background-glass: rgba(255, 255, 255, 0.94);
 
-  /* Translucent & Glass Panes for Light Mode */
-  --glass-bg: rgba(255, 255, 255, 0.95);
-  --glass-border: rgba(37, 99, 235, 0.18);
-  --glass-shadow: 0 12px 32px rgba(46, 52, 64, 0.08);
-  --header-glass-bg: rgba(244, 246, 249, 0.95);
-  --sidebar-glass-bg: rgba(238, 241, 246, 0.92);
-  --btn-glass-bg: rgba(46, 52, 64, 0.04);
-  --btn-glass-border: rgba(46, 52, 64, 0.12);
-  --btn-glass-hover: rgba(37, 99, 235, 0.10);
-  --btn-glass-hover-border: rgba(37, 99, 235, 0.35);
-  --btn-glass-glow: 0 0 10px rgba(37, 99, 235, 0.18);
+  /* Translucent & Glass Panes for Light Mode (Shared Cosmic Violet Identity) */
+  --glass-bg: rgba(255, 255, 255, 0.94);
+  --glass-border: rgba(109, 40, 217, 0.16);
+  --glass-shadow: 0 12px 32px rgba(24, 16, 44, 0.08);
+  --header-glass-bg: rgba(246, 245, 251, 0.92);
+  --sidebar-glass-bg: rgba(248, 247, 253, 0.95);
+  --btn-glass-bg: rgba(24, 16, 44, 0.04);
+  --btn-glass-border: rgba(24, 16, 44, 0.12);
+  --btn-glass-hover: rgba(109, 40, 217, 0.10);
+  --btn-glass-hover-border: rgba(109, 40, 217, 0.35);
+  --btn-glass-glow: 0 0 10px rgba(109, 40, 217, 0.18);
   --hover-preview-bg: rgba(255, 255, 255, 0.98);
 
-  /* Deep Slate Typography for High Contrast & Fatigue-Free Reading */
-  --text-normal: #1e293b;       /* Deep slate, crystal clear */
-  --text-muted: #475569;        /* Medium slate for secondary elements */
-  --text-faint: #64748b;        /* Subtle slate for metadata */
-  --bold-color: #0f172a;        /* High-contrast bold black */
-  --italic-color: #4f46e5;      /* Deep indigo nuance */
+  /* Deep Cosmic-Slate Typography for High Contrast */
+  --text-normal: #242130;
+  --text-muted: #4b4661;
+  --text-faint: #67617c;
+  --bold-color: #7c3a00;
+  --italic-color: #86198f;
 
-  /* Interactive Elements (Deep Frost Blue) */
-  --interactive-accent: #0284c7;
-  --interactive-accent-hover: #0369a1;
-  --interactive-accent-rgb: 2, 132, 199;
-  --interactive-accent-subtle: rgba(2, 132, 199, 0.12);
-  --interactive-accent-glow: 0 0 12px rgba(2, 132, 199, 0.22);
-  --link-url: #0284c7;
+  /* Interactive Elements (Same Cosmic Violet, Tuned for Light Canvas) */
+  --interactive-accent: #6d28d9;
+  --interactive-accent-hover: #5b21b6;
+  --interactive-accent-rgb: 109, 40, 217;
+  --interactive-accent-subtle: rgba(109, 40, 217, 0.09);
+  --interactive-accent-glow: 0 0 12px rgba(109, 40, 217, 0.22);
+  --link-url: #6d28d9;
 
-  /* Harmonic Heading Hierarchy */
-  --h1-color: #b91c1c; /* Deep Crimson */
-  --h2-color: #0369a1; /* Deep Cerulean */
-  --h3-color: #047857; /* Deep Emerald */
-  --h4-color: #6d28d9; /* Deep Purple */
-  --h5-color: #b45309; /* Deep Amber */
-  --h6-color: #475569; /* Slate */
+  /* Distinct Celestial Heading Hierarchy (Deep Jewel Light Counterparts) */
+  --h1-color: #140f24;
+  --h2-color: #5b21b6;
+  --h3-color: #0c6278;
+  --h4-color: #066248;
+  --h5-color: #1d4ed8;
+  --h6-color: #9f1239;
 
   /* Text Emphasis & Badges */
   --text-highlight-bg: #fef08a;
-  --text-highlight-fg: #1e293b;
-  --text-accent: #0284c7;
-  --text-accent-hover: #0369a1;
+  --text-highlight-fg: #1b1926;
+  --text-accent: #6d28d9;
+  --text-accent-hover: #5b21b6;
 
-  --tag-color: #0284c7;
-  --tag-background: rgba(2, 132, 199, 0.09);
-  --tag-background-hover: rgba(2, 132, 199, 0.18);
+  --tag-color: #5b21b6;
+  --tag-background: rgba(109, 40, 217, 0.08);
+  --tag-background-hover: rgba(109, 40, 217, 0.16);
 
-  --checkbox-color: #0284c7;
-  --code-normal: #0369a1;
-  --code-background: #e2e8f0;
-  --table-header-background: #e2e8f0;
-  --table-row-even-background: rgba(241, 245, 249, 0.7);
+  --checkbox-color: #6d28d9;
+  --code-normal: #5b21b6;
+  --code-background: #eceaf5;
+  --table-header-background: #ebe7f7;
+  --table-row-even-background: rgba(244, 241, 252, 0.72);
   --table-row-odd-background: #ffffff;
-  --table-row-background-hover: rgba(2, 132, 199, 0.08);
+  --table-row-background-hover: rgba(109, 40, 217, 0.07);
 }
 
 /* ==========================================================================
@@ -276,7 +276,7 @@ body {
 strong, b,
 .markdown-rendered strong, .markdown-rendered b,
 article#note-article strong, article#note-article b {
-  color: var(--bold-color, #ffffff) !important;
+  color: var(--bold-color, #fde68a) !important;
   font-weight: 700 !important;
   letter-spacing: -0.01em;
 }
@@ -284,9 +284,15 @@ article#note-article strong, article#note-article b {
 em, i,
 .markdown-rendered em, .markdown-rendered i,
 article#note-article em, article#note-article i {
-  color: var(--italic-color, #c084fc) !important;
+  color: var(--italic-color, #f0abfc) !important;
   font-style: italic !important;
   font-weight: 500;
+}
+
+/* Preserve distinct heading color when bold/italic text sits inside headings */
+article#note-article :is(h1, h2, h3, h4, h5, h6) strong,
+article#note-article :is(h1, h2, h3, h4, h5, h6) b {
+  color: inherit !important;
 }
 
 mark {
@@ -375,14 +381,14 @@ mark {
   color: var(--text-normal);
 }
 
-/* Tables */
+/* Tables — clean borders & preserved column alignments */
 .markdown-rendered table {
   border-collapse: collapse;
   width: 100%;
-  margin: 1.2em 0;
+  margin: 0;
+  font-size: 0.92em;
+  line-height: 1.5;
   border: 1px solid var(--background-modifier-border);
-  border-radius: 6px;
-  overflow: hidden;
 }
 
 .markdown-rendered th {
@@ -391,12 +397,29 @@ mark {
   font-weight: 700;
   padding: 10px 14px;
   border: 1px solid var(--background-modifier-border);
+  vertical-align: bottom;
+}
+
+.markdown-rendered th:not([align]) {
+  text-align: left;
 }
 
 .markdown-rendered td {
   padding: 9px 14px;
   border: 1px solid var(--background-modifier-border);
   color: var(--text-normal);
+  vertical-align: top;
+}
+
+.markdown-rendered th[align="right"],
+.markdown-rendered td[align="right"] {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.markdown-rendered th[align="center"],
+.markdown-rendered td[align="center"] {
+  text-align: center;
 }
 
 .markdown-rendered tr:nth-child(even) td {
@@ -431,45 +454,46 @@ mark {
   box-shadow: 0 0 8px var(--interactive-accent-subtle);
 }
 
-/* Callout styling is fully managed with semantic palettes in workspace.css & callout-renderer.js */
-
 /* Accounting & Markdown Tables */
 table {
   width: 100%;
-  border: 1px solid var(--background-modifier-border) !important;
+  border: 1px solid var(--background-modifier-border);
   border-collapse: collapse;
   margin: 1.2em 0;
 }
 
 thead {
   background-color: var(--table-header-background);
-  border-bottom: 2px solid var(--background-modifier-border) !important;
+  border-bottom: 2px solid var(--background-modifier-border);
 }
 
 th {
-  font-weight: 700 !important;
-  color: var(--text-normal) !important;
+  font-weight: 700;
+  color: var(--text-normal);
   padding: 9px 14px;
-  border: 1px solid var(--background-modifier-border) !important;
+  border: 1px solid var(--background-modifier-border);
+}
+
+th:not([align]) {
   text-align: left;
 }
 
 td {
   padding: 8px 14px;
-  border: 1px solid var(--background-modifier-border) !important;
+  border: 1px solid var(--background-modifier-border);
   color: var(--text-normal);
 }
 
-.markdown-rendered tbody tr:nth-child(2n) {
-  background-color: var(--table-row-even-background) !important;
+.markdown-rendered tbody tr:nth-child(2n) td {
+  background-color: var(--table-row-even-background);
 }
 
-.markdown-rendered tbody tr:nth-child(odd) {
-  background-color: var(--table-row-odd-background) !important;
+.markdown-rendered tbody tr:nth-child(odd) td {
+  background-color: var(--table-row-odd-background);
 }
 
-.markdown-rendered tbody tr:hover {
-  background-color: var(--table-row-background-hover) !important;
+.markdown-rendered tbody tr:hover td {
+  background-color: var(--table-row-background-hover);
 }
 
 input[type="checkbox"] {

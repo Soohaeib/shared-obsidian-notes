@@ -18,10 +18,13 @@ import html
 from pathlib import Path
 
 class VaultLinter:
-    def __init__(self, root_dir, target_vault_dir='note-res', auto_fix=False):
+    def __init__(self, root_dir, target_vault_dir='note-res', auto_fix=False, write_report=True, check_unpublished=False):
         self.root_dir = os.path.abspath(root_dir)
-        self.vault_dir = os.path.join(self.root_dir, target_vault_dir) if os.path.exists(os.path.join(self.root_dir, target_vault_dir)) else self.root_dir
+        self.vault_dir = os.path.join(self.root_dir, target_vault_dir) if target_vault_dir and os.path.exists(os.path.join(self.root_dir, target_vault_dir)) else self.root_dir
         self.auto_fix = auto_fix
+        self.write_report = write_report
+        self.check_unpublished = check_unpublished
+        self.unpublished_files = []
         self.all_notes = []
         self.all_assets = set()
         self.asset_basename_cache = {}
@@ -155,6 +158,7 @@ class VaultLinter:
                     if re.search(r'^\s*publish\s*:\s*(?:true|"true"|\'true\')\s*$', fm, flags=re.MULTILINE | re.IGNORECASE):
                         is_published = True
             if not is_published:
+                self.unpublished_files.append(rel)
                 continue
 
             self.all_notes.append(rel)
@@ -238,6 +242,209 @@ class VaultLinter:
         ]
         return any(c in self.all_assets for c in candidates)
 
+    @staticmethod
+    def is_pyq_path(file_path: str) -> bool:
+        low = str(file_path or '').replace('\\', '/').lower()
+        return bool(re.search(r'(?:^|/)(?:pyq-|raw-pyqs?/|raw-[a-z]{2,4}-\d+)', low))
+
+    @staticmethod
+    def split_table_cells(line: str):
+        """Split a Markdown table row into cells without breaking on escaped pipes."""
+        s = re.sub(r'^[ \t]*>?[ \t]*', '', line.rstrip('\r\n'))
+        if s.startswith('|'):
+            s = s[1:]
+        if s.endswith('|') and not s.endswith('\\|'):
+            s = s[:-1]
+        return re.split(r'(?<!\\)\|', s)
+
+    @staticmethod
+    def is_table_separator_line(line: str) -> bool:
+        s = re.sub(r'^[ \t]*>?[ \t]*', '', line.rstrip('\r\n')).strip()
+        return bool(re.match(r'^\|?(?:[ \t]*:?-{1,}:?[ \t]*\|)+[ \t]*:?-{1,}:?[ \t]*\|?$', s))
+
+    def check_frontmatter_compliance(self, content, file_path):
+        """Validate YAML frontmatter integrity and publish flag syntax."""
+        issues = []
+        if content.startswith('---'):
+            fm_end = content.find('\n---', 3)
+            if fm_end == -1:
+                issues.append({
+                    "file": file_path, "line": 1, "category": "Frontmatter", "severity": "error",
+                    "message": "Unclosed YAML frontmatter block (missing closing '---').",
+                    "snippet": content.splitlines()[0][:100] if content else "---",
+                    "suggestion": "Close the frontmatter block with '---' on its own line.",
+                    "autoFixed": False
+                })
+            else:
+                fm = content[3:fm_end]
+                m_pub = re.search(r'^\s*publish\s*:\s*(.*)$', fm, flags=re.MULTILINE | re.IGNORECASE)
+                if m_pub:
+                    raw_val = m_pub.group(1).strip().strip('"\'').lower()
+                    if raw_val not in ('true', 'false'):
+                        line_no = content[:3 + m_pub.start()].count('\n') + 1
+                        issues.append({
+                            "file": file_path, "line": line_no, "category": "Frontmatter", "severity": "warning",
+                            "message": f"Invalid 'publish:' value '{m_pub.group(1).strip()}'. Expected true or false.",
+                            "snippet": m_pub.group(0).strip()[:100],
+                            "suggestion": "Use 'publish: true' to publish or 'publish: false' to keep private.",
+                            "autoFixed": False
+                        })
+        return issues
+
+    def check_table_compliance(self, lines, file_path):
+        """Validate Markdown table separator rows, column counts, and leading blank lines."""
+        issues = []
+        in_code = False
+        fence_char = ''
+        fence_len = 0
+        i = 0
+        n = len(lines)
+
+        while i < n:
+            line = lines[i].rstrip('\r\n')
+            m_fence = re.match(r'^[ \t]*(`{3,}|~{3,})', line)
+            if m_fence:
+                marker = m_fence.group(1)
+                if not in_code:
+                    in_code = True
+                    fence_char = marker[0]
+                    fence_len = len(marker)
+                elif marker[0] == fence_char and len(marker) >= fence_len:
+                    in_code = False
+                i += 1
+                continue
+            if in_code:
+                i += 1
+                continue
+
+            # Detect GFM table start: pipe line followed by separator line
+            if '|' in line and i + 1 < n and self.is_table_separator_line(lines[i + 1]):
+                header_cells = self.split_table_cells(line)
+                sep_cells = self.split_table_cells(lines[i + 1])
+                expected_cols = len(header_cells)
+
+                # Warn if header immediately follows prose (no blank line)
+                if i > 0:
+                    prev = lines[i - 1].strip()
+                    prev_is_quote = prev.startswith('>')
+                    curr_is_quote = line.lstrip().startswith('>')
+                    if prev and not prev.startswith('#') and prev_is_quote == curr_is_quote and not re.match(r'^([-*+]|\d+\.)\s*$', prev):
+                        # Only warn if previous line is plain text, not a table/rule/callout marker
+                        if '|' not in prev and not re.match(r'^[-=*]{3,}$', prev) and not prev.startswith('> [!'):
+                            issues.append({
+                                "file": file_path, "line": i + 1, "category": "Table Syntax", "severity": "info",
+                                "message": "Table starts immediately after a text line with no blank line separator.",
+                                "snippet": line[:100],
+                                "suggestion": "Add a blank line before the table for clean Markdown portability.",
+                                "autoFixed": False
+                            })
+
+                if len(sep_cells) != expected_cols:
+                    issues.append({
+                        "file": file_path, "line": i + 2, "category": "Table Syntax", "severity": "warning",
+                        "message": f"Table separator has {len(sep_cells)} columns, but header has {expected_cols}.",
+                        "snippet": lines[i + 1].strip()[:100],
+                        "suggestion": f"Adjust the separator row to have exactly {expected_cols} columns.",
+                        "autoFixed": False
+                    })
+
+                j = i + 2
+                while j < n:
+                    row_line = lines[j].rstrip('\r\n')
+                    stripped_row = re.sub(r'^[ \t]*>?[ \t]*', '', row_line).strip()
+                    if not stripped_row or '|' not in stripped_row:
+                        break
+                    row_cells = self.split_table_cells(row_line)
+                    if len(row_cells) != expected_cols:
+                        issues.append({
+                            "file": file_path, "line": j + 1, "category": "Table Syntax", "severity": "warning",
+                            "message": f"Table row has {len(row_cells)} cell(s); expected {expected_cols} to match header.",
+                            "snippet": stripped_row[:100],
+                            "suggestion": f"Check for missing or unescaped '|' pipes so the row has {expected_cols} cells.",
+                            "autoFixed": False
+                        })
+                    j += 1
+                i = j
+                continue
+
+            i += 1
+
+        return issues
+
+    def check_pyq_compliance(self, lines, file_path):
+        """Validate PYQ note structure so per-question and per-part raw copy tools work reliably."""
+        issues = []
+        if not self.is_pyq_path(file_path):
+            return issues
+
+        in_code = False
+        fence_char = ''
+        fence_len = 0
+        has_h2_group = False
+        has_h3_question = False
+
+        for idx, raw_line in enumerate(lines, start=1):
+            line = raw_line.rstrip('\r\n')
+            m_fence = re.match(r'^[ \t]*(`{3,}|~{3,})', line)
+            if m_fence:
+                marker = m_fence.group(1)
+                if not in_code:
+                    in_code = True
+                    fence_char = marker[0]
+                    fence_len = len(marker)
+                elif marker[0] == fence_char and len(marker) >= fence_len:
+                    in_code = False
+                continue
+            if in_code:
+                continue
+
+            m_h2 = re.match(r'^##[ \t]+(.+)$', line)
+            if m_h2:
+                has_h2_group = True
+                h2_text = m_h2.group(1).strip()
+                if not re.match(r'^(?:\d{4}\b|chapter\b|part\b|overview\b|contents\b|index\b)', h2_text, flags=re.IGNORECASE):
+                    issues.append({
+                        "file": file_path, "line": idx, "category": "PYQ Structure", "severity": "info",
+                        "message": f"H2 heading '{h2_text[:60]}' does not start with a year or 'Chapter' (copy-section button skipped).",
+                        "snippet": line[:100],
+                        "suggestion": "Use '## 2025' (year-grouped) or '## Chapter 1: ...' (chapter-grouped).",
+                        "autoFixed": False
+                    })
+
+            m_h3 = re.match(r'^###[ \t]+(.+)$', line)
+            if m_h3:
+                h3_text = m_h3.group(1).strip()
+                if re.match(r'^(?:question\s+\d+|\d{4}(?:\s*\([^)]*\))?\s+examination\s*-\s*question\b)', h3_text, flags=re.IGNORECASE):
+                    has_h3_question = True
+
+            # Warn if a question part uses bare '(a) ...' instead of list item '- (a) ...'
+            if re.match(r'^\([a-f]\)[ \t]+\S', line):
+                issues.append({
+                    "file": file_path, "line": idx, "category": "PYQ Structure", "severity": "warning",
+                    "message": "Question part starts without a list bullet ('- '); per-part copy button requires '- (a)'.",
+                    "snippet": line[:100],
+                    "suggestion": f"Change to: '- {line[:90]}'",
+                    "autoFixed": False
+                })
+
+        if not has_h2_group:
+            issues.append({
+                "file": file_path, "line": 1, "category": "PYQ Structure", "severity": "info",
+                "message": "PYQ file has no H2 year/chapter grouping headings.",
+                "snippet": file_path,
+                "suggestion": "Group questions under '## 2025' or '## Chapter N: Title'.",
+                "autoFixed": False
+            })
+        if not has_h3_question:
+            issues.append({
+                "file": file_path, "line": 1, "category": "PYQ Structure", "severity": "info",
+                "message": "PYQ file has no recognized H3 question headings ('### Question N').",
+                "snippet": file_path,
+                "suggestion": "Use '### Question 1' or '### 2025 Examination - Question 1'.",
+                "autoFixed": False
+            })
+        return issues
+
     def check_unbalanced_display_math(self, content, file_path):
         """Global scanner for detecting unbalanced $$ display blocks."""
         # Mask out code fences robustly
@@ -279,7 +486,8 @@ class VaultLinter:
         file_issues = []
         is_file_modified = False
 
-        # --- 1. Math Balance Check ---
+        # --- 1. Frontmatter & Math Balance Check ---
+        file_issues.extend(self.check_frontmatter_compliance(content, file_path))
         file_issues.extend(self.check_unbalanced_display_math(content, file_path))
 
         # --- 2. Code Fence Check ---
@@ -295,6 +503,7 @@ class VaultLinter:
         lines = content.split('\n')
         in_code_block = False
         fence_str = ""
+        prev_heading_level = 0
         
         for idx, line in enumerate(lines, start=1):
             # Strict logic for nested code blocks
@@ -323,6 +532,20 @@ class VaultLinter:
                     lines[idx-1] = fixed_line
                     is_file_modified = True
 
+            # Heading Hierarchy Check (skipping levels, e.g. ## -> ####)
+            m_valid_head = re.match(r'^(#{1,6})[ \t]+(.+)$', lines[idx - 1])
+            if m_valid_head:
+                lvl = len(m_valid_head.group(1))
+                if prev_heading_level > 0 and lvl > prev_heading_level + 1:
+                    file_issues.append({
+                        "file": file_path, "line": idx, "category": "Heading", "severity": "info",
+                        "message": f"Skipped heading level: H{prev_heading_level} followed directly by H{lvl}.",
+                        "snippet": lines[idx - 1][:100],
+                        "suggestion": f"Consider using H{prev_heading_level + 1} for clean outline hierarchy.",
+                        "autoFixed": False
+                    })
+                prev_heading_level = lvl
+
             # Callout Check
             m_callout = re.match(r'^([ \t]*)> ?\[!([a-zA-Z0-9_\-]+)\]([+-]?)(?:[ \t]*(.*))?$', line)
             if m_callout:
@@ -337,6 +560,10 @@ class VaultLinter:
                     if self.auto_fix:
                         lines[idx-1] = normalized
                         is_file_modified = True
+
+        # --- 2b. Table & PYQ Formatting Compliance ---
+        file_issues.extend(self.check_table_compliance(lines, file_path))
+        file_issues.extend(self.check_pyq_compliance(lines, file_path))
 
         modified_content = '\n'.join(lines)
 
@@ -548,13 +775,28 @@ class VaultLinter:
                 "autoFixed": False
             })
 
+        if self.check_unpublished:
+            for unpub in sorted(set(self.unpublished_files)):
+                all_issues.append({
+                    "file": unpub,
+                    "line": 1,
+                    "category": "Frontmatter",
+                    "severity": "info",
+                    "message": "Missing 'publish: true' in YAML frontmatter (file will be skipped during sync).",
+                    "snippet": unpub,
+                    "suggestion": "Add 'publish: true' inside top '---' frontmatter to publish this note.",
+                    "autoFixed": False
+                })
+
         for note_path in sorted(self.all_notes):
             issues = self.lint_file(note_path)
             fixed_issues = [issue for issue in issues if issue.get('autoFixed')]
             unresolved_issues = [issue for issue in issues if not issue.get('autoFixed')]
             fixed_count += len(fixed_issues)
             all_issues.extend(unresolved_issues)
-            if not unresolved_issues:
+            # Only errors and warnings degrade healthScore; info entries are advisory
+            has_blocking = any(i.get('severity') in ('error', 'warning') for i in unresolved_issues)
+            if not has_blocking:
                 clean_count += 1
 
         total_files = len(self.all_notes)
@@ -574,22 +816,43 @@ class VaultLinter:
             "issues": all_issues
         }
 
-        site_lib_dir = os.path.join(self.root_dir, 'site-lib')
-        os.makedirs(site_lib_dir, exist_ok=True)
-        health_json_path = os.path.join(site_lib_dir, 'vault-health.json')
-        try:
-            with open(health_json_path, 'w', encoding='utf-8') as out_h:
-                json.dump(self.report, out_h, indent=2)
-        except Exception as e:
-            print(f"Notice: Could not write vault-health.json: {e}")
+        if self.write_report:
+            site_lib_dir = os.path.join(self.root_dir, 'site-lib')
+            os.makedirs(site_lib_dir, exist_ok=True)
+            health_json_path = os.path.join(site_lib_dir, 'vault-health.json')
+            try:
+                with open(health_json_path, 'w', encoding='utf-8') as out_h:
+                    json.dump(self.report, out_h, indent=2)
+            except Exception as e:
+                print(f"Notice: Could not write vault-health.json: {e}")
 
         return self.report
 
 if __name__ == '__main__':
     import sys
+    flags = {a for a in sys.argv[1:] if a.startswith('--')}
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     root = args[0] if len(args) > 0 else '.'
-    fix = '--fix' in sys.argv or '--auto-fix' in sys.argv
-    linter = VaultLinter(root, auto_fix=fix)
+    fix = '--fix' in flags or '--auto-fix' in flags
+    strict = '--strict' in flags
+    check_unpub = '--check-unpublished' in flags
+    write_rep = '--no-write' not in flags
+    target_dir = '' if '--direct' in flags else 'note-res'
+
+    linter = VaultLinter(
+        root,
+        target_vault_dir=target_dir,
+        auto_fix=fix,
+        write_report=write_rep,
+        check_unpublished=check_unpub
+    )
     rep = linter.run_all()
-    print(f"Vault Health Scan Complete: Score {rep['summary']['healthScore']}% | {rep['summary']['totalFiles']} Files | {rep['summary']['totalIssues']} Issues ({rep['summary']['autoFixedIssues']} Auto-Fixed)")
+    errors = sum(1 for i in rep['issues'] if i.get('severity') == 'error')
+    warnings = sum(1 for i in rep['issues'] if i.get('severity') == 'warning')
+    infos = sum(1 for i in rep['issues'] if i.get('severity') == 'info')
+    print(f"Vault Health Scan Complete: Score {rep['summary']['healthScore']}% | {rep['summary']['totalFiles']} Files | {errors} Error(s), {warnings} Warning(s), {infos} Info ({rep['summary']['autoFixedIssues']} Auto-Fixed)")
+    if '--verbose' in flags or strict:
+        for iss in rep['issues']:
+            print(f"  [{iss['severity'].upper()}] {iss['file']}:{iss['line']} ({iss['category']}) — {iss['message']}")
+    if strict and errors > 0:
+        sys.exit(1)

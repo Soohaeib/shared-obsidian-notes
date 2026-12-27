@@ -666,12 +666,24 @@
         return token;
       });
 
-      // 10. EXTRACT COMMONMARK $ ... $ (Protects standard currency like $100 and $200)
-      text = text.replace(/(?<!\\|\$)\$(?!\s)((?:\\.|[^$\\\n])+?)(?<!\s)\$/g, (match, formula) => {
+      // 10. EXTRACT COMMONMARK $ ... $ (Protects standard currency like $100, $200, and Markdown table cells)
+      const inlineDollarRegex = /(?<!\\|\$)\$(?!\s)((?:\\.|[^$\\\n])+?)(?<!\s)\$/g;
+      const replaceInlineMath = (segment) => segment.replace(inlineDollarRegex, (match, formula) => {
+        // Ignore pure currency spans like "$650,000" colliding with punctuation or another "$650,000"
+        if (/^\d[\d,.\s]*$/.test(formula.trim())) return match;
         const token = `@@KATEX_INLINE_${++this.mathTokenIdx}@@`;
         this.currentInlinesMap.set(token, this.renderExpression(formula, false));
         return token;
       });
+
+      text = text.split('\n').map((line) => {
+        // If the line is a Markdown table row, parse inline math per cell so $ never crosses column | boundaries
+        if (/^[ \t]*>?[ \t]*\|/.test(line) && line.indexOf('$') !== -1) {
+          const cells = line.split(/(?<!\\)\|/);
+          return cells.map(cell => (cell.indexOf('$') !== -1 ? replaceInlineMath(cell) : cell)).join('|');
+        }
+        return line.indexOf('$') !== -1 ? replaceInlineMath(line) : line;
+      }).join('\n');
 
       // 7. RESTORE SHIELDED CODE BLOCKS & INLINE CODE
       // Code was protected from math extraction, now restored so markdown parser renders authentic <pre><code>

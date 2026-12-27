@@ -12,12 +12,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.10/dist/katex.min.css" />
-  <link rel="stylesheet" href="../site-lib/styles/theme.css?v=20260924" />
+  <link rel="stylesheet" href="../site-lib/styles/theme.css?v=20261230" />
   <link rel="stylesheet" href="../site-lib/styles/obsidian.css?v=20260924" />
-  <link rel="stylesheet" href="../site-lib/styles/workspace.css?v=20260924" />
-  <link rel="stylesheet" href="../site-lib/styles/diagrams.css?v=20261226" />
+  <link rel="stylesheet" href="../site-lib/styles/workspace.css?v=20261230" />
+  <link rel="stylesheet" href="../site-lib/styles/diagrams.css?v=20261228" />
   <link rel="stylesheet" href="../site-lib/styles/snippets.css?v=20260924" />
-  <link rel="stylesheet" href="../site-lib/styles/app-custom.css?v=20261226" />
+  <link rel="stylesheet" href="../site-lib/styles/app-custom.css?v=20261231" />
 
   <script src="https://cdn.jsdelivr.net/npm/katex@0.18.10/dist/katex.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/katex@0.18.10/dist/contrib/mhchem.min.js"></script>
@@ -100,7 +100,7 @@
 
         <!-- Dedicated Workspace Options Button (Icon Only) -->
         <div class="options-menu-wrapper">
-          <button id="btn-workspace-options" class="tool-btn" title="Workspace Settings & Scaling" aria-label="Workspace Options" aria-expanded="false" aria-haspopup="true">
+          <button id="btn-workspace-options" class="tool-btn" title="Reader Settings & Scaling" aria-label="Reader Options" aria-expanded="false" aria-haspopup="true">
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
               <line x1="4" y1="21" x2="4" y2="14"></line>
               <line x1="4" y1="10" x2="4" y2="3"></line>
@@ -115,9 +115,9 @@
           </button>
 
           <!-- Dedicated Options Popover -->
-          <div id="workspace-options-menu" class="workspace-options-popover" role="menu" aria-label="Workspace Options">
+          <div id="workspace-options-menu" class="workspace-options-popover" role="menu" aria-label="Reader Options">
             <div class="options-popover-header">
-              <span class="options-header-title">Workspace Settings</span>
+              <span class="options-header-title">Reader Settings</span>
             </div>
 
             <!-- Appearance & Theme Section -->
@@ -126,9 +126,9 @@
               <div class="theme-signature-banner">
                 <div class="theme-banner-badge">
                   <span class="theme-banner-dot"></span>
-                  <span class="theme-banner-text">Seamless Workspace</span>
+                  <span class="theme-banner-text">Cosmic Reader</span>
                 </div>
-                <div class="theme-banner-sub">A focused reading workspace with dark and light modes</div>
+                <div class="theme-banner-sub">Unified dark and light theme matching the BBA Study hub</div>
               </div>
 
               <!-- Dark / Light Mode Switcher -->
@@ -195,7 +195,7 @@
             <!-- Vault Diagnostics -->
             <div class="options-section">
               <div class="options-section-label">Diagnostics</div>
-              <button id="btn-vault-health" class="opt-action-tile opt-tile-full" title="Vault Health & Syntax Diagnostics">
+              <button id="btn-vault-health" class="opt-action-tile opt-tile-full" title="Note Health & Syntax Diagnostics">
                 <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
                 </svg>
@@ -221,7 +221,7 @@
     <div id="mobile-sidebar-backdrop" class="mobile-sidebar-backdrop" aria-hidden="true"></div>
     <aside id="sidebar-left" class="obsidian-sidebar left">
       <div class="sidebar-header">
-        <span class="sidebar-title">Workspace Notes</span>
+        <span class="sidebar-title">Study Notes</span>
         <button id="btn-collapse-expand-all" class="tool-btn" title="Collapse or Expand All Folders" aria-label="Toggle All Folders">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" id="icon-folders-toggle">
             <path d="m15 15 6 6"></path>
@@ -267,45 +267,58 @@
 
     <aside id="sidebar-right" class="obsidian-sidebar right">
       <div class="sidebar-scrollable" id="right-sidebar-scrollable">
-        <div class="graph-view-wrapper">
-          <div class="feature-header">
-            <div class="feature-title">Interactive Graph</div>
+        <div id="graph-section" class="panel-section graph-view-wrapper is-collapsed" data-panel-id="graph">
+          <div class="feature-header panel-section-header">
+            <button type="button" class="panel-section-toggle" id="btn-panel-graph" aria-expanded="false" aria-controls="panel-body-graph">
+              <svg class="panel-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+              <span class="feature-title">Interactive Graph</span>
+            </button>
+            <span class="panel-section-meta" id="graph-mode-label">Local</span>
           </div>
-          <div class="graph-view-placeholder">
-            <div class="graph-view-container">
-              <div class="graph-icon graph-expand" id="graph-sidebar-expand" role="button" aria-label="Expand">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="7" y1="17" x2="17" y2="7"></line>
-                  <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
+          <div id="panel-body-graph" class="panel-section-body">
+            <div class="graph-view-placeholder">
+              <div class="graph-view-container">
+                <div class="graph-icon graph-expand" id="graph-sidebar-expand" role="button" tabindex="0" title="Expand graph" aria-label="Expand graph">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
+                </div>
+                <div class="graph-icon graph-global" id="graph-sidebar-global" role="button" tabindex="0" title="Toggle Local / Global Graph" aria-label="Toggle Global Graph">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="18" r="3"></circle>
+                    <circle cx="6" cy="6" r="3"></circle>
+                    <circle cx="18" cy="6" r="3"></circle>
+                    <path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9"></path>
+                    <path d="M12 12v3"></path>
+                  </svg>
+                </div>
+                <canvas id="graph-canvas"></canvas>
               </div>
-              <div class="graph-icon graph-global" id="graph-sidebar-global" role="button" aria-label="Global Graph">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="18" r="3"></circle>
-                  <circle cx="6" cy="6" r="3"></circle>
-                  <circle cx="18" cy="6" r="3"></circle>
-                  <path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9"></path>
-                  <path d="M12 12v3"></path>
-                </svg>
-              </div>
-              <canvas id="graph-canvas" width="512" height="512"></canvas>
             </div>
           </div>
-          <div class="graph-mode-indicator" id="graph-mode-label">Local Graph</div>
         </div>
 
-        <div id="outline" class="tree-container">
-          <div class="feature-header">
-            <div class="feature-title">Table Of Contents</div>
+        <div id="outline" class="panel-section tree-container" data-panel-id="toc">
+          <div class="feature-header panel-section-header">
+            <button type="button" class="panel-section-toggle" id="btn-panel-toc" aria-expanded="true" aria-controls="panel-body-toc">
+              <svg class="panel-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+              <span class="feature-title">Contents</span>
+              <span class="panel-count-badge" id="toc-count-badge" aria-hidden="true"></span>
+            </button>
             <div class="toc-header-actions">
-              <button id="btn-toc-search-toggle" class="tool-btn-mini" title="Filter / Search Headings" aria-label="Filter Headings">
+              <button id="btn-toc-search-toggle" type="button" class="tool-btn-mini" title="Filter headings" aria-label="Filter Headings">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <circle cx="11" cy="11" r="8"></circle>
                   <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                 </svg>
               </button>
-              <button id="btn-toc-collapse-expand-all" class="tool-btn-mini" title="Collapse or Expand All Subsections" aria-label="Toggle All Headings">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" id="icon-toc-toggle">
+              <button id="btn-toc-collapse-expand-all" type="button" class="tool-btn-mini" title="Collapse or expand subsections" aria-label="Toggle All Headings">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" id="icon-toc-toggle">
                   <path d="m15 15 6 6"></path>
                   <path d="m9 9-6-6"></path>
                   <path d="M21 15v6h-6"></path>
@@ -314,19 +327,29 @@
               </button>
             </div>
           </div>
-          <div id="toc-search-bar" class="toc-search-bar is-hidden">
-            <input id="toc-filter-input" type="text" placeholder="Filter headings..." class="toc-filter-input" autocomplete="off" />
-            <button id="btn-toc-filter-clear" class="toc-filter-clear-btn" title="Clear filter">&times;</button>
+          <div id="panel-body-toc" class="panel-section-body">
+            <div id="toc-search-bar" class="toc-search-bar is-hidden">
+              <input id="toc-filter-input" type="text" placeholder="Filter headings..." class="toc-filter-input" autocomplete="off" />
+              <button id="btn-toc-filter-clear" type="button" class="toc-filter-clear-btn" title="Clear filter">&times;</button>
+            </div>
+            <div id="toc-container"></div>
           </div>
-          <div id="toc-container"></div>
         </div>
 
-        <div id="backlinks-section" class="tree-container" style="margin-top: 16px;">
-          <div class="feature-header">
-            <div class="feature-title">Linked References</div>
+        <div id="backlinks-section" class="panel-section tree-container is-collapsed" data-panel-id="backlinks">
+          <div class="feature-header panel-section-header">
+            <button type="button" class="panel-section-toggle" id="btn-panel-backlinks" aria-expanded="false" aria-controls="panel-body-backlinks">
+              <svg class="panel-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+              <span class="feature-title">Linked References</span>
+              <span class="panel-count-badge" id="backlinks-count-badge" aria-hidden="true"></span>
+            </button>
           </div>
-          <div id="backlinks-container">
-            <div class="backlinks-empty">Select a note to view backlinks.</div>
+          <div id="panel-body-backlinks" class="panel-section-body">
+            <div id="backlinks-container">
+              <div class="backlinks-empty">Select a note to view backlinks.</div>
+            </div>
           </div>
         </div>
       </div>
@@ -343,7 +366,7 @@
         <input id="search-modal-input" class="search-palette-input" type="text" placeholder="Search notes..." autocomplete="off" />
         <select id="search-scope" class="search-scope-select" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: var(--text-muted); border-radius: 4px; font-size: 0.75rem; padding: 2px 8px; margin-left: 8px; cursor: pointer; outline: none;">
           <option value="local">Current Section</option>
-          <option value="global">Entire Vault</option>
+          <option value="global">All Semesters</option>
         </select>
       </div>
       <div id="search-modal-results" class="search-results-list"></div>
@@ -375,7 +398,9 @@
           </button>
         </div>
       </div>
-      <canvas id="graph-canvas-modal" style="width: 100%; height: 100%; touch-action: none; cursor: grab;"></canvas>
+      <div class="graph-modal-canvas-wrap">
+        <canvas id="graph-canvas-modal" style="width: 100%; height: 100%; touch-action: none; cursor: grab; display: block;"></canvas>
+      </div>
     </div>
   </div>
 
@@ -387,7 +412,7 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--frost1, #88c0d0);">
             <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
           </svg>
-          <span>Vault Health & Syntax Diagnostics</span>
+          <span>Note Health & Syntax Diagnostics</span>
         </div>
         <button class="close-modal-btn" onclick="window.ObsidianApp.closeHealthModal()">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -436,12 +461,12 @@
 
   <div id="toast-notification" class="toast-msg"></div>
 
-  <script src="../site-lib/scripts/math-renderer.js?v=20261226"></script>
+  <script src="../site-lib/scripts/math-renderer.js?v=20261228"></script>
   <script src="../site-lib/scripts/callout-renderer.js?v=20261226"></script>
-  <script src="../site-lib/scripts/wikilink-resolver.js?v=20260926"></script>
-  <script src="../site-lib/scripts/extended-markdown-features.js?v=20260926"></script>
-  <script src="../site-lib/scripts/mermaid-renderer.js?v=20261226"></script>
-  <script src="../site-lib/scripts/media-preview.js?v=20260926"></script>
-  <script src="../site-lib/scripts/app-reader.js?v=20261226"></script>
+  <script src="../site-lib/scripts/wikilink-resolver.js?v=20261230"></script>
+  <script src="../site-lib/scripts/extended-markdown-features.js?v=20261230"></script>
+  <script src="../site-lib/scripts/mermaid-renderer.js?v=20261228"></script>
+  <script src="../site-lib/scripts/media-preview.js?v=20261228"></script>
+  <script src="../site-lib/scripts/app-reader.js?v=20261231"></script>
 </body>
 </html>

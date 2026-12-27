@@ -301,7 +301,7 @@
       });
 
       text = text.replace(/\[\^([a-zA-Z0-9_\-]+)\]/g, (match, fnId) => {
-        return `<sup class="footnote-ref" id="fnref-${fnId}"><a href="#fn-${fnId}" class="footnote-link" title="Jump to footnote">[^${fnId}]</a></sup>`;
+        return `<sup class="footnote-ref" id="fnref-${fnId}"><a href="#fn-${fnId}" class="footnote-link" title="Jump to footnote ${fnId}">${fnId}</a></sup>`;
       });
 
       return text;

@@ -1096,12 +1096,12 @@ article#note-article h6 {
   line-height: 1.35;
 }
 
-.markdown-rendered h1, article#note-article h1 { color: var(--h1-color, #ffffff) !important; font-size: 1.85rem; font-weight: 800; border-bottom: 2px solid var(--interactive-accent-subtle, rgba(168, 130, 255, 0.25)); padding-bottom: 6px; }
-.markdown-rendered h2, article#note-article h2 { color: var(--h2-color, #a882ff) !important; font-size: 1.45rem; font-weight: 700; border-bottom: 1px solid var(--background-modifier-border, rgba(255, 255, 255, 0.1)); padding-bottom: 4px; }
-.markdown-rendered h3, article#note-article h3 { color: var(--h3-color, #5ce1e6) !important; font-size: 1.25rem; font-weight: 650; }
-.markdown-rendered h4, article#note-article h4 { color: var(--h4-color, #fbbf24) !important; font-size: 1.12rem; font-weight: 600; display: block; clear: both; }
-.markdown-rendered h5, article#note-article h5 { color: var(--h5-color, #4ade80) !important; font-size: 1rem; font-weight: 600; }
-.markdown-rendered h6, article#note-article h6 { color: var(--h6-color, #f472b6) !important; font-size: 0.92rem; font-weight: 600; }
+.markdown-rendered h1, article#note-article h1 { color: var(--h1-color) !important; font-size: 1.85rem; font-weight: 800; border-bottom: 2px solid var(--interactive-accent-subtle, rgba(168, 130, 255, 0.25)); padding-bottom: 6px; }
+.markdown-rendered h2, article#note-article h2 { color: var(--h2-color) !important; font-size: 1.45rem; font-weight: 700; border-bottom: 1px solid var(--background-modifier-border); padding-bottom: 4px; }
+.markdown-rendered h3, article#note-article h3 { color: var(--h3-color) !important; font-size: 1.2rem; font-weight: 650; }
+.markdown-rendered h4, article#note-article h4 { color: var(--h4-color) !important; font-size: 1.08rem; font-weight: 600; display: block; clear: both; }
+.markdown-rendered h5, article#note-article h5 { color: var(--h5-color) !important; font-size: 1rem; font-weight: 600; }
+.markdown-rendered h6, article#note-article h6 { color: var(--h6-color) !important; font-size: 0.9rem; font-weight: 600; }
 
 .markdown-rendered h1 .math,
 .markdown-rendered h2 .math,
@@ -1175,68 +1175,97 @@ a.backlink:hover,
   margin: 0.85em 0;
 }
 
-/* Link Styling: Rounded Square Highlight Box (No Underline) */
-.markdown-rendered a,
-article#note-article a,
+/* Link Styling: Clean Obsidian-Style Underlined Links (No Full Boxes) */
+.markdown-rendered a:not(.footnote-link):not(.footnote-backref),
+article#note-article a:not(.footnote-link):not(.footnote-backref),
 .markdown-rendered a.internal-link,
 .markdown-rendered a.external-link,
-.markdown-rendered a.anchor-link,
-.markdown-rendered a:link,
-.markdown-rendered a:visited {
-  text-decoration: none !important;
-  border-bottom: none !important;
-  display: inline-block;
-  vertical-align: baseline;
-  padding: 1px 7px;
-  margin: 0 1.5px;
-  border-radius: 4px; /* Rounded square box */
+.markdown-rendered a.anchor-link {
+  display: inline;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
   font-weight: 500;
-  line-height: 1.45;
-  color: var(--link-badge-text, #88c0d0);
-  background-color: var(--link-badge-bg, rgba(136, 192, 208, 0.12));
-  border: 1px solid var(--link-badge-border, rgba(136, 192, 208, 0.28));
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-  transition: all 0.18s cubic-bezier(0.2, 0, 0, 1);
+  line-height: inherit;
+  color: var(--interactive-accent, #a882ff);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(168, 130, 255, 0.52);
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
 }
 
-.markdown-rendered a:hover,
-article#note-article a:hover,
+.markdown-rendered a:not(.footnote-link):not(.footnote-backref):hover,
+article#note-article a:not(.footnote-link):not(.footnote-backref):hover,
 .markdown-rendered a.internal-link:hover,
 .markdown-rendered a.anchor-link:hover {
-  text-decoration: none !important;
-  border-bottom: none !important;
-  color: var(--link-badge-text-hover, #ffffff);
-  background-color: var(--link-badge-bg-hover, rgba(136, 192, 208, 0.26));
-  border-color: var(--link-badge-border-hover, rgba(136, 192, 208, 0.6));
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
-  transform: translateY(-0.5px);
+  color: var(--interactive-accent-hover, #c4b5fd);
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  transform: none;
+  text-decoration-color: currentColor;
 }
 
-/* External Link specific accent */
-.markdown-rendered a.external-link {
-  color: var(--purple, #b48ead);
-  background-color: var(--link-external-bg, rgba(180, 142, 173, 0.12));
-  border: 1px solid var(--link-external-border, rgba(180, 142, 173, 0.28));
+/* External links keep a subtle distinct cyan tint matching dark/light themes */
+.markdown-rendered a.external-link,
+article#note-article a[href^="http://"],
+article#note-article a[href^="https://"] {
+  color: var(--color-cyan, #7dd3fc);
+  background: transparent;
+  border: none;
+  text-decoration-color: rgba(125, 211, 252, 0.48);
 }
 
-.markdown-rendered a.external-link:hover {
-  text-decoration: none !important;
-  border-bottom: none !important;
-  color: #ffffff;
-  background-color: var(--link-external-bg-hover, rgba(180, 142, 173, 0.28));
-  border-color: var(--link-external-border-hover, rgba(180, 142, 173, 0.65));
+.markdown-rendered a.external-link:hover,
+article#note-article a[href^="http://"]:hover,
+article#note-article a[href^="https://"]:hover {
+  color: #bae6fd;
+  background: transparent;
+  border: none;
+  text-decoration-color: currentColor;
 }
 
-/* Light theme overrides for link boxes */
-.theme-light .markdown-rendered a,
-.theme-light article#note-article a {
-  --link-badge-text: #2f5f8a;
-  --link-badge-bg: rgba(94, 129, 172, 0.12);
-  --link-badge-border: rgba(94, 129, 172, 0.3);
-  --link-badge-text-hover: #1e3a5f;
-  --link-badge-bg-hover: rgba(94, 129, 172, 0.22);
-  --link-badge-border-hover: rgba(94, 129, 172, 0.6);
+article#note-article a[href^="http://"]::after,
+article#note-article a[href^="https://"]::after,
+.markdown-rendered a.external-link::after {
+  content: "\2197";
+  display: inline-block;
+  margin-left: 2px;
+  font-size: 0.78em;
+  line-height: 1;
+  opacity: 0.72;
+  text-decoration: none;
+}
+
+/* Light theme underlined link tuning */
+.theme-light .markdown-rendered a:not(.footnote-link):not(.footnote-backref),
+.theme-light article#note-article a:not(.footnote-link):not(.footnote-backref) {
+  color: #6d28d9;
+  text-decoration-color: rgba(109, 40, 217, 0.42);
+}
+
+.theme-light .markdown-rendered a:not(.footnote-link):not(.footnote-backref):hover,
+.theme-light article#note-article a:not(.footnote-link):not(.footnote-backref):hover {
+  color: #4c1d95;
+  text-decoration-color: currentColor;
+}
+
+.theme-light .markdown-rendered a.external-link,
+.theme-light article#note-article a[href^="http://"],
+.theme-light article#note-article a[href^="https://"] {
+  color: #0c6278;
+  text-decoration-color: rgba(12, 98, 120, 0.42);
+}
+
+.theme-light .markdown-rendered a.external-link:hover,
+.theme-light article#note-article a[href^="http://"]:hover,
+.theme-light article#note-article a[href^="https://"]:hover {
+  color: #084152;
+  text-decoration-color: currentColor;
 }
 
 .markdown-rendered mark {
@@ -1251,38 +1280,41 @@ article#note-article a:hover,
   font-weight: 600;
 }
 
-/* Tables (Nord theme styling) */
+/* Tables (Unified cosmic theme, preserves GFM alignments) */
 .markdown-rendered table {
   width: 100%;
   border-collapse: collapse;
-  margin: 1.5em 0;
-  border: 1px solid var(--background-secondary, #3b4252) !important;
+  margin: 0;
+  border: 1px solid var(--background-modifier-border);
 }
 
 .markdown-rendered th {
-  background-color: var(--table-header-background, hsl(220, 16%, 16%));
-  color: var(--text-normal, #eceff4);
-  font-weight: 600 !important;
+  background-color: var(--table-header-background);
+  color: var(--text-normal);
+  font-weight: 700;
   padding: 10px 14px;
-  border: 1px solid var(--background-secondary, #3b4252) !important;
+  border: 1px solid var(--background-modifier-border);
+}
+
+.markdown-rendered th:not([align]) {
   text-align: left;
 }
 
 .markdown-rendered td {
   padding: 8px 14px;
-  border: 1px solid var(--background-secondary, #3b4252) !important;
+  border: 1px solid var(--background-modifier-border);
 }
 
-.markdown-rendered tbody tr:nth-child(2n) {
-  background-color: var(--table-row-even-background, hsl(220, 16%, 20%)) !important;
+.markdown-rendered tbody tr:nth-child(2n) td {
+  background-color: var(--table-row-even-background);
 }
 
-.markdown-rendered tbody tr:nth-child(odd) {
-  background-color: var(--table-row-odd-background, hsl(220, 16%, 24%)) !important;
+.markdown-rendered tbody tr:nth-child(odd) td {
+  background-color: var(--table-row-odd-background);
 }
 
-.markdown-rendered tbody tr:hover {
-  background-color: var(--table-row-background-hover, #4c566a) !important;
+.markdown-rendered tbody tr:hover td {
+  background-color: var(--table-row-background-hover);
 }
 
 /* Code & Pre */
@@ -2970,28 +3002,29 @@ body.theme-light .graph-view-placeholder {
    OBSIDIAN FOOTNOTES
    ========================================================================== */
 .footnote-ref {
-  font-size: 0.76em;
+  font-size: 0.68em;
   line-height: 0;
   vertical-align: super;
-  padding: 0 2px;
+  margin-left: 1px;
 }
 
 .footnote-ref a,
 .footnote-ref .footnote-link {
-  color: var(--frost1, #88c0d0);
+  color: var(--interactive-accent, #a882ff);
   text-decoration: none;
   font-weight: 600;
-  padding: 1px 4px;
-  border-radius: 3px;
-  background-color: rgba(136, 192, 208, 0.12);
-  transition: background 0.15s ease, color 0.15s ease;
+  padding: 0;
+  border-radius: 0;
+  background-color: transparent;
+  transition: opacity 0.14s ease, color 0.14s ease;
 }
 
 .footnote-ref a:hover,
 .footnote-ref .footnote-link:hover {
-  background-color: var(--frost1, #88c0d0);
-  color: var(--nord0, #2e3440);
-  text-decoration: none;
+  background-color: transparent;
+  color: var(--interactive-accent-hover, #c4b5fd);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .footnotes {
@@ -3305,9 +3338,8 @@ body.theme-light .graph-view-placeholder {
   position: absolute;
   top: 0;
   left: 0;
-  overflow: hidden !important;
+  overflow: visible !important;
   transform-origin: 0 0;
-  will-change: transform;
   display: flex;
   align-items: center;
   justify-content: center;

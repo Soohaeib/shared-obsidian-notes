@@ -353,8 +353,24 @@
 
     applyTransform() {
       const viewport = document.getElementById('media-preview-viewport');
-      if (viewport) {
-        viewport.style.transform = `translate(${this.mediaPanX}px, ${this.mediaPanY}px) scale(${this.mediaZoom})`;
+      if (!viewport) return;
+      const svgWrapper = viewport.querySelector('.media-preview-svg');
+      const innerSvg = svgWrapper ? svgWrapper.querySelector('svg') : null;
+      const tx = Math.round(this.mediaPanX);
+      const ty = Math.round(this.mediaPanY);
+
+      if (innerSvg && this._baseContentW > 0 && this._baseContentH > 0) {
+        const scaledW = Math.max(1, Math.round(this._baseContentW * this.mediaZoom));
+        const scaledH = Math.max(1, Math.round(this._baseContentH * this.mediaZoom));
+        viewport.style.width = `${scaledW}px`;
+        viewport.style.height = `${scaledH}px`;
+        innerSvg.setAttribute('width', String(scaledW));
+        innerSvg.setAttribute('height', String(scaledH));
+        innerSvg.style.width = `${scaledW}px`;
+        innerSvg.style.height = `${scaledH}px`;
+        viewport.style.transform = `translate(${tx}px, ${ty}px)`;
+      } else {
+        viewport.style.transform = `translate(${tx}px, ${ty}px) scale(${this.mediaZoom})`;
       }
     }
 
@@ -394,12 +410,14 @@
         }
       }
 
+      this._baseContentW = contentW;
+      this._baseContentH = contentH;
       viewport.style.width = `${contentW}px`;
       viewport.style.height = `${contentH}px`;
 
       if (fitToScreen) {
-        const padW = stageW * 0.85;
-        const padH = stageH * 0.80;
+        const padW = stageW * 0.88;
+        const padH = stageH * 0.82;
         const scaleX = padW / contentW;
         const scaleY = padH / contentH;
         this.mediaZoom = Math.min(1.0, Math.min(scaleX, scaleY));

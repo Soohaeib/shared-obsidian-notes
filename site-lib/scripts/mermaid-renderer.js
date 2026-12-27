@@ -91,16 +91,28 @@
       if (!svgEl) return;
       svgEl.style.display = 'block';
       svgEl.style.margin = '0 auto';
-      svgEl.style.maxWidth = '100%';
-      svgEl.style.maxHeight = '55vh';
-      svgEl.style.width = '100%';
       svgEl.style.height = 'auto';
-      svgEl.style.objectFit = 'contain';
-      svgEl.removeAttribute('height');
+      svgEl.style.maxHeight = 'none';
+      svgEl.style.shapeRendering = 'geometricPrecision';
+      svgEl.style.textRendering = 'geometricPrecision';
 
-      if (svgEl.viewBox && svgEl.viewBox.baseVal && svgEl.viewBox.baseVal.height > 0) {
-        const vb = svgEl.viewBox.baseVal;
+      const vb = svgEl.viewBox && svgEl.viewBox.baseVal;
+      if (vb && vb.width > 0 && vb.height > 0) {
+        const naturalW = Math.round(vb.width);
+        // Let very wide flowcharts stay readable inside the scrollable card body instead of shrinking to tiny blurry text
+        const minReadableW = Math.min(naturalW, Math.round(naturalW * 0.72));
+        svgEl.setAttribute('width', String(naturalW));
+        svgEl.setAttribute('height', String(Math.round(vb.height)));
+        svgEl.style.width = `${naturalW}px`;
+        svgEl.style.maxWidth = '100%';
+        if (naturalW > 900) {
+          svgEl.style.maxWidth = 'none';
+          svgEl.style.minWidth = `${Math.max(680, minReadableW)}px`;
+        }
         svgEl.style.aspectRatio = `${vb.width} / ${vb.height}`;
+      } else {
+        svgEl.style.maxWidth = '100%';
+        svgEl.style.width = 'auto';
       }
     }
 
@@ -109,107 +121,110 @@
         mermaid.initialize({
           startOnLoad: false,
           securityLevel: 'antiscript',
-          theme: isDark ? 'dark' : 'default',
+          theme: 'base',
+          flowchart: {
+            htmlLabels: false,
+            useMaxWidth: false,
+            curve: 'basis',
+            padding: 16
+          },
+          sequence: {
+            useMaxWidth: false
+          },
           themeVariables: isDark ? {
             darkMode: true,
-            background: '#161922',
-            mainBkg: '#242933',
-            primaryColor: '#242933',
-            primaryTextColor: '#f8fafc',
-            primaryBorderColor: '#81a1c1',
-            secondaryColor: '#2e3440',
-            secondaryTextColor: '#eceff4',
-            secondaryBorderColor: '#88c0d0',
-            tertiaryColor: '#1e222a',
-            tertiaryTextColor: '#d8dee9',
-            tertiaryBorderColor: '#4c566a',
-            lineColor: '#81a1c1',
-            textColor: '#f8fafc',
-            border1: '#81a1c1',
-            border2: '#88c0d0',
-            arrowheadColor: '#88c0d0',
+            background: '#16161a',
+            mainBkg: '#23232a',
+            primaryColor: '#252333',
+            primaryTextColor: '#ededf0',
+            primaryBorderColor: '#a882ff',
+            secondaryColor: '#2a2838',
+            secondaryTextColor: '#ededf0',
+            secondaryBorderColor: '#c4b5fd',
+            tertiaryColor: '#1c1c22',
+            tertiaryTextColor: '#d6d6e0',
+            tertiaryBorderColor: '#525264',
+            lineColor: '#9c86d6',
+            textColor: '#ededf0',
+            border1: '#a882ff',
+            border2: '#c4b5fd',
+            arrowheadColor: '#c4b5fd',
             fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-            fontSize: '13px',
-            // Flowchart specific
-            nodeBorder: '#81a1c1',
-            clusterBkg: 'rgba(136, 192, 208, 0.04)',
-            clusterBorder: 'rgba(136, 192, 208, 0.3)',
-            defaultLinkColor: '#81a1c1',
-            titleColor: '#88c0d0',
-            edgeLabelBackground: '#1e222a',
-            nodeTextColor: '#f8fafc',
-            // Sequence
-            actorBkg: '#242933',
-            actorBorder: '#88c0d0',
-            actorTextColor: '#f8fafc',
-            actorLineColor: '#81a1c1',
-            signalColor: '#81a1c1',
-            signalTextColor: '#f8fafc',
-            labelBoxBkgColor: '#242933',
-            labelBoxBorderColor: '#88c0d0',
-            labelTextColor: '#f8fafc',
-            loopTextColor: '#88c0d0',
-            noteBkgColor: '#2e3440',
-            noteBorderColor: '#ebcb8b',
-            noteTextColor: '#f8fafc',
-            activationBkgColor: 'rgba(136, 192, 208, 0.15)',
-            activationBorderColor: '#88c0d0',
-            // Class & State
-            classText: '#f8fafc',
-            stateBkg: '#242933',
-            stateBorder: '#81a1c1',
-            stateLabelColor: '#f8fafc',
-            altBackground: '#1e222a'
+            fontSize: '14px',
+            nodeBorder: '#a882ff',
+            clusterBkg: 'rgba(168, 130, 255, 0.06)',
+            clusterBorder: 'rgba(168, 130, 255, 0.35)',
+            defaultLinkColor: '#9c86d6',
+            titleColor: '#d6c8ff',
+            edgeLabelBackground: '#1c1c22',
+            nodeTextColor: '#f4f4f8',
+            actorBkg: '#252333',
+            actorBorder: '#a882ff',
+            actorTextColor: '#f4f4f8',
+            actorLineColor: '#9c86d6',
+            signalColor: '#c4b5fd',
+            signalTextColor: '#f4f4f8',
+            labelBoxBkgColor: '#252333',
+            labelBoxBorderColor: '#a882ff',
+            labelTextColor: '#f4f4f8',
+            loopTextColor: '#d6c8ff',
+            noteBkgColor: '#2a2838',
+            noteBorderColor: '#c4b5fd',
+            noteTextColor: '#f4f4f8',
+            activationBkgColor: 'rgba(168, 130, 255, 0.18)',
+            activationBorderColor: '#a882ff',
+            classText: '#f4f4f8',
+            stateBkg: '#252333',
+            stateBorder: '#a882ff',
+            stateLabelColor: '#f4f4f8',
+            altBackground: '#1c1c22'
           } : {
             darkMode: false,
-            background: '#ffffff',
-            mainBkg: '#f8fafc',
-            primaryColor: '#f8fafc',
-            primaryTextColor: '#0f172a',
-            primaryBorderColor: '#94a3b8',
-            secondaryColor: '#f1f5f9',
-            secondaryTextColor: '#1e293b',
-            secondaryBorderColor: '#5e81ac',
-            tertiaryColor: '#e2e8f0',
-            tertiaryTextColor: '#334155',
-            tertiaryBorderColor: '#cbd5e1',
-            lineColor: '#475569',
-            textColor: '#0f172a',
-            border1: '#94a3b8',
-            border2: '#5e81ac',
-            arrowheadColor: '#334155',
+            background: '#faf9fd',
+            mainBkg: '#ffffff',
+            primaryColor: '#f3effd',
+            primaryTextColor: '#1b1926',
+            primaryBorderColor: '#6d28d9',
+            secondaryColor: '#ede9fe',
+            secondaryTextColor: '#1b1926',
+            secondaryBorderColor: '#7c3aed',
+            tertiaryColor: '#f5f3ff',
+            tertiaryTextColor: '#3b3650',
+            tertiaryBorderColor: '#c4b5fd',
+            lineColor: '#5b21b6',
+            textColor: '#1b1926',
+            border1: '#6d28d9',
+            border2: '#7c3aed',
+            arrowheadColor: '#5b21b6',
             fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-            fontSize: '13px',
-            // Flowchart specific
-            nodeBorder: '#94a3b8',
-            clusterBkg: 'rgba(94, 129, 172, 0.04)',
-            clusterBorder: 'rgba(94, 129, 172, 0.3)',
-            defaultLinkColor: '#475569',
-            titleColor: '#2563eb',
-            edgeLabelBackground: '#f1f5f9',
-            nodeTextColor: '#0f172a',
-            // Sequence
+            fontSize: '14px',
+            nodeBorder: '#6d28d9',
+            clusterBkg: 'rgba(109, 40, 217, 0.045)',
+            clusterBorder: 'rgba(109, 40, 217, 0.30)',
+            defaultLinkColor: '#5b21b6',
+            titleColor: '#4c1d95',
+            edgeLabelBackground: '#faf9fd',
+            nodeTextColor: '#1b1926',
             actorBkg: '#ffffff',
-            actorBorder: '#5e81ac',
-            actorTextColor: '#0f172a',
-            actorLineColor: '#64748b',
-            signalColor: '#475569',
-            signalTextColor: '#0f172a',
+            actorBorder: '#6d28d9',
+            actorTextColor: '#1b1926',
+            actorLineColor: '#6d28d9',
+            signalColor: '#5b21b6',
+            signalTextColor: '#1b1926',
             labelBoxBkgColor: '#ffffff',
-            labelBoxBorderColor: '#5e81ac',
-            labelTextColor: '#0f172a',
-            loopTextColor: '#2563eb',
-            noteBkgColor: '#fef3c7',
-            noteBorderColor: '#f59e0b',
-            noteTextColor: '#92400e',
-            activationBkgColor: 'rgba(94, 129, 172, 0.12)',
-            activationBorderColor: '#5e81ac',
-            // Class & State
-            classText: '#0f172a',
+            labelBoxBorderColor: '#6d28d9',
+            labelTextColor: '#1b1926',
+            loopTextColor: '#4c1d95',
+            noteBkgColor: '#f5f3ff',
+            noteBorderColor: '#7c3aed',
+            noteTextColor: '#3b0764',
+            activationBkgColor: 'rgba(109, 40, 217, 0.10)',
+            activationBorderColor: '#6d28d9',
+            classText: '#1b1926',
             stateBkg: '#ffffff',
-            stateBorder: '#94a3b8',
-            stateLabelColor: '#0f172a',
-            altBackground: '#f8fafc'
+            stateBorder: '#6d28d9',
+            stateLabelColor: '#1b1926',
+            altBackground: '#f5f3ff'
           },
           fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
         });

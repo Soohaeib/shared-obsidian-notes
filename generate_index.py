@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """
-Platform-Independent Obsidian Digital Garden Index Generator
-------------------------------------------------------------
-Scans site folders inside the configured 'note-res' vault directory,
-provisions viewer index.html files, updates vault-index.json with rich
-Wikilink lookup maps, and generates the cosmic nebula landing page.
+BBA Study Hub Index Generator
+-----------------------------
+Scans published semester folders inside the configured 'note-res' directory,
+provisions reader index.html files, updates vault-index.json with rich
+Wikilink lookup maps, and generates the solar-system landing page
+(Sun -> Hub, orbiting planets -> semesters, dotted rings -> completion).
 """
 
 import json
@@ -43,6 +44,7 @@ if os.path.exists(loc_file):
 
 vault_container = config.get('targetVaultDirectory', 'note-res')
 locked_sections = config.get('lockedSections', {})
+completion_overrides = config.get('completionOverrides', {})
 raw_exclusion_paths = config.get('vaultExclusionPaths', config.get('sourceExclusionPaths', []))
 
 parsed_exclusions = []
@@ -238,19 +240,53 @@ planet_stats = {} # planetSlug -> { sub_folders, md_files, has_home }
 planet_notes = {} # planetSlug -> [notes]
 discovered_folders = []
 
+COMPLETION_TARGETS = {
+    'overview': 1,
+    'syllabus': 1,
+    'mapping': 1,
+    'pyq': 5,
+    'raw_pyq': 5,
+}
+
+def empty_completion_counts():
+    return {k: 0 for k in COMPLETION_TARGETS}
+
+def classify_completion_category(stem_lower: str):
+    """Classifies a markdown file by filename stem so folder reorganizations won't break progress."""
+    if 'syllabus-mapping' in stem_lower:
+        return 'mapping'
+    if stem_lower.startswith('overview-of-'):
+        return 'overview'
+    if stem_lower.startswith('syllabus-'):
+        return 'syllabus'
+    if stem_lower.startswith('raw-'):
+        return 'raw_pyq'
+    if stem_lower.startswith('pyq-'):
+        return 'pyq'
+    return None
+
+def make_planet_stats(original_name: str):
+    return {
+        'sub_folders': 0,
+        'md_files': 0,
+        'has_home': False,
+        'originalName': original_name,
+        'completion': empty_completion_counts(),
+    }
+
 # First pass: identify planet folders
 for item in manifest:
     if item['type'] == 'folder' and '/' not in item['originalPath']:
         p_slug = item['slugPath']
         if p_slug not in planet_stats:
-            planet_stats[p_slug] = {'sub_folders': 0, 'md_files': 0, 'has_home': False, 'originalName': item['originalName']}
+            planet_stats[p_slug] = make_planet_stats(item['originalName'])
             discovered_folders.append(p_slug)
 
 for item in manifest:
     p_slug = item['planetSlug']
     if p_slug not in planet_stats:
         # Fallback if the folder wasn't in the root of any vault
-        planet_stats[p_slug] = {'sub_folders': 0, 'md_files': 0, 'has_home': False, 'originalName': p_slug.replace('-', ' ').title()}
+        planet_stats[p_slug] = make_planet_stats(p_slug.replace('-', ' ').title())
         discovered_folders.append(p_slug)
 
     if item['type'] == 'folder':
@@ -269,6 +305,9 @@ for item in manifest:
             planet_stats[p_slug]['md_files'] += 1
             if item.get('isHome'):
                 planet_stats[p_slug]['has_home'] = True
+            cat = classify_completion_category(Path(item['slugPath']).stem.lower())
+            if cat:
+                planet_stats[p_slug]['completion'][cat] += 1
 
             # Build Wikilink Lookup
             slug_path = item['slugPath']
@@ -316,7 +355,7 @@ for p_slug, stats in planet_stats.items():
 
         t_content = t_content_raw
         t_content = re.sub(r'(\.\./)*site-lib/', f'{rel_to_root}site-lib/', t_content)
-        t_content = re.sub(r'<a href="\.\./"', f'<a href="{rel_to_root}"', t_content)
+        t_content = re.sub(r'(<a\b[^>]*?\bhref=")\.\./(")', rf'\g<1>{rel_to_root}\g<2>', t_content)
         t_content = re.sub(r'<title>.*?</title>', f'<title>{folder_title} — BBA Study</title>', t_content, flags=re.IGNORECASE)
 
         is_locked = p_slug in locked_sections
@@ -372,16 +411,49 @@ except Exception as e:
     print(f"Notice: Vault health check skipped ({e})")
 
 # Generate Node Data for the Graph Physics Engine
-# Preferred display order for the landing hub and semester planets.
-preferred_order = {'hub': 0, '6th-semester': 1, '5th-semester': 2, '4th-semester': 3}
+# Hub is bound directly to the central Sun node; only semester/content planets orbit it.
+preferred_order = {'6th-semester': 1, '5th-semester': 2, '4th-semester': 3}
 entries = [
     entry for entry in entries
     if os.path.isdir(os.path.join(source_dir, vault_container, entry[0]))
 ]
-entries.sort(key=lambda e: preferred_order.get(e[0], 99))
 
-nodes_data = [{"id": "root", "label": "Shared Vault", "url": None, "isRoot": True, "moons": 0, "status": "normal"}]
-for name, rel_url, sub_count in entries:
+hub_entry = next((e for e in entries if e[0] == 'hub'), None)
+root_url = hub_entry[1] if hub_entry else None
+root_has_home = planet_stats.get('hub', {}).get('has_home', False) if hub_entry else False
+
+planet_entries = [e for e in entries if e[0] != 'hub']
+planet_entries.sort(key=lambda e: preferred_order.get(e[0], 99))
+
+default_expected_items = sum(COMPLETION_TARGETS.values())
+
+def compute_completion(p_slug: str, stats: dict):
+    cats = stats.get('completion', {})
+    completed = sum(min(cats.get(k, 0), target) for k, target in COMPLETION_TARGETS.items())
+    expected = default_expected_items
+    override = completion_overrides.get(p_slug) if isinstance(completion_overrides, dict) else None
+    if isinstance(override, (int, float)):
+        pct = max(0, min(100, int(round(override))))
+        return completed, expected, pct
+    if isinstance(override, dict):
+        if isinstance(override.get('expectedItems'), (int, float)) and override['expectedItems'] > 0:
+            expected = int(override['expectedItems'])
+            completed = min(stats.get('md_files', completed), expected)
+        if isinstance(override.get('completionPct'), (int, float)):
+            pct = max(0, min(100, int(round(override['completionPct']))))
+            return completed, expected, pct
+    pct = max(0, min(100, int(round((completed / expected) * 100)))) if expected > 0 else 0
+    return completed, expected, pct
+
+celestial_bodies = [{
+    "id": "sun",
+    "label": "BBA Study Hub",
+    "url": root_url,
+    "isSun": True,
+    "hasHome": root_has_home,
+    "status": "normal"
+}]
+for name, rel_url, sub_count in planet_entries:
     stats = planet_stats.get(name, {})
     raw_label = name_map.get(name) or stats.get('originalName') or name
     if '-' in raw_label or '_' in raw_label:
@@ -392,34 +464,37 @@ for name, rel_url, sub_count in entries:
     label = re.sub(r'(\d+)[Tt]h\b', r'\1th', label)
     is_locked = name in locked_sections
     has_home = stats.get('has_home', False)
+    completed_items, expected_items, completion_pct = compute_completion(name, stats)
     status = "locked" if is_locked else ("normal" if has_home else "fallback")
-    node_obj = {
+    planet_obj = {
         "id": name,
         "label": label,
         "url": rel_url,
-        "isRoot": False,
-        "moons": sub_count,
+        "isSun": False,
+        "completedItems": completed_items,
+        "expectedItems": expected_items,
+        "completionPct": completion_pct,
         "status": status,
         "hasHome": has_home,
         "isLocked": is_locked
     }
     if is_locked:
-        node_obj["expectedToken"] = locked_sections[name]
-    nodes_data.append(node_obj)
+        planet_obj["expectedToken"] = locked_sections[name]
+    celestial_bodies.append(planet_obj)
 
-nodes_json = json.dumps(nodes_data)
+bodies_json = json.dumps(celestial_bodies)
 
 html_template = r'''<!DOCTYPE html>
 <html lang="en" class="theme-dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0" />
-    <meta name="description" content="Public collection of shared notes, ideas, and coursework digital garden." />
-    <title>Shared Obsidian Notes</title>
+    <meta name="description" content="BBA Study Hub — official syllabi, syllabus maps, and past year questions." />
+    <title>BBA Study</title>
     <link rel="icon" href="./site-lib/media/favicon.png" />
 
-    <!-- Fetching native Obsidian CSS to sync themes natively -->
-    <link rel="stylesheet" href="./site-lib/styles/theme.css" />
+    <!-- Shared theme tokens synced with the BBA Study reader -->
+    <link rel="stylesheet" href="./site-lib/styles/theme.css?v=20261230" />
     <link rel="stylesheet" href="./site-lib/styles/obsidian.css" />
 
     <style>
@@ -561,18 +636,18 @@ html_template = r'''<!DOCTYPE html>
 
     <!-- Page Title HUD -->
     <div class="vault-header">
-      <h1>Shared Obsidian Notes</h1>
-      <p>Digital Garden</p>
+      <h1>BBA Study</h1>
+      <p>Course Hub</p>
     </div>
 
     <!-- Floating Search & Info Interactions -->
-    <button class="search-btn" id="search-btn" aria-label="Search Vault Notes (Ctrl+K)" title="Search Notes (Ctrl+K)">
+    <button class="search-btn" id="search-btn" aria-label="Search BBA Study Notes (Ctrl+K)" title="Search Notes (Ctrl+K)">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="11" cy="11" r="8"></circle>
         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
       </svg>
     </button>
-    <button class="info-btn" id="info-btn" aria-label="Vault Information" title="About Vault">
+    <button class="info-btn" id="info-btn" aria-label="About BBA Study" title="About BBA Study">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="10"></circle>
         <line x1="12" y1="16" x2="12" y2="12"></line>
@@ -586,12 +661,12 @@ html_template = r'''<!DOCTYPE html>
       <button class="close-btn" id="close-btn">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
       </button>
-      <h2>About this Shared Vault</h2>
-      <div class="badge">Digital Garden 🌱</div>
-      <p>This is my <b>Digital Garden</b>—a public collection of my notes, ideas, and coursework.</p>
-      <p>Unlike a blog, things here aren't always finished. Notes will grow, change, and interlink over time. Thank you for your patience!</p>
+      <h2>About BBA Study</h2>
+      <div class="badge">BBA Study Hub</div>
+      <p>A clean public library of <b>BBA Study</b> references—official syllabi, syllabus maps, and past year questions (PYQs).</p>
+      <p>Each semester orbits at a pace reflecting its uploaded material, with raw Markdown downloads ready for offline reading and study tools.</p>
       <p style="color: var(--text-faint, #666666); font-size: var(--font-smallest, 0.8rem); margin-top: 24px;">
-        <em>How to navigate: Click or tap the floating nodes to dive into a specific topic or semester.</em>
+        <em>How to navigate: Click the glowing sun to open the Study Hub, or pick any semester planet to browse its notes.</em>
       </p>
     </div>
 
@@ -601,7 +676,7 @@ html_template = r'''<!DOCTYPE html>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--text-muted);"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
           <input id="search-modal-input" class="search-palette-input" type="text" placeholder="Search notes..." autocomplete="off" style="flex: 1; background: transparent; border: none; color: var(--text-normal); font-size: 1.1rem; outline: none;" />
           <select id="search-scope" class="search-scope-select" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: var(--text-muted); border-radius: 4px; font-size: 0.75rem; padding: 2px 8px; cursor: pointer; outline: none;">
-            <option value="global" selected>Entire Vault</option>
+            <option value="global" selected>All Semesters</option>
           </select>
         </div>
         <div id="search-modal-results" class="search-results-list" style="max-height: 60vh; overflow-y: auto; padding: 8px;"></div>
@@ -715,11 +790,11 @@ html_template = r'''<!DOCTYPE html>
           }
         });
 
-        // --- 2. GRAPH PHYSICS & RENDERING ---
+        // --- 2. SOLAR SYSTEM PHYSICS & RENDERING ---
         const canvas = document.getElementById('graph-canvas');
         const ctx = canvas.getContext('2d');
 
-        const rawNodes = __NODES_JSON__;
+        const rawBodies = __BODIES_JSON__;
 
         let width, height;
         function resize() {
@@ -732,41 +807,78 @@ html_template = r'''<!DOCTYPE html>
         window.addEventListener('resize', resize);
         resize();
 
-        // Build Graph Data
-        const nodes = rawNodes.map(n => ({
-            ...n,
-            x: Math.random() * width,
-            y: Math.random() * height,
-            vx: 0, vy: 0
+        let orbitDistance = Math.min(width, height) * 0.25;
+        function updateOrbitDistance() {
+            orbitDistance = Math.max(125, Math.min(width, height) * 0.25);
+        }
+        window.addEventListener('resize', updateOrbitDistance);
+        updateOrbitDistance();
+
+        // Build solar system (sun at center, semester planets evenly spaced around it)
+        const planetCount = rawBodies.filter(b => !b.isSun).length || 1;
+        let planetIndex = 0;
+        const bodies = rawBodies.map(body => {
+            if (body.isSun) {
+                return { ...body, x: width / 2, y: height / 2, vx: 0, vy: 0 };
+            }
+            const angle = -Math.PI / 2 + (planetIndex / planetCount) * Math.PI * 2;
+            planetIndex += 1;
+            return {
+                ...body,
+                x: width / 2 + Math.cos(angle) * orbitDistance,
+                y: height / 2 + Math.sin(angle) * orbitDistance,
+                vx: 0, vy: 0
+            };
+        });
+
+        const sun = bodies.find(b => b.isSun);
+        const planets = bodies.filter(b => !b.isSun);
+        const orbitLinks = planets.map(planet => ({
+            sunBody: sun, planet
         }));
 
-        const rootNode = nodes.find(n => n.isRoot);
-        const edges = nodes.filter(n => !n.isRoot).map(n => ({
-            source: rootNode, target: n
-        }));
-
-        // Dynamic CSS Color Extraction
+        // Cached CSS theme colors (refreshed on theme toggle to avoid per-frame style thrashing)
         function getCSSColor(varName, fallback) {
             const val = getComputedStyle(document.body).getPropertyValue(varName).trim();
             return val ? val : fallback;
         }
+        let palette = {};
+        function refreshPalette() {
+            palette = {
+                cBg: getCSSColor('--background-primary', '#1c1c1c'),
+                cPlanet: getCSSColor('--graph-node', '#a0a0a0'),
+                cAccent: getCSSColor('--interactive-accent', '#a882ff'),
+                cOrbitLine: getCSSColor('--graph-line', '#444444'),
+                cText: getCSSColor('--graph-text', getCSSColor('--text-normal', '#ffffff')),
+                cTextMuted: getCSSColor('--text-muted', '#b4b4be'),
+                cNebulaBlue: getCSSColor('--color-blue', '#027aff'),
+                cNebulaViolet: getCSSColor('--color-purple', '#a882ff'),
+                font: getCSSColor('--font-interface', 'sans-serif')
+            };
+        }
+        refreshPalette();
+        const themeObserver = new MutationObserver(refreshPalette);
+        themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme'] });
+        themeObserver.observe(document.body, { attributes: true, attributeFilter: ['class', 'data-theme'] });
 
-        // Physics Constants
-        const REPULSION = 4000;
-        const SPRING_LEN = Math.min(width, height) * 0.25;
-        const SPRING_K = 0.03;
+        // Solar-system physics constants
+        const PLANET_REPULSION = 4600;
+        const ORBIT_SPRING_K = 0.03;
         const DAMPING = 0.85;
         const CENTER_GRAVITY = 0.02;
+        const HELD_PLANET_CLEARANCE = 190;
+        const CURSOR_PULL_RADIUS = 290;
 
-        let hoveredNode = null;
-        let draggedNode = null;
+        let hoveredBody = null;
+        let heldBody = null;
         let isDragging = false;
+        let cursorPos = { x: width / 2, y: height / 2, active: false };
         let time = 0;
         let lastFrameTime = performance.now();
         const frameInterval = 1000 / 60;
 
-        // Background stardust particles
-        const stardust = Array.from({ length: 45 }, () => ({
+        // Background starfield
+        const starfield = Array.from({ length: 45 }, () => ({
             x: Math.random() * width,
             y: Math.random() * height,
             radius: Math.random() * 1.2 + 0.4,
@@ -774,67 +886,79 @@ html_template = r'''<!DOCTYPE html>
             opacity: Math.random() * 0.5 + 0.2
         }));
 
-        function draw(now = performance.now()) {
-            // Schedule single frame at the beginning of loop tick
-            requestAnimationFrame(draw);
+        // Rare falling stars drifting diagonally across the cosmos
+        const fallingStars = [];
+        let nextFallingStarAt = performance.now() + 1400;
 
-            // Pause CPU cycles when tab is hidden
+        function spawnFallingStar() {
+            const angle = 0.42 + Math.random() * 0.26;
+            const speed = 4.6 + Math.random() * 2.8;
+            const fromTop = Math.random() < 0.7;
+            fallingStars.push({
+                x: fromTop ? Math.random() * width * 0.85 : -30,
+                y: fromTop ? -20 : Math.random() * height * 0.42,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed,
+                length: 65 + Math.random() * 60,
+                life: 0,
+                maxLife: 46 + Math.random() * 28,
+                peakAlpha: 0.24 + Math.random() * 0.16
+            });
+        }
+
+        function draw(now = performance.now()) {
+            requestAnimationFrame(draw);
             if (document.hidden) return;
 
-            // Cap at 60 FPS cleanly to prevent layout thrashing
             const elapsed = now - lastFrameTime;
             if (elapsed < frameInterval) return;
             lastFrameTime = now - (elapsed % frameInterval);
 
             time += 0.015;
 
-            const cBg = getCSSColor('--background-primary', '#1e1e1e');
-            const cNode = getCSSColor('--graph-node', '#a0a0a0');
-            const cNodeHover = getCSSColor('--interactive-accent', '#8b6ce3');
-            const cLine = getCSSColor('--graph-line', '#444444');
-            const cText = getCSSColor('--graph-text', getCSSColor('--text-normal', '#ffffff'));
-            const cTextMuted = getCSSColor('--text-muted', '#a0a0a0');
-            const font = getCSSColor('--font-interface', 'sans-serif');
+            const { cBg, cPlanet, cAccent, cOrbitLine, cText, cTextMuted, cNebulaBlue, cNebulaViolet, font } = palette;
 
             ctx.clearRect(0, 0, width, height);
 
-            // --- A. DYNAMIC BACKGROUND NEBULA & STARDUST ---
+            // --- A. COSMIC NEBULA, STARFIELD & FALLING STARS ---
             ctx.save();
 
-            const neb1X = width * 0.4 + Math.cos(time * 0.05) * (width * 0.2);
-            const neb1Y = height * 0.5 + Math.sin(time * 0.07) * (height * 0.2);
-            const rad1 = Math.max(width, height) * 0.5;
-            const grad1 = ctx.createRadialGradient(neb1X, neb1Y, 0, neb1X, neb1Y, rad1);
-            grad1.addColorStop(0, cNodeHover);
-            grad1.addColorStop(1, 'transparent');
-            ctx.fillStyle = grad1;
-            ctx.globalAlpha = 0.04;
-            ctx.beginPath(); ctx.arc(neb1X, neb1Y, rad1, 0, Math.PI * 2); ctx.fill();
+            const nebulaClouds = [
+                {
+                    x: width * 0.4 + Math.cos(time * 0.05) * (width * 0.2),
+                    y: height * 0.5 + Math.sin(time * 0.07) * (height * 0.2),
+                    r: Math.max(width, height) * 0.5,
+                    color: cAccent,
+                    alpha: 0.04
+                },
+                {
+                    x: width * 0.6 + Math.sin(time * 0.04) * (width * 0.2),
+                    y: height * 0.6 + Math.cos(time * 0.06) * (height * 0.2),
+                    r: Math.max(width, height) * 0.55,
+                    color: cNebulaBlue,
+                    alpha: 0.03
+                },
+                {
+                    x: width * 0.5 + Math.cos(time * 0.03) * (width * 0.3),
+                    y: height * 0.3 + Math.sin(time * 0.03) * (height * 0.3),
+                    r: Math.max(width, height) * 0.6,
+                    color: cNebulaViolet,
+                    alpha: 0.03
+                }
+            ];
+            nebulaClouds.forEach(cloud => {
+                const grad = ctx.createRadialGradient(cloud.x, cloud.y, 0, cloud.x, cloud.y, cloud.r);
+                grad.addColorStop(0, cloud.color);
+                grad.addColorStop(1, 'transparent');
+                ctx.fillStyle = grad;
+                ctx.globalAlpha = cloud.alpha;
+                ctx.beginPath();
+                ctx.arc(cloud.x, cloud.y, cloud.r, 0, Math.PI * 2);
+                ctx.fill();
+            });
 
-            const cBlue = getCSSColor('--color-blue', '#027aff');
-            const neb2X = width * 0.6 + Math.sin(time * 0.04) * (width * 0.2);
-            const neb2Y = height * 0.6 + Math.cos(time * 0.06) * (height * 0.2);
-            const rad2 = Math.max(width, height) * 0.55;
-            const grad2 = ctx.createRadialGradient(neb2X, neb2Y, 0, neb2X, neb2Y, rad2);
-            grad2.addColorStop(0, cBlue);
-            grad2.addColorStop(1, 'transparent');
-            ctx.fillStyle = grad2;
-            ctx.globalAlpha = 0.03;
-            ctx.beginPath(); ctx.arc(neb2X, neb2Y, rad2, 0, Math.PI * 2); ctx.fill();
-
-            const cPurple = getCSSColor('--color-purple', '#a882ff');
-            const neb3X = width * 0.5 + Math.cos(time * 0.03) * (width * 0.3);
-            const neb3Y = height * 0.3 + Math.sin(time * 0.03) * (height * 0.3);
-            const rad3 = Math.max(width, height) * 0.6;
-            const grad3 = ctx.createRadialGradient(neb3X, neb3Y, 0, neb3X, neb3Y, rad3);
-            grad3.addColorStop(0, cPurple);
-            grad3.addColorStop(1, 'transparent');
-            ctx.fillStyle = grad3;
-            ctx.globalAlpha = 0.03;
-            ctx.beginPath(); ctx.arc(neb3X, neb3Y, rad3, 0, Math.PI * 2); ctx.fill();
-
-            // Cosmic stardust
-            stardust.forEach(star => {
+            // Twinkling starfield
+            starfield.forEach(star => {
                 star.y -= star.speed;
                 if (star.y < 0) { star.y = height; star.x = Math.random() * width; }
                 ctx.beginPath();
@@ -844,155 +968,326 @@ html_template = r'''<!DOCTYPE html>
                 ctx.fill();
             });
 
+            // Minimal falling stars
+            if (now >= nextFallingStarAt && fallingStars.length < 2) {
+                spawnFallingStar();
+                nextFallingStarAt = now + 2200 + Math.random() * 3600;
+            }
+            for (let i = fallingStars.length - 1; i >= 0; i--) {
+                const star = fallingStars[i];
+                star.x += star.vx;
+                star.y += star.vy;
+                star.life += 1;
+
+                const progress = star.life / star.maxLife;
+                if (progress >= 1 || star.x - star.length > width + 40 || star.y - star.length > height + 40) {
+                    fallingStars.splice(i, 1);
+                    continue;
+                }
+
+                let alpha = star.peakAlpha;
+                if (progress < 0.18) alpha *= (progress / 0.18);
+                else if (progress > 0.55) alpha *= ((1 - progress) / 0.45);
+
+                const mag = Math.hypot(star.vx, star.vy) || 1;
+                const tailX = star.x - (star.vx / mag) * star.length;
+                const tailY = star.y - (star.vy / mag) * star.length;
+
+                const streakGrad = ctx.createLinearGradient(tailX, tailY, star.x, star.y);
+                streakGrad.addColorStop(0, 'rgba(255, 255, 255, 0)');
+                streakGrad.addColorStop(0.75, 'rgba(255, 255, 255, 0.45)');
+                streakGrad.addColorStop(1, 'rgba(255, 255, 255, 1)');
+
+                ctx.globalAlpha = alpha;
+                ctx.strokeStyle = streakGrad;
+                ctx.lineWidth = 1.15;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(tailX, tailY);
+                ctx.lineTo(star.x, star.y);
+                ctx.stroke();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.globalAlpha = alpha * 1.15;
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, 1.25, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
             ctx.restore();
 
-            // --- B. CALCULATE FORCES ---
-            nodes.forEach(n1 => {
-                nodes.forEach(n2 => {
-                    if (n1 === n2) return;
-                    let dx = n2.x - n1.x;
-                    let dy = n2.y - n1.y;
-                    let dist = Math.sqrt(dx * dx + dy * dy) || 1;
+            // --- B. GRAVITY, ORBITS & REPULSION ---
+            bodies.forEach(b1 => {
+                bodies.forEach(b2 => {
+                    if (b1 === b2) return;
+                    const dx = b2.x - b1.x;
+                    const dy = b2.y - b1.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy) || 1;
                     if (dist < 300) {
-                        let force = REPULSION / (dist * dist);
-                        n1.vx -= (dx / dist) * force;
-                        n1.vy -= (dy / dist) * force;
+                        const force = PLANET_REPULSION / (dist * dist);
+                        b1.vx -= (dx / dist) * force;
+                        b1.vy -= (dy / dist) * force;
+                    }
+                    // Holding one planet keeps the other planets cleanly spaced away
+                    if (heldBody && b2 === heldBody && !b1.isSun && b1 !== heldBody) {
+                        if (dist < HELD_PLANET_CLEARANCE) {
+                            const push = ((HELD_PLANET_CLEARANCE - dist) / HELD_PLANET_CLEARANCE) * 2.15;
+                            b1.vx -= (dx / dist) * push;
+                            b1.vy -= (dy / dist) * push;
+                        }
                     }
                 });
             });
 
-            edges.forEach(e => {
-                let dx = e.target.x - e.source.x;
-                let dy = e.target.y - e.source.y;
-                let dist = Math.sqrt(dx * dx + dy * dy) || 1;
-                let force = (dist - SPRING_LEN) * SPRING_K;
-                e.source.vx += (dx / dist) * force;
-                e.source.vy += (dy / dist) * force;
-                e.target.vx -= (dx / dist) * force;
-                e.target.vy -= (dy / dist) * force;
+            orbitLinks.forEach(link => {
+                const dx = link.planet.x - link.sunBody.x;
+                const dy = link.planet.y - link.sunBody.y;
+                const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+                const force = (dist - orbitDistance) * ORBIT_SPRING_K;
+                const sunWeight = 0.12;
+                const planetWeight = link.planet === heldBody ? 0 : 1.0;
+                link.sunBody.vx += (dx / dist) * force * sunWeight;
+                link.sunBody.vy += (dy / dist) * force * sunWeight;
+                link.planet.vx -= (dx / dist) * force * planetWeight;
+                link.planet.vy -= (dy / dist) * force * planetWeight;
             });
 
-            // Update Positions
-            nodes.forEach(n => {
-                if (n.isRoot) {
-                    n.vx += ((width / 2) - n.x) * (CENTER_GRAVITY * 3);
-                    n.vy += ((height / 2) - n.y) * (CENTER_GRAVITY * 3);
+            // Update Sun & Planet positions (orbit speed scales with ring completion)
+            const dampFactor = (1 - DAMPING) / DAMPING;
+            bodies.forEach(body => {
+                if (body.isSun) {
+                    body.vx += ((width / 2) - body.x) * (CENTER_GRAVITY * 4.2);
+                    body.vy += ((height / 2) - body.y) * (CENTER_GRAVITY * 4.2);
                 } else {
-                    n.vx += ((width / 2) - n.x) * CENTER_GRAVITY;
-                    n.vy += ((height / 2) - n.y) * CENTER_GRAVITY;
+                    body.vx += ((width / 2) - body.x) * (CENTER_GRAVITY * 0.45);
+                    body.vy += ((height / 2) - body.y) * (CENTER_GRAVITY * 0.45);
+
+                    if (body !== heldBody && sun) {
+                        if (body !== hoveredBody) {
+                            const pct = Math.max(0, Math.min(100, body.completionPct || 0));
+                            const orbitSpeed = 0.001 + (pct / 100) * 0.0032; // rad/frame
+                            const rx = body.x - sun.x;
+                            const ry = body.y - sun.y;
+                            const distFromSun = Math.hypot(rx, ry) || 1;
+                            const tx = -ry / distFromSun;
+                            const ty = rx / distFromSun;
+                            const targetTanVel = orbitSpeed * Math.max(distFromSun, orbitDistance * 0.7);
+                            body.vx += tx * targetTanVel * dampFactor;
+                            body.vy += ty * targetTanVel * dampFactor;
+                        }
+
+                        // Planets gently lean toward cursor when nothing is being held
+                        if (!heldBody && cursorPos.active) {
+                            const px = cursorPos.x - body.x;
+                            const py = cursorPos.y - body.y;
+                            const pDist = Math.hypot(px, py) || 1;
+                            if (pDist > 42 && pDist < CURSOR_PULL_RADIUS) {
+                                const pull = (1 - pDist / CURSOR_PULL_RADIUS) * 0.24;
+                                body.vx += (px / pDist) * pull;
+                                body.vy += (py / pDist) * pull;
+                            }
+                        }
+                    }
                 }
 
-                n.vx *= DAMPING;
-                n.vy *= DAMPING;
+                body.vx *= DAMPING;
+                body.vy *= DAMPING;
 
-                if (draggedNode === n) {
-                    n.vx = 0; n.vy = 0;
+                if (heldBody === body) {
+                    body.vx = 0; body.vy = 0;
                 } else {
-                    n.x += n.vx;
-                    n.y += n.vy;
+                    body.x += body.vx;
+                    body.y += body.vy;
+                    const pad = 42;
+                    if (body.x < pad) { body.x = pad; body.vx *= -0.3; }
+                    else if (body.x > width - pad) { body.x = width - pad; body.vx *= -0.3; }
+                    if (body.y < pad) { body.y = pad; body.vy *= -0.3; }
+                    else if (body.y > height - pad) { body.y = height - pad; body.vy *= -0.3; }
                 }
             });
 
-            // Draw Edges
+            // Draw tether lines between the Sun and orbiting planets
             ctx.lineWidth = 1.5;
-            edges.forEach(e => {
-                const isHovered = (hoveredNode === e.source || hoveredNode === e.target);
-                ctx.strokeStyle = isHovered ? cNodeHover : cLine;
-                ctx.globalAlpha = isHovered ? 0.8 : 0.5;
+            orbitLinks.forEach(link => {
+                const isLit = (hoveredBody === link.sunBody || hoveredBody === link.planet);
+                ctx.strokeStyle = isLit ? cAccent : cOrbitLine;
+                ctx.globalAlpha = isLit ? 0.8 : 0.5;
                 ctx.beginPath();
-                ctx.moveTo(e.source.x, e.source.y);
-                ctx.lineTo(e.target.x, e.target.y);
+                ctx.moveTo(link.sunBody.x, link.sunBody.y);
+                ctx.lineTo(link.planet.x, link.planet.y);
                 ctx.stroke();
             });
             ctx.globalAlpha = 1.0;
 
-            // Draw Nodes, Moons, & Stellar Corona
-            nodes.forEach(n => {
-                const isHovered = (n === hoveredNode);
-                const r = n.isRoot ? 11 : 6;
+            // --- C. RENDER SUN, PLANETS & DOTTED RINGS ---
+            bodies.forEach(body => {
+                const isHovered = (body === hoveredBody);
+                const r = body.isSun ? 15 : 5.5;
 
-                // STAR CORONA
-                if (n.isRoot) {
-                    const starPulse = 1.0 + Math.sin(time * 2.5) * 0.08;
+                // Solar corona & halo around the Sun
+                if (body.isSun) {
+                    const solarPulse = 1.0 + Math.sin(time * 1.8) * 0.06;
                     ctx.save();
-                    const starGrad = ctx.createRadialGradient(n.x, n.y, r, n.x, n.y, r * 4.5 * starPulse);
-                    starGrad.addColorStop(0, cNodeHover);
-                    starGrad.addColorStop(0.3, isHovered ? cText : cNodeHover);
-                    starGrad.addColorStop(1, 'transparent');
 
-                    ctx.fillStyle = starGrad;
-                    ctx.globalAlpha = isHovered ? 0.32 : 0.18;
-                    ctx.beginPath(); ctx.arc(n.x, n.y, r * 4.5 * starPulse, 0, Math.PI * 2); ctx.fill();
-                    ctx.restore();
-                }
-
-                // MOONS & ORBIT RINGS
-                if (!n.isRoot && n.moons > 0) {
-                    const visibleMoons = Math.min(n.moons, 10);
-                    const orbitRadius = r + 11;
-                    const rotationDir = (n.id.charCodeAt(0) % 2 === 0) ? 1 : -1;
-
-                    // Delicate orbital ring
-                    ctx.save();
+                    const outerCorona = ctx.createRadialGradient(body.x, body.y, r * 0.5, body.x, body.y, r * 5.2 * solarPulse);
+                    outerCorona.addColorStop(0, cAccent);
+                    outerCorona.addColorStop(0.28, cAccent);
+                    outerCorona.addColorStop(1, 'transparent');
+                    ctx.fillStyle = outerCorona;
+                    ctx.globalAlpha = isHovered ? 0.36 : 0.24;
                     ctx.beginPath();
-                    ctx.arc(n.x, n.y, orbitRadius, 0, Math.PI * 2);
-                    ctx.strokeStyle = isHovered ? cNodeHover : cLine;
-                    ctx.lineWidth = 0.75;
-                    ctx.globalAlpha = isHovered ? 0.45 : 0.2;
-                    ctx.stroke();
-                    ctx.restore();
+                    ctx.arc(body.x, body.y, r * 5.2 * solarPulse, 0, Math.PI * 2);
+                    ctx.fill();
 
-                    for (let m = 0; m < visibleMoons; m++) {
-                        const baseAngle = (m / visibleMoons) * Math.PI * 2;
-                        const animatedAngle = baseAngle + (time * rotationDir);
-                        const mx = n.x + Math.cos(animatedAngle) * orbitRadius;
-                        const my = n.y + Math.sin(animatedAngle) * orbitRadius;
+                    const innerCorona = ctx.createRadialGradient(body.x, body.y, r * 0.4, body.x, body.y, r * 2.3 * solarPulse);
+                    innerCorona.addColorStop(0, '#ffffff');
+                    innerCorona.addColorStop(0.45, cAccent);
+                    innerCorona.addColorStop(1, 'transparent');
+                    ctx.fillStyle = innerCorona;
+                    ctx.globalAlpha = isHovered ? 0.52 : 0.34;
+                    ctx.beginPath();
+                    ctx.arc(body.x, body.y, r * 2.3 * solarPulse, 0, Math.PI * 2);
+                    ctx.fill();
 
+                    // Airy dotted solar halo ring
+                    const solarHaloRadius = r + 9;
+                    const solarHaloDots = 20;
+                    const solarHaloSpin = time * 0.14;
+                    ctx.fillStyle = isHovered ? cText : cAccent;
+                    for (let d = 0; d < solarHaloDots; d++) {
+                        const a = solarHaloSpin + (d / solarHaloDots) * Math.PI * 2;
+                        const wave = 0.5 + 0.5 * Math.sin(a * 2 - time * 1.1);
                         ctx.beginPath();
-                        ctx.arc(mx, my, 1.5, 0, Math.PI * 2);
-                        ctx.fillStyle = isHovered ? cNodeHover : cNode;
-                        ctx.globalAlpha = isHovered ? 1.0 : 0.6;
+                        ctx.arc(body.x + Math.cos(a) * solarHaloRadius, body.y + Math.sin(a) * solarHaloRadius, 0.7 + wave * 0.55, 0, Math.PI * 2);
+                        ctx.globalAlpha = (isHovered ? 0.36 : 0.18) + wave * (isHovered ? 0.28 : 0.18);
                         ctx.fill();
                     }
-                    ctx.globalAlpha = 1.0;
+
+                    ctx.restore();
                 }
 
-                // Accent Glow Ring
-                if (isHovered && !n.isRoot) {
+                // Airy dotted orbital ring around each planet (progress reflected by lit dots)
+                if (!body.isSun && typeof body.completionPct === 'number') {
+                    const ringRadius = r + 11.5;
+                    const pct = Math.max(0, Math.min(100, body.completionPct));
+                    const ringDotCount = 14;
+                    const litRingDots = pct > 0 ? Math.max(1, Math.round((pct / 100) * ringDotCount)) : 0;
+                    const isRingFull = pct >= 100;
+                    const ringColor = body.status === 'locked' ? '#b48ead' : cAccent;
+                    const ringSpinDir = (body.id.charCodeAt(0) % 2 === 0) ? 1 : -1;
+                    const ringSpin = -Math.PI / 2 + time * 0.24 * ringSpinDir;
+
+                    ctx.save();
+                    for (let d = 0; d < ringDotCount; d++) {
+                        const angle = ringSpin + (d / ringDotCount) * Math.PI * 2;
+                        const dx = body.x + Math.cos(angle) * ringRadius;
+                        const dy = body.y + Math.sin(angle) * ringRadius;
+
+                        if (d < litRingDots) {
+                            let glowStrength;
+                            if (isRingFull) {
+                                glowStrength = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin((d / ringDotCount) * Math.PI * 2 - time * 1.5));
+                            } else {
+                                const t = litRingDots > 1 ? d / (litRingDots - 1) : 1;
+                                const breath = 0.9 + 0.1 * Math.sin(time * 1.8 + d * 0.5);
+                                glowStrength = (0.3 + 0.7 * Math.pow(t, 1.1)) * breath;
+                            }
+
+                            const dotRadius = 0.8 + glowStrength * (isHovered ? 0.95 : 0.7);
+                            const alpha = (isHovered ? 0.48 : 0.26) + glowStrength * (isHovered ? 0.48 : 0.56);
+
+                            if (glowStrength > 0.52 || isHovered) {
+                                ctx.beginPath();
+                                ctx.arc(dx, dy, dotRadius * 2.15, 0, Math.PI * 2);
+                                ctx.fillStyle = ringColor;
+                                ctx.globalAlpha = (isHovered ? 0.18 : 0.12) * glowStrength;
+                                ctx.fill();
+                            }
+
+                            ctx.beginPath();
+                            ctx.arc(dx, dy, dotRadius, 0, Math.PI * 2);
+                            ctx.fillStyle = ringColor;
+                            ctx.globalAlpha = alpha;
+                            ctx.fill();
+                        } else {
+                            ctx.beginPath();
+                            ctx.arc(dx, dy, isHovered ? 0.75 : 0.55, 0, Math.PI * 2);
+                            ctx.fillStyle = cOrbitLine;
+                            ctx.globalAlpha = isHovered ? 0.3 : 0.16;
+                            ctx.fill();
+                        }
+                    }
+                    ctx.restore();
+                }
+
+                // Hover focus ring (leaves Sun core luminous)
+                if (isHovered && (!body.isSun || body.url)) {
+                    ctx.save();
                     ctx.beginPath();
-                    ctx.arc(n.x, n.y, r + 4, 0, Math.PI * 2);
-                    ctx.fillStyle = cBg;
-                    ctx.fill();
-                    ctx.lineWidth = 2;
+                    ctx.arc(body.x, body.y, body.isSun ? r + 4.5 : r + 3.5, 0, Math.PI * 2);
+                    if (!body.isSun) {
+                        ctx.fillStyle = cBg;
+                        ctx.fill();
+                    }
+                    ctx.lineWidth = body.isSun ? 1.6 : 1.5;
                     ctx.strokeStyle = cText;
+                    ctx.globalAlpha = body.isSun ? 0.85 : 0.9;
                     ctx.stroke();
+                    ctx.restore();
                 }
 
-                // Node Body
-                ctx.beginPath();
-                ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
-                let nodeColor = cNode;
-                if (n.status === 'locked') {
-                    nodeColor = '#b48ead';
-                } else if (n.status === 'fallback') {
-                    nodeColor = '#ebcb8b';
-                } else if (n.isRoot) {
-                    nodeColor = cNodeHover;
+                // Celestial body core
+                ctx.save();
+                if (body.isSun) {
+                    const coreGrad = ctx.createRadialGradient(body.x - r * 0.2, body.y - r * 0.2, r * 0.1, body.x, body.y, r);
+                    coreGrad.addColorStop(0, '#ffffff');
+                    coreGrad.addColorStop(0.58, isHovered ? '#e9ddff' : cAccent);
+                    coreGrad.addColorStop(1, cAccent);
+                    ctx.beginPath();
+                    ctx.arc(body.x, body.y, r, 0, Math.PI * 2);
+                    ctx.fillStyle = coreGrad;
+                    ctx.fill();
+                } else {
+                    if (isHovered) {
+                        ctx.beginPath();
+                        ctx.arc(body.x, body.y, r + 5.5, 0, Math.PI * 2);
+                        ctx.fillStyle = cAccent;
+                        ctx.globalAlpha = 0.2;
+                        ctx.fill();
+                        ctx.globalAlpha = 1.0;
+                    }
+                    let planetColor = cPlanet;
+                    if (body.status === 'locked') {
+                        planetColor = '#b48ead';
+                    } else if (body.status === 'fallback') {
+                        planetColor = '#ebcb8b';
+                    }
+                    ctx.beginPath();
+                    ctx.arc(body.x, body.y, r, 0, Math.PI * 2);
+                    ctx.fillStyle = isHovered ? cAccent : planetColor;
+                    ctx.fill();
                 }
-                ctx.fillStyle = isHovered ? cNodeHover : nodeColor;
-                ctx.fill();
+                ctx.restore();
 
-                // Node Text
-                ctx.font = `${n.isRoot ? 'bold 16px' : '14px'} ${font}`;
+                // Label
+                const labelOffsetY = body.isSun ? r + 14 : r + 17;
+                ctx.font = `${body.isSun ? 'bold 16px' : '13.5px'} ${font}`;
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'top';
-                ctx.fillStyle = isHovered ? cText : (n.isRoot ? cText : cTextMuted);
-                ctx.fillText(n.label, n.x, n.y + r + 8);
+                ctx.fillStyle = isHovered ? cText : (body.isSun ? cText : cTextMuted);
+                ctx.fillText(body.label, body.x, body.y + labelOffsetY);
+
+                // Subtle Hub hint only on the Sun
+                if (isHovered && body.isSun && body.url) {
+                    ctx.font = `600 11px ${font}`;
+                    ctx.fillStyle = cAccent;
+                    ctx.fillText('Open Hub', body.x, body.y + labelOffsetY + 21);
+                }
             });
         }
 
-        // --- Interaction Events (Touch precision & dragging) ---
-        function getMousePos(e) {
+        // --- Pointer & Touch Controls ---
+        function getPointerPos(e) {
             const rect = canvas.getBoundingClientRect();
             const touch = e.touches && e.touches.length > 0 ? e.touches[0] : (e.changedTouches ? e.changedTouches[0] : null);
             const clientX = touch ? touch.clientX : e.clientX;
@@ -1003,48 +1298,52 @@ html_template = r'''<!DOCTYPE html>
             };
         }
 
-        function getHoveredNode(pos, hitRadius = 600) {
+        function getHoveredBody(pos, hitRadius = 600) {
             let found = null;
-            nodes.forEach(n => {
-                const dx = n.x - pos.x;
-                const dy = n.y - pos.y;
+            bodies.forEach(body => {
+                const dx = body.x - pos.x;
+                const dy = body.y - pos.y;
                 if (dx * dx + dy * dy < hitRadius) {
-                    found = n;
+                    found = body;
                 }
             });
             return found;
         }
 
         function handleMove(e) {
-            const pos = getMousePos(e);
+            const pos = getPointerPos(e);
+            cursorPos.x = pos.x;
+            cursorPos.y = pos.y;
+            cursorPos.active = (e.type !== 'touchmove');
 
-            if (draggedNode) {
+            if (heldBody) {
                 isDragging = true;
-                draggedNode.x = pos.x;
-                draggedNode.y = pos.y;
+                heldBody.x = pos.x;
+                heldBody.y = pos.y;
             } else {
-                hoveredNode = getHoveredNode(pos);
+                hoveredBody = getHoveredBody(pos);
             }
-            canvas.style.cursor = hoveredNode ? 'pointer' : 'default';
+            canvas.style.cursor = hoveredBody ? 'pointer' : 'default';
         }
 
         function handleDown(e) {
-            const pos = getMousePos(e);
+            const pos = getPointerPos(e);
             isDragging = false;
 
             if (e.type === 'touchstart') {
-                hoveredNode = getHoveredNode(pos, 1000);
+                hoveredBody = getHoveredBody(pos, 1000);
             }
 
-            if (hoveredNode) {
-                draggedNode = hoveredNode;
+            if (hoveredBody) {
+                heldBody = hoveredBody;
             }
         }
 
         function handleUp(e) {
-            draggedNode = null;
-            if (e.type === 'touchend') {
-                hoveredNode = null;
+            heldBody = null;
+            if (e.type === 'touchend' || e.type === 'mouseleave') {
+                hoveredBody = null;
+                cursorPos.active = false;
             }
         }
 
@@ -1148,35 +1447,35 @@ html_template = r'''<!DOCTYPE html>
 
         canvas.addEventListener('click', (e) => {
             if (isDragging) return;
-            const pos = getMousePos(e);
-            const clickedNode = getHoveredNode(pos, 1000);
+            const pos = getPointerPos(e);
+            const selectedBody = getHoveredBody(pos, 1000);
 
-            if (clickedNode && !clickedNode.isRoot && clickedNode.url) {
-                if (clickedNode.isLocked) {
-                    const sessionKey = 'vault_unlocked_' + clickedNode.id;
+            if (selectedBody && selectedBody.url) {
+                if (selectedBody.isLocked) {
+                    const sessionKey = 'vault_unlocked_' + selectedBody.id;
                     if (sessionStorage.getItem(sessionKey) === 'true') {
-                        window.location.href = clickedNode.url;
+                        window.location.href = selectedBody.url;
                     } else {
-                        triggerGatekeeper(clickedNode.expectedToken, () => {
+                        triggerGatekeeper(selectedBody.expectedToken, () => {
                             sessionStorage.setItem(sessionKey, 'true');
-                            window.location.href = clickedNode.url;
+                            window.location.href = selectedBody.url;
                         });
                     }
                 } else {
-                    window.location.href = clickedNode.url;
+                    window.location.href = selectedBody.url;
                 }
             }
         });
 
-        // Start physics loop
+        // Start solar-system loop
         draw();
       });
     </script>
   </body>
 </html>'''
 
-html_content = html_template.replace('__NODES_JSON__', nodes_json)
+html_content = html_template.replace('__BODIES_JSON__', bodies_json)
 with open(out_path, 'w', encoding='utf-8') as fh:
     fh.write(html_content)
 
-print(f"Generated {out_path} with {len(entries)} workspace folders.")
+print(f"Generated {out_path} with {len(planet_entries)} orbiting planet(s)" + (" and Hub bound to Sun." if root_url else "."))

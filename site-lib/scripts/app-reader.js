@@ -38,18 +38,34 @@
       this.activeNoteRawMarkdown = '';
       this.activeNoteOriginalName = '';
 
-      // Sidebar states
-      const isMobile = typeof window !== 'undefined' && window.innerWidth <= 768;
-      this.isLeftOpen = isMobile ? false : (localStorage.getItem('obsidian_left_open') !== 'false');
-      this.isRightOpen = isMobile ? false : (localStorage.getItem('obsidian_right_open') !== 'false');
+      // Sidebar states (floating panels stay closed by default unless viewport fits them cleanly beside the article)
+      const isWideViewport = typeof window !== 'undefined' && window.innerWidth >= 1480;
+      const savedLeft = localStorage.getItem('obsidian_left_open');
+      const savedRight = localStorage.getItem('obsidian_right_open');
+      this.isLeftOpen = isWideViewport ? (savedLeft !== 'false') : (savedLeft === 'true');
+      this.isRightOpen = isWideViewport ? (savedRight !== 'false') : (savedRight === 'true');
+
+      // Right-panel accordion states (graph & backlinks collapsed by default, TOC expanded)
+      const savedGraphPanel = localStorage.getItem('obsidian_panel_graph_open');
+      const savedTocPanel = localStorage.getItem('obsidian_panel_toc_open');
+      const savedBacklinksPanel = localStorage.getItem('obsidian_panel_backlinks_open');
+      this.panelStates = {
+        graph: savedGraphPanel === 'true',
+        toc: savedTocPanel !== 'false',
+        backlinks: savedBacklinksPanel === 'true'
+      };
 
       // Graph state
       this.graphMode = localStorage.getItem('obsidian_graph_mode') || 'local';
       this.sidebarGraph = null;
       this.modalGraph = null;
 
+      // Hover preview state
+      this._previewReqId = 0;
+      this._hideLinkPreview = null;
+
       // Pipeline & Render Cache
-      this.rendererVersion = '2026.11.06.native-mathjax-v3';
+      this.rendererVersion = '2026.12.29.clean-headings-v4';
 
       this.init();
     }
@@ -278,6 +294,8 @@
           const plainHeading = String(headingRaw || headingText || '')
             .replace(/@@[A-Z0-9_]+@@/g, '')
             .replace(/<[^>]+>/g, '')
+            .replace(/^#{1,6}[ \t]+/, '')
+            .replace(/[ \t]+#+[ \t]*$/, '')
             .trim();
 
           const slug = plainHeading
@@ -363,16 +381,22 @@
         this.loadVaultHealth();
       }
 
-      window.addEventListener('hashchange', () => this.handleRoute());
-      window.addEventListener('popstate', () => this.handleRoute());
+      window.addEventListener('hashchange', () => {
+        this.hideLinkPreview();
+        this.handleRoute();
+      });
+      window.addEventListener('popstate', () => {
+        this.hideLinkPreview();
+        this.handleRoute();
+      });
     }
 
     applyPreferences() {
       const root = document.documentElement;
       const body = document.body;
-      root.setAttribute('data-theme', 'nord');
+      root.setAttribute('data-theme', 'cosmic');
       root.setAttribute('data-theme-mode', this.themeMode);
-      body.setAttribute('data-theme', 'nord');
+      body.setAttribute('data-theme', 'cosmic');
       body.setAttribute('data-theme-mode', this.themeMode);
 
       const modeClass = this.themeMode === 'light' ? 'theme-light' : 'theme-dark';
@@ -494,8 +518,11 @@
         if (window.innerWidth <= 768 && this.isRightOpen) this.isLeftOpen = false;
         localStorage.setItem('obsidian_right_open', this.isRightOpen);
         this.applyPreferences();
-        if (this.isRightOpen && this.sidebarGraph) {
-          setTimeout(() => this.sidebarGraph.resize(), 250);
+        if (this.isRightOpen && this.panelStates.graph && this.sidebarGraph) {
+          setTimeout(() => {
+            this.sidebarGraph.resize();
+            this.sidebarGraph.render();
+          }, 260);
         }
       });
 
@@ -628,6 +655,7 @@
           this.openSearchModal();
         }
         if (e.key === 'Escape') {
+          this.hideLinkPreview();
           this.closeSearchModal();
           this.closeGraphModal();
         }
@@ -639,6 +667,7 @@
       document.getElementById('graph-sidebar-global')?.addEventListener('click', () => this.toggleGraphMode());
       document.getElementById('modal-toggle-local-global')?.addEventListener('click', () => this.toggleGraphMode());
 
+      this.setupRightPanelAccordions();
       this.setupTocGlobalControls();
 
       document.addEventListener('click', (e) => {
@@ -749,6 +778,7 @@
     }
 
     async loadNote(relPath, headingAnchor = '') {
+      this.hideLinkPreview();
       const container = document.getElementById('note-container');
       if (!container) return;
 
@@ -791,6 +821,7 @@
     }
 
     renderMarkdownNote(rawMarkdown, relPath) {
+      this.hideLinkPreview();
       const container = document.getElementById('note-container');
       if (!container) return;
 
@@ -892,6 +923,7 @@
       `;
 
       this.setupReadingTimeTracking(readingTime, words);
+      this.wrapMarkdownTables();
       this.initInteractiveWidgets();
       this.typesetMathJax();
       this.buildTableOfContents();
@@ -900,6 +932,71 @@
       
       this.updateBreadcrumbs(this.formatFolderTitle(this.currentFolder), realFileName);
       if (this.sidebarGraph) this.sidebarGraph.updateFocus(relPath, this.graphMode);
+    }
+
+    wrapMarkdownTables() {
+      const article = document.getElementById('note-article');
+      if (!article) return;
+      article.querySelectorAll('table').forEach(table => {
+        if (table.closest('.table-scroll-wrapper, .accounting-table-wrapper, .latex-table-wrapper')) return;
+        const wrapper = document.createElement('div');
+        wrapper.className = 'table-scroll-wrapper';
+        table.parentNode.insertBefore(wrapper, table);
+        wrapper.appendChild(table);
+      });
+    }
+
+    setupRightPanelAccordions() {
+      const configs = [
+        { key: 'graph', sectionId: 'graph-section', btnId: 'btn-panel-graph', storageKey: 'obsidian_panel_graph_open' },
+        { key: 'toc', sectionId: 'outline', btnId: 'btn-panel-toc', storageKey: 'obsidian_panel_toc_open' },
+        { key: 'backlinks', sectionId: 'backlinks-section', btnId: 'btn-panel-backlinks', storageKey: 'obsidian_panel_backlinks_open' }
+      ];
+
+      configs.forEach(({ key, sectionId, btnId, storageKey }) => {
+        const section = document.getElementById(sectionId);
+        const btn = document.getElementById(btnId);
+        if (!section || !btn) return;
+
+        const applyState = (isOpen) => {
+          section.classList.toggle('is-collapsed', !isOpen);
+          btn.setAttribute('aria-expanded', String(isOpen));
+          if (key === 'graph' && this.sidebarGraph) {
+            this.sidebarGraph.setPaused(!isOpen);
+            if (isOpen && this.isRightOpen) {
+              requestAnimationFrame(() => {
+                this.sidebarGraph.resize();
+                this.sidebarGraph.updateFocus(this.currentPath, this.graphMode);
+              });
+            }
+          }
+        };
+
+        applyState(Boolean(this.panelStates[key]));
+
+        if (!btn._accordionBound) {
+          btn._accordionBound = true;
+          btn.addEventListener('click', () => {
+            const next = !this.panelStates[key];
+            this.panelStates[key] = next;
+            localStorage.setItem(storageKey, String(next));
+            applyState(next);
+          });
+        }
+      });
+    }
+
+    hideLinkPreview() {
+      if (typeof this._hideLinkPreview === 'function') {
+        this._hideLinkPreview();
+        return;
+      }
+      this._previewReqId = (this._previewReqId || 0) + 1;
+      const previewEl = document.getElementById('obsidian-hover-preview');
+      if (previewEl) {
+        previewEl.classList.remove('is-visible', 'is-pinned');
+        previewEl.style.display = 'none';
+      }
     }
 
     typesetMathJax() {
@@ -943,8 +1040,8 @@
 
       for (let i = 0; i < lines.length; i++) {
         const line = lines[i];
-        // Matches list items that are part markers alone on a line: e.g. - (c), - (a), - 1., - i.
-        const parentListMatch = line.match(/^([ \t]*[-*+]\s+(?:\([a-zA-Z0-9]+\)|[a-zA-Z0-9]+[\.\)])\s*)$/);
+        // Matches list items that are part markers alone on a line: e.g. - (c), - **(a)**, - 1., - i.
+        const parentListMatch = line.match(/^([ \t]*[-*+]\s+(?:\*\*)?(?:\([a-zA-Z0-9]+\)|[a-zA-Z0-9]+[\.\)])(?:\*\*)?\s*)$/);
 
         if (parentListMatch) {
           result.push(line);
@@ -954,7 +1051,7 @@
             while (j < lines.length) {
               const nextLine = lines[j];
               // If next line is a sibling root list item with content, stop
-              if (/^[ \t]*[-*+]\s+(?:\([a-zA-Z0-9]+\)|[a-zA-Z0-9]+[\.\)])\s+[^\n]/.test(nextLine) && !nextLine.startsWith('    ')) {
+              if (/^[ \t]*[-*+]\s+(?:\*\*)?(?:\([a-zA-Z0-9]+\)|[a-zA-Z0-9]+[\.\)])(?:\*\*)?\s+[^\n]/.test(nextLine) && !nextLine.startsWith('    ')) {
                 break;
               }
               if (/^#{1,6}\s+/.test(nextLine) || /^---/.test(nextLine)) {
@@ -1162,6 +1259,11 @@
         }
       }
 
+      const backlinksBadge = document.getElementById('backlinks-count-badge');
+      if (backlinksBadge) {
+        backlinksBadge.textContent = backlinks.length > 0 ? String(backlinks.length) : '';
+      }
+
       if (backlinks.length === 0) {
         backlinksContainer.innerHTML = '<div class="backlinks-empty">No linked references to this note yet.</div>';
       } else {
@@ -1249,7 +1351,8 @@
         tocNodes.forEach(node => {
           node.classList.remove('is-filtered-out');
           const link = node.querySelector(':scope > .toc-node-self > .toc-link');
-          if (link && link._rawText) link.textContent = link._rawText;
+          const labelEl = link?.querySelector('.toc-link-text') || link;
+          if (labelEl && link?._rawText) labelEl.textContent = link._rawText;
         });
         return;
       }
@@ -1257,7 +1360,8 @@
       tocNodes.forEach(node => {
         const link = node.querySelector(':scope > .toc-node-self > .toc-link');
         if (!link) return;
-        if (!link._rawText) link._rawText = link.textContent;
+        const labelEl = link.querySelector('.toc-link-text') || link;
+        if (!link._rawText) link._rawText = labelEl.textContent;
         const text = link._rawText;
         const matches = text.toLowerCase().includes(q);
 
@@ -1266,7 +1370,7 @@
           const safeText = this.escapeHtml(text);
           const safeQ = this.escapeHtml(q).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
           const reg = new RegExp(`(${safeQ})`, 'gi');
-          link.innerHTML = safeText.replace(reg, '<mark class="toc-match">$1</mark>');
+          labelEl.innerHTML = safeText.replace(reg, '<mark class="toc-match">$1</mark>');
           let parent = node.parentElement;
           while (parent && parent.id !== 'toc-container') {
             if (parent.classList.contains('toc-children')) {
@@ -1282,15 +1386,16 @@
           }
         } else {
           const childMatches = Array.from(node.querySelectorAll('.toc-link')).some(cl => {
-            const cText = cl._rawText || cl.textContent;
+            const clLabel = cl.querySelector('.toc-link-text') || cl;
+            const cText = cl._rawText || clLabel.textContent;
             return cText.toLowerCase().includes(q);
           });
           if (childMatches) {
             node.classList.remove('is-filtered-out');
-            link.textContent = text;
+            labelEl.textContent = text;
           } else {
             node.classList.add('is-filtered-out');
-            link.textContent = text;
+            labelEl.textContent = text;
           }
         }
       });
@@ -1298,12 +1403,26 @@
 
     buildTableOfContents() {
       const tocContainer = document.getElementById('toc-container');
+      const tocBadge = document.getElementById('toc-count-badge');
       const article = document.getElementById('note-article');
       if (!tocContainer || !article) return;
 
-      const headings = Array.from(article.querySelectorAll('h1, h2, h3, h4, h5, h6'));
+      const allHeadings = Array.from(article.querySelectorAll('h1, h2, h3, h4, h5, h6'))
+        .filter(h => !h.closest('.callout, blockquote'));
+      const nonTitleHeadings = allHeadings.filter(h => !h.classList.contains('inline-title'));
+      const headings = nonTitleHeadings.length > 0 ? nonTitleHeadings : allHeadings;
+
+      if (tocBadge) {
+        tocBadge.textContent = headings.length > 0 ? String(headings.length) : '';
+      }
+
+      if (this._tocScrollCleanup) {
+        this._tocScrollCleanup();
+        this._tocScrollCleanup = null;
+      }
+
       if (headings.length === 0) {
-        tocContainer.innerHTML = '<div style="padding: 8px 4px; font-size: 0.8rem; color: var(--text-faint);">No headings in this document.</div>';
+        tocContainer.innerHTML = '<div style="padding: 8px 4px; font-size: 0.78rem; color: var(--text-faint);">No headings in this document.</div>';
         return;
       }
 
@@ -1311,8 +1430,14 @@
       const stack = [root];
 
       headings.forEach((h, index) => {
-        const headingText = (h.getAttribute('data-heading') || h.innerText || '').trim();
-        if (!h.id) h.id = `heading-${index}-${headingText.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+        const headingText = (h.getAttribute('data-heading') || h.innerText || '')
+          .replace(/^#{1,6}[ \t]+/, '')
+          .replace(/[ \t]+#+[ \t]*$/, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+        if (!h.id) {
+          h.id = `heading-${index}-${headingText.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`;
+        }
         const depth = parseInt(h.tagName.substring(1), 10);
         const node = { id: h.id, text: headingText, depth: depth, element: h, children: [] };
 
@@ -1325,20 +1450,21 @@
         let html = '';
         nodes.forEach(node => {
           const hasChildren = node.children && node.children.length > 0;
-          html += `<div class="toc-node" data-heading-id="${this.escapeHtml(node.id)}">`;
+          html += `<div class="toc-node" data-depth="${node.depth}" data-heading-id="${this.escapeHtml(node.id)}">`;
           html += `<div class="toc-node-self">`;
           if (hasChildren) {
             html += `
-              <button class="toc-twisty-btn" title="Toggle subsection" aria-expanded="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <button type="button" class="toc-twisty-btn" title="Toggle subsection" aria-expanded="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <polyline points="6 9 12 15 18 9"></polyline>
                 </svg>
               </button>
             `;
           } else {
-            html += `<span class="toc-twist-spacer"></span>`;
+            html += `<span class="toc-twist-spacer" aria-hidden="true"></span>`;
           }
-          html += `<a href="#${encodeURIComponent(node.id)}" data-heading-id="${this.escapeHtml(node.id)}" class="toc-link depth-${node.depth}" title="${this.escapeHtml(node.text)}">${this.escapeHtml(node.text)}</a>`;
+          const hashes = '#'.repeat(Math.min(6, Math.max(1, node.depth)));
+          html += `<a href="#${encodeURIComponent(node.id)}" data-heading-id="${this.escapeHtml(node.id)}" data-depth="${node.depth}" class="toc-link depth-${node.depth}" title="${this.escapeHtml(node.text)}"><span class="toc-hash-indicator depth-${node.depth}" aria-hidden="true">${hashes}</span><span class="toc-link-text">${this.escapeHtml(node.text)}</span></a>`;
           html += `</div>`;
           if (hasChildren) html += `<div class="toc-children">${renderTocNodes(node.children)}</div>`;
           html += `</div>`;
@@ -1346,7 +1472,7 @@
         return html;
       };
 
-      tocContainer.innerHTML = `<nav class="toc-nav">${renderTocNodes(root.children)}</nav>`;
+      tocContainer.innerHTML = `<nav class="toc-nav" aria-label="Table of contents">${renderTocNodes(root.children)}</nav>`;
 
       tocContainer.querySelectorAll('.toc-twisty-btn').forEach(btn => {
         btn.addEventListener('click', (e) => {
@@ -1356,19 +1482,42 @@
           if (childrenContainer) {
             const isCollapsed = childrenContainer.classList.toggle('is-collapsed');
             btn.classList.toggle('is-collapsed', isCollapsed);
-            btn.setAttribute('aria-expanded', !isCollapsed);
+            btn.setAttribute('aria-expanded', String(!isCollapsed));
           }
         });
       });
 
-      tocContainer.querySelectorAll('.toc-link').forEach(link => {
-        link._rawText = link.textContent;
+      const tocLinks = Array.from(tocContainer.querySelectorAll('.toc-link'));
+      const setActiveLink = (activeId, scrollSidebar = false) => {
+        let activeEl = null;
+        tocLinks.forEach(link => {
+          const isMatch = link.getAttribute('data-heading-id') === activeId;
+          link.classList.toggle('is-active', isMatch);
+          if (isMatch) activeEl = link;
+        });
+
+        if (activeEl && scrollSidebar && this.isRightOpen && this.panelStates.toc) {
+          const scroller = document.getElementById('right-sidebar-scrollable');
+          if (scroller) {
+            const scrollerRect = scroller.getBoundingClientRect();
+            const linkRect = activeEl.getBoundingClientRect();
+            if (linkRect.top < scrollerRect.top + 36 || linkRect.bottom > scrollerRect.bottom - 36) {
+              activeEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+            }
+          }
+        }
+      };
+
+      tocLinks.forEach(link => {
+        const labelEl = link.querySelector('.toc-link-text') || link;
+        link._rawText = labelEl.textContent;
         link.addEventListener('click', (e) => {
           e.preventDefault();
           const headingId = link.getAttribute('data-heading-id');
           const targetEl = document.getElementById(headingId);
           if (targetEl) {
-            targetEl.scrollIntoView({ behavior: 'smooth' });
+            setActiveLink(headingId, false);
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
             history.replaceState(null, '', `#${headingId}`);
             if (typeof window !== 'undefined' && window.innerWidth <= 768) {
               this.isRightOpen = false;
@@ -1381,31 +1530,54 @@
       const filterInput = document.getElementById('toc-filter-input');
       if (filterInput && filterInput.value) this.filterTocHeadings(filterInput.value);
 
-      if (this._tocObserver) this._tocObserver.disconnect();
+      if (this._tocObserver) {
+        this._tocObserver.disconnect();
+        this._tocObserver = null;
+      }
 
-      const tocLinks = tocContainer.querySelectorAll('.toc-link');
-      const headingVisibility = new Map();
+      const viewport = document.getElementById('note-viewport');
+      let lastActiveId = '';
+      let rafPending = false;
 
-      this._tocObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => headingVisibility.set(entry.target.id, entry.isIntersecting));
+      const updateActiveHeading = (scrollSidebar = true) => {
+        rafPending = false;
+        const vpTop = viewport ? viewport.getBoundingClientRect().top : 0;
+        const threshold = vpTop + 110;
+        let activeId = headings[0].id;
 
-        let activeHeadingId = null;
         for (const h of headings) {
-          if (headingVisibility.get(h.id)) { activeHeadingId = h.id; break; }
+          const rect = h.getBoundingClientRect();
+          if (rect.top <= threshold) {
+            activeId = h.id;
+          } else {
+            break;
+          }
         }
 
-        if (activeHeadingId) {
-          tocLinks.forEach(link => {
-            if (link.getAttribute('data-heading-id') === activeHeadingId) {
-              link.classList.add('is-active');
-            } else {
-              link.classList.remove('is-active');
-            }
-          });
+        if (activeId !== lastActiveId) {
+          lastActiveId = activeId;
+          setActiveLink(activeId, scrollSidebar);
         }
-      }, { rootMargin: '-5% 0px -75% 0px', threshold: [0, 1.0] });
+      };
 
-      headings.forEach(h => this._tocObserver.observe(h));
+      const onScroll = () => {
+        if (!rafPending) {
+          rafPending = true;
+          requestAnimationFrame(() => updateActiveHeading(true));
+        }
+      };
+
+      if (viewport) viewport.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+
+      this._tocScrollCleanup = () => {
+        if (viewport) viewport.removeEventListener('scroll', onScroll);
+        window.removeEventListener('scroll', onScroll);
+        window.removeEventListener('resize', onScroll);
+      };
+
+      requestAnimationFrame(() => updateActiveHeading(false));
     }
 
     setupHoverLinkPreviews() {
@@ -1420,10 +1592,26 @@
       this.isPreviewPinned = false;
       let hideTimeout = null;
       let dismissTimeout = null;
+      let activeLink = null;
 
-      const showPreview = async (targetPath, linkText, rawHref, e) => {
+      const hideImmediately = () => {
+        this._previewReqId = (this._previewReqId || 0) + 1;
+        this.isPreviewPinned = false;
+        activeLink = null;
+        clearTimeout(hideTimeout);
+        clearTimeout(dismissTimeout);
+        previewEl.classList.remove('is-visible', 'is-pinned');
+        previewEl.style.display = 'none';
+      };
+
+      this._hideLinkPreview = hideImmediately;
+
+      const showPreview = async (targetPath, linkText, rawHref, e, linkEl) => {
         clearTimeout(hideTimeout);
         if (!targetPath && !rawHref) return;
+        const reqId = (this._previewReqId || 0) + 1;
+        this._previewReqId = reqId;
+        activeLink = linkEl || null;
 
         const isExternal = Boolean(rawHref && (rawHref.startsWith('http://') || rawHref.startsWith('https://')));
         let title = linkText || 'Embedded Link';
@@ -1436,7 +1624,7 @@
           bodyHtml = `
             <div style="font-size: 0.85rem; font-weight: 600; color: var(--text-normal); margin-bottom: 4px;">${this.escapeHtml(title)}</div>
             <div style="font-size: 0.76rem; color: var(--text-muted); word-break: break-all; margin-bottom: 10px;">${this.escapeHtml(rawHref)}</div>
-            <a href="${rawHref}" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; font-size: 0.76rem; background: var(--interactive-accent-subtle); color: var(--interactive-accent); border-radius: 4px; text-decoration: none; font-weight: 600;">
+            <a href="${this.escapeHtml(rawHref)}" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; font-size: 0.76rem; background: var(--interactive-accent-subtle); color: var(--interactive-accent); border-radius: 4px; text-decoration: none; font-weight: 600;">
               <span>Open Link in New Tab</span>
             </a>
           `;
@@ -1448,25 +1636,31 @@
           });
           if (note) {
             title = note.title || note.originalName || note.fileNameWithoutExt || cleanPath;
-            let content = await this.prefetchNote(note.path);
+            const content = await this.prefetchNote(note.path);
+
+            // Abort if superseded, closed, navigated away, or pointer left the link
+            if (reqId !== this._previewReqId) return;
+            if (!activeLink || !document.body.contains(activeLink)) return;
+            if (typeof activeLink.matches === 'function' && !activeLink.matches(':hover')) return;
+
             let snippetHtml = '<p style="color: var(--text-muted); font-size: 0.8rem; margin: 0;">No preview text available.</p>';
             if (content) {
-              let body = content.replace(/^---[\s\S]*?---\s*/, '').trim();
+              const body = content.replace(/^---[\s\S]*?---\s*/, '').trim();
               const headParagraphs = body.split(/\n\s*\n/).filter(p => p.trim().length > 0);
               let headSection = headParagraphs.slice(0, 2).join('\n\n');
               if (headSection.length > 300) headSection = headSection.substring(0, 300) + '...';
               headSection = headSection.replace(/\[\[([^|\]]+)(?:\|([^\]]+))?\]\]/g, (_, target, alias) => alias || target);
-              
+
               if (typeof marked !== 'undefined') {
-                try { snippetHtml = marked.parse(headSection); } catch (err) { snippetHtml = `<p>${headSection}</p>`; }
-              } else snippetHtml = `<p>${headSection}</p>`;
+                try { snippetHtml = marked.parse(headSection); } catch (err) { snippetHtml = `<p>${this.escapeHtml(headSection)}</p>`; }
+              } else snippetHtml = `<p>${this.escapeHtml(headSection)}</p>`;
             }
 
             bodyHtml = `
               <div class="preview-markdown-head" style="margin-bottom: 10px; font-size: 0.82rem; line-height: 1.55; max-height: 140px; overflow: hidden; position: relative;">
                 ${snippetHtml}
               </div>
-              <a href="#${note.path}" style="display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; font-size: 0.76rem; background: var(--interactive-accent-subtle); color: var(--interactive-accent); border-radius: 4px; text-decoration: none; font-weight: 600;">
+              <a href="#${encodeURIComponent(note.path)}" class="preview-jump-link" style="display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; font-size: 0.76rem; background: var(--interactive-accent-subtle); color: var(--interactive-accent); border-radius: 4px; text-decoration: none; font-weight: 600;">
                 <span>Jump to Note</span>
               </a>
             `;
@@ -1475,6 +1669,8 @@
             bodyHtml = `<div style="font-size: 0.8rem; color: var(--text-muted);">Reference: ${this.escapeHtml(targetPath || rawHref)}</div>`;
           }
         }
+
+        if (reqId !== this._previewReqId) return;
 
         previewEl.innerHTML = `
           <div class="preview-popover-header">
@@ -1490,8 +1686,13 @@
           <div class="preview-popover-body">${bodyHtml}</div>
         `;
 
-        previewEl.querySelector('.preview-close-btn')?.addEventListener('click', () => {
-          previewEl.style.display = 'none';
+        previewEl.querySelector('.preview-close-btn')?.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          hideImmediately();
+        });
+
+        previewEl.querySelectorAll('.preview-popover-body a').forEach(a => {
+          a.addEventListener('click', () => hideImmediately());
         });
 
         const x = Math.min(window.innerWidth - 360, Math.max(16, e.clientX + 14));
@@ -1503,32 +1704,29 @@
 
         clearTimeout(dismissTimeout);
         dismissTimeout = setTimeout(() => {
-          if (!this.isPreviewPinned) {
-            previewEl.classList.remove('is-visible');
-            previewEl.style.display = 'none';
-          }
+          if (!this.isPreviewPinned) hideImmediately();
         }, 5000);
       };
 
-      const hidePreview = () => {
+      const scheduleHide = () => {
         if (this.isPreviewPinned) return;
+        this._previewReqId = (this._previewReqId || 0) + 1;
+        activeLink = null;
+        clearTimeout(hideTimeout);
         hideTimeout = setTimeout(() => {
-          if (!this.isPreviewPinned) {
-            previewEl.classList.remove('is-visible');
-            previewEl.style.display = 'none';
-          }
-        }, 200);
+          if (!this.isPreviewPinned) hideImmediately();
+        }, 160);
       };
 
       document.addEventListener('mouseover', (e) => {
         const noteArticle = document.getElementById('note-article');
         if (!noteArticle || !noteArticle.contains(e.target)) return;
         const link = e.target.closest('a.internal-link, a[href]');
-        if (link) {
+        if (link && link !== activeLink) {
           const rawHref = link.getAttribute('href') || '';
           const targetPath = link.dataset.notePath || link.dataset.target || rawHref;
           const linkText = link.textContent.trim();
-          showPreview(targetPath, linkText, rawHref, e);
+          showPreview(targetPath, linkText, rawHref, e, link);
         }
       });
 
@@ -1536,8 +1734,21 @@
         const noteArticle = document.getElementById('note-article');
         if (!noteArticle || !noteArticle.contains(e.target)) return;
         const link = e.target.closest('a.internal-link, a[href]');
-        if (link) hidePreview();
+        if (link && (!e.relatedTarget || !link.contains(e.relatedTarget))) {
+          scheduleHide();
+        }
       });
+
+      // Immediately dismiss preview when clicking any link inside the note or preview
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('#note-article a, #obsidian-hover-preview .preview-popover-body a')) {
+          hideImmediately();
+        } else if (!previewEl.contains(e.target)) {
+          hideImmediately();
+        }
+      }, true);
+
+      window.addEventListener('blur', hideImmediately);
 
       previewEl.addEventListener('mouseenter', () => {
         clearTimeout(hideTimeout);
@@ -1546,10 +1757,7 @@
 
       previewEl.addEventListener('mouseleave', () => {
         clearTimeout(dismissTimeout);
-        dismissTimeout = setTimeout(() => {
-          previewEl.classList.remove('is-visible');
-          previewEl.style.display = 'none';
-        }, 1500);
+        dismissTimeout = setTimeout(() => hideImmediately(), 900);
       });
     }
 
@@ -1748,9 +1956,9 @@
         const isIndex = Boolean(note.isHome && !note.path.includes('/'));
         const nodeObj = {
           id: note.path,
-          title: note.originalName || note.fileNameWithoutExt, 
-          color: isIndex ? '#bf616a' : (note.path.includes('pyq') ? '#ebcb8b' : '#88c0d0'),
-          radius: isIndex ? 10 : 6
+          title: note.originalName || note.fileNameWithoutExt,
+          nodeType: isIndex ? 'hub' : (note.path.includes('pyq') ? 'pyq' : 'note'),
+          radius: isIndex ? 9.5 : 5.5
         };
         nodes.push(nodeObj);
         nodeMap.set(note.path, nodeObj);
@@ -1907,7 +2115,9 @@
           parent = parent.parentElement?.closest('.nav-folder');
         }
         setTimeout(() => {
-          matchedEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+          if (typeof matchedEl.scrollIntoView === 'function') {
+            matchedEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+          }
         }, 50);
       }
     }
@@ -1916,10 +2126,12 @@
       const sidebarCanvas = document.getElementById('graph-canvas');
       if (sidebarCanvas) {
         this.sidebarGraph = new ObsidianGraphRenderer(sidebarCanvas, this.graphData, {
-          isMini: true, theme: this.theme,
+          isMini: true,
+          theme: this.theme,
+          paused: !this.panelStates.graph,
           onNodeClick: (node) => { window.location.hash = `#${node.id}`; }
         });
-        this.sidebarGraph.start();
+        if (this.panelStates.graph) this.sidebarGraph.start();
       }
 
       const modalCanvas = document.getElementById('graph-canvas-modal');
@@ -1951,7 +2163,7 @@
       const modalBtn = document.getElementById('modal-toggle-local-global');
 
       if (btnGlobal) btnGlobal.classList.toggle('is-active', this.graphMode === 'global');
-      if (label) label.innerText = this.graphMode === 'local' ? 'Local Graph' : 'Global Graph';
+      if (label) label.innerText = this.graphMode === 'local' ? 'Local' : 'Global';
       if (modalBtn) modalBtn.innerText = this.graphMode === 'local' ? 'Switch to Global Graph' : 'Switch to Local Graph';
     }
 
@@ -2398,6 +2610,53 @@
       return true;
     }
 
+    parseRawQuestionParts(rawQuestionSlice = '') {
+      const lines = String(rawQuestionSlice || '').replace(/\r\n/g, '\n').split('\n');
+      const parts = [];
+      let inFence = false;
+      let fenceChar = '';
+      let fenceLen = 0;
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        const fenceMatch = line.match(/^[ \t]*(`{3,}|~{3,})/);
+        if (fenceMatch) {
+          const marker = fenceMatch[1];
+          if (!inFence) {
+            inFence = true;
+            fenceChar = marker[0];
+            fenceLen = marker.length;
+          } else if (marker[0] === fenceChar && marker.length >= fenceLen) {
+            inFence = false;
+            fenceChar = '';
+            fenceLen = 0;
+          }
+          continue;
+        }
+        if (inFence) continue;
+
+        const m = line.match(/^[-*+][ \t]+(?:\*\*)?\(([a-z0-9]+)\)(?:\*\*)?(?=\s|$|[.:])/i);
+        if (m) {
+          parts.push({
+            label: m[1].toLowerCase(),
+            startLine: i
+          });
+        }
+      }
+
+      for (let i = 0; i < parts.length; i++) {
+        let endLine = i + 1 < parts.length ? parts[i + 1].startLine : lines.length;
+        // Trim trailing horizontal rules / blank lines
+        while (endLine > parts[i].startLine && /^\s*(?:---+|===+|\*\*\*+)?\s*$/.test(lines[endLine - 1])) {
+          endLine--;
+        }
+        parts[i].endLine = endLine;
+        parts[i].raw = lines.slice(parts[i].startLine, endLine).join('\n').trim();
+      }
+
+      return parts;
+    }
+
     enhancePyqTools(relPath, bodyMarkdown) {
       const article = document.getElementById('note-article');
       if (!article) return;
@@ -2405,31 +2664,45 @@
       const rawBody = bodyMarkdown !== undefined ? bodyMarkdown : (this.activeNoteBodyMarkdown || '');
       if (!this.isPyqNote(relPath, rawBody)) return;
 
-      // 1. Visible Download Full .md toolbar right below the inline title
-      const inlineTitle = article.querySelector('h1.inline-title');
-      if (inlineTitle && !article.querySelector('.pyq-toolbar')) {
-        const toolbar = document.createElement('div');
-        toolbar.className = 'pyq-toolbar';
-        toolbar.innerHTML = `
-          <button type="button" class="pyq-toolbar-btn" id="btn-pyq-download-full" title="Download full raw Markdown file (.md) for NotebookLM">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="7 10 12 15 17 10"></polyline>
-              <line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
-            <span>Download Full .md</span>
-          </button>
-          <span class="pyq-toolbar-hint">Raw Markdown &bull; Preserves LaTeX for NotebookLM</span>
-        `;
-        inlineTitle.insertAdjacentElement('afterend', toolbar);
-        toolbar.querySelector('#btn-pyq-download-full')?.addEventListener('click', () => {
-          this.downloadMarkdownFile(this.activeNoteTitle, this.activeNotePath, this.activeNoteRawMarkdown);
-        });
-      }
+      const copyIconSvg = `
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+      `;
+      const checkIconSvg = `
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      `;
 
-      // 2. Pair top-level DOM headings with raw Markdown heading occurrences strictly by index
+      const createIconCopyBtn = (className, tooltip, getRawSlice, toastLabel) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = className;
+        btn.title = tooltip;
+        btn.setAttribute('aria-label', tooltip);
+        btn.innerHTML = copyIconSvg;
+        btn.addEventListener('click', async (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const rawSlice = getRawSlice();
+          const ok = await this.copyRawMarkdown(rawSlice, toastLabel);
+          if (ok) {
+            btn.classList.add('is-copied');
+            btn.innerHTML = checkIconSvg;
+            clearTimeout(btn._resetTimer);
+            btn._resetTimer = setTimeout(() => {
+              btn.classList.remove('is-copied');
+              btn.innerHTML = copyIconSvg;
+            }, 1500);
+          }
+        });
+        return btn;
+      };
+
       const allRawHeadings = this.parseRawHeadings(rawBody);
-      const attachForLevel = (level, getButtonLabel) => {
+      const attachForLevel = (level, getTooltipLabel) => {
         const rawList = allRawHeadings.filter(h => h.level === level);
         const domList = Array.from(article.querySelectorAll(`h${level}`))
           .filter(el => !el.closest('.callout, blockquote'));
@@ -2438,44 +2711,65 @@
           const rawMeta = rawList[idx];
           if (!rawMeta || domHeading.querySelector('.pyq-copy-btn')) return;
 
-          const label = getButtonLabel(rawMeta.text);
+          const label = getTooltipLabel(rawMeta.text);
           if (!label) return;
 
           domHeading.classList.add('pyq-heading-with-action');
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'pyq-copy-btn';
+          const btn = createIconCopyBtn(
+            'pyq-copy-btn',
+            `${label} as raw Markdown (preserves LaTeX)`,
+            () => this.sliceRawMarkdownSection(rawBody, level, idx),
+            `Copied ${label.replace(/^Copy\s+/i, '')} as raw Markdown`
+          );
           btn.dataset.headingLevel = String(level);
           btn.dataset.headingIndex = String(idx);
-          btn.title = `${label} as raw Markdown (preserves LaTeX)`;
-          btn.setAttribute('aria-label', `${label} as raw Markdown`);
-          btn.innerHTML = `
-            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-            </svg>
-            <span>${label}</span>
-          `;
-
-          btn.addEventListener('click', async (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            const rawSlice = this.sliceRawMarkdownSection(rawBody, level, idx);
-            const ok = await this.copyRawMarkdown(rawSlice, `Copied raw Markdown (${label})`);
-            if (ok) {
-              const span = btn.querySelector('span');
-              if (span) {
-                btn.classList.add('is-copied');
-                span.textContent = 'Copied!';
-                setTimeout(() => {
-                  btn.classList.remove('is-copied');
-                  span.textContent = label;
-                }, 1600);
-              }
-            }
-          });
-
           domHeading.appendChild(btn);
+
+          // Attach icon-only raw Markdown copy button to each top-level (a), (b), (c)... part under this question
+          if (level === 3) {
+            const rawSlice = this.sliceRawMarkdownSection(rawBody, level, idx);
+            const rawParts = this.parseRawQuestionParts(rawSlice);
+            if (rawParts.length > 0) {
+              const partLis = [];
+              let sibling = domHeading.nextElementSibling;
+              while (sibling && !/^H[1-3]$/.test(sibling.tagName)) {
+                if ((sibling.tagName === 'UL' || sibling.tagName === 'OL') && !sibling.closest('.callout, blockquote')) {
+                  Array.from(sibling.children).forEach(child => {
+                    if (child.tagName === 'LI') {
+                      const leadText = (child.textContent || '').trimStart();
+                      const m = leadText.match(/^\(([a-z0-9]+)\)(?=\s|$|[.:])/i);
+                      if (m) partLis.push({ el: child, label: m[1].toLowerCase() });
+                    }
+                  });
+                }
+                sibling = sibling.nextElementSibling;
+              }
+
+              const usedPartIndices = new Set();
+              partLis.forEach((domPart, pIdx) => {
+                if (domPart.el.querySelector(':scope > .pyq-part-copy-btn')) return;
+                let matchIdx = -1;
+                if (rawParts[pIdx] && rawParts[pIdx].label === domPart.label && !usedPartIndices.has(pIdx)) {
+                  matchIdx = pIdx;
+                } else {
+                  matchIdx = rawParts.findIndex((rp, rIdx) => !usedPartIndices.has(rIdx) && rp.label === domPart.label);
+                }
+                if (matchIdx === -1) return;
+                usedPartIndices.add(matchIdx);
+
+                const matchedRaw = rawParts[matchIdx];
+                domPart.el.classList.add('pyq-part-item');
+                const partBtn = createIconCopyBtn(
+                  'pyq-part-copy-btn',
+                  `Copy part (${matchedRaw.label}) as raw Markdown`,
+                  () => matchedRaw.raw,
+                  `Copied part (${matchedRaw.label}) as raw Markdown`
+                );
+                partBtn.dataset.partLabel = matchedRaw.label;
+                domPart.el.appendChild(partBtn);
+              });
+            }
+          }
         });
       };
 
@@ -2687,19 +2981,36 @@
       this.mode = 'local';
       this.hoveredNode = null;
       this.draggedNode = null;
+      this.paused = Boolean(options.paused);
 
       this.transform = { x: 0, y: 0, k: 1 };
       this.isPanning = false;
       this.startPan = { x: 0, y: 0 };
+      this.hasMoved = false;
+      this.downPos = { x: 0, y: 0 };
 
       this.simNodes = [];
       this.simLinks = [];
       this.isRunning = false;
       this.animFrame = null;
+      this.width = 0;
+      this.height = 0;
+      this.dpr = 2;
 
       this.initGraphSimulation();
       this.setupEvents();
       this.resize();
+      if (typeof ResizeObserver === 'function' && this.canvas.parentElement) {
+        this._resizeObserver = new ResizeObserver(() => {
+          if (!this.paused) this.resize();
+        });
+        this._resizeObserver.observe(this.canvas.parentElement);
+      }
+    }
+
+    setPaused(paused) {
+      this.paused = Boolean(paused);
+      if (this.paused) this.stop();
     }
 
     setData(data) {
@@ -2772,7 +3083,7 @@
 
       this.transform = { x: width / 2, y: height / 2, k: this.isMini ? 0.95 : 1.0 };
       this.stepCount = 0;
-      this.start();
+      if (!this.paused) this.start();
     }
 
     updateFocus(nodeId, mode = 'local') {
@@ -2785,18 +3096,27 @@
       const parent = this.canvas.parentElement;
       if (!parent) return;
       const rect = parent.getBoundingClientRect();
-      if (rect.width === 0 || rect.height === 0) return;
-      const dpr = window.devicePixelRatio || 1;
-      this.canvas.width = rect.width * dpr;
-      this.canvas.height = rect.height * dpr;
-      this.canvas.style.width = `${rect.width}px`;
-      this.canvas.style.height = `${rect.height}px`;
-      this.ctx.setTransform(1, 0, 0, 1, 0, 0);
-      this.ctx.scale(dpr, dpr);
-      this.width = rect.width;
-      this.height = rect.height;
-      this.transform.x = this.width / 2;
-      this.transform.y = this.height / 2;
+      const cssW = Math.round(rect.width);
+      const cssH = Math.round(rect.height);
+      if (cssW < 20 || cssH < 20) return;
+
+      const dpr = Math.max(2, Math.min(3, window.devicePixelRatio || 1));
+      const targetW = Math.round(cssW * dpr);
+      const targetH = Math.round(cssH * dpr);
+
+      if (this.canvas.width !== targetW || this.canvas.height !== targetH || this.dpr !== dpr) {
+        this.dpr = dpr;
+        this.canvas.width = targetW;
+        this.canvas.height = targetH;
+        this.canvas.style.width = `${cssW}px`;
+        this.canvas.style.height = `${cssH}px`;
+      }
+
+      this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      this.width = cssW;
+      this.height = cssH;
+      this.transform.x = cssW / 2;
+      this.transform.y = cssH / 2;
       this.render();
     }
 
@@ -2911,6 +3231,9 @@
 
     onPointerMove(e) {
       if (this.draggedNode) {
+        if (!this.hasMoved && Math.hypot(e.clientX - this.downPos.x, e.clientY - this.downPos.y) > 4) {
+          this.hasMoved = true;
+        }
         const { x, y } = this.toWorld(e.clientX, e.clientY);
         this.draggedNode.x = x;
         this.draggedNode.y = y;
@@ -3073,64 +3396,126 @@
 
     render() {
       const ctx = this.ctx;
-      ctx.save();
-      ctx.clearRect(0, 0, this.width || 500, this.height || 500);
+      if (!ctx) return;
+      const w = this.width || 0;
+      const h = this.height || 0;
+      if (w < 10 || h < 10) return;
 
-      ctx.translate(this.transform.x, this.transform.y);
-      ctx.scale(this.transform.k, this.transform.k);
+      const dpr = this.dpr || 2;
+      ctx.save();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
 
       const isDark = this.theme === 'dark';
       const p = isDark ? {
-        link: 'rgba(76, 86, 106, 0.45)',
-        linkActive: 'rgba(136, 192, 208, 0.9)',
-        nodeDefault: '#88c0d0',
-        focused: '#bf616a',
-        hovered: '#d08770',
-        badgeBg: 'rgba(46, 52, 64, 0.85)',
-        badgeFg: '#eceff4'
+        link: 'rgba(168, 130, 255, 0.24)',
+        linkActive: 'rgba(196, 181, 253, 0.9)',
+        nodeDefault: '#8b7ec8',
+        nodePyq: '#c4b5fd',
+        nodeHub: '#a882ff',
+        focused: '#ffffff',
+        focusedRing: 'rgba(168, 130, 255, 0.55)',
+        hovered: '#d8b4fe',
+        badgeBg: 'rgba(20, 19, 27, 0.92)',
+        badgeBorder: 'rgba(168, 130, 255, 0.35)',
+        badgeFg: '#f4f3f8'
       } : {
-        link: 'rgba(216, 222, 233, 0.6)',
-        linkActive: 'rgba(94, 129, 172, 0.9)',
-        nodeDefault: '#5e81ac',
-        focused: '#dc322f',
-        hovered: '#cb4b16',
-        badgeBg: 'rgba(255, 255, 255, 0.85)',
-        badgeFg: '#2e3440'
+        link: 'rgba(109, 40, 217, 0.18)',
+        linkActive: 'rgba(109, 40, 217, 0.85)',
+        nodeDefault: '#7c3aed',
+        nodePyq: '#4338ca',
+        nodeHub: '#5b21b6',
+        focused: '#2e1065',
+        focusedRing: 'rgba(109, 40, 217, 0.35)',
+        hovered: '#6d28d9',
+        badgeBg: 'rgba(255, 255, 255, 0.94)',
+        badgeBorder: 'rgba(109, 40, 217, 0.28)',
+        badgeFg: '#1b1926'
       };
 
+      const tx = this.transform.x;
+      const ty = this.transform.y;
+      const tk = this.transform.k;
+      const toScreenX = (wx) => wx * tk + tx;
+      const toScreenY = (wy) => wy * tk + ty;
+
+      // Crisp screen-space edges (constant hairline thickness regardless of zoom)
       for (const link of this.simLinks) {
         const isConnected = this.hoveredNode && (link.source === this.hoveredNode || link.target === this.hoveredNode);
         ctx.beginPath();
-        ctx.moveTo(link.source.x, link.source.y);
-        ctx.lineTo(link.target.x, link.target.y);
+        ctx.moveTo(toScreenX(link.source.x), toScreenY(link.source.y));
+        ctx.lineTo(toScreenX(link.target.x), toScreenY(link.target.y));
         ctx.strokeStyle = isConnected ? p.linkActive : p.link;
-        ctx.lineWidth = isConnected ? 2 : 1;
+        ctx.lineWidth = isConnected ? 1.6 : 1;
         ctx.stroke();
       }
 
+      // Crisp screen-space nodes
+      const labelsToDraw = [];
       for (const node of this.simNodes) {
         const isFocused = node.id === this.focusNodeId;
         const isHovered = node === this.hoveredNode;
+        const sx = toScreenX(node.x);
+        const sy = toScreenY(node.y);
+        const baseR = node.radius * Math.min(1.5, Math.max(0.85, Math.sqrt(tk)));
+        const r = baseR * (isHovered ? 1.25 : 1);
+
+        if (isFocused || isHovered) {
+          ctx.beginPath();
+          ctx.arc(sx, sy, r + 4, 0, Math.PI * 2);
+          ctx.fillStyle = p.focusedRing;
+          ctx.fill();
+        }
 
         ctx.beginPath();
-        ctx.arc(node.x, node.y, node.radius * (isHovered ? 1.3 : 1), 0, 2 * Math.PI);
-        ctx.fillStyle = isFocused ? p.focused : (isHovered ? p.hovered : (node.color || p.nodeDefault));
+        ctx.arc(sx, sy, r, 0, Math.PI * 2);
+        const fillColor = isFocused
+          ? p.focused
+          : isHovered
+            ? p.hovered
+            : node.nodeType === 'hub'
+              ? p.nodeHub
+              : node.nodeType === 'pyq'
+                ? p.nodePyq
+                : p.nodeDefault;
+        ctx.fillStyle = fillColor;
         ctx.fill();
 
-        if (isHovered || isFocused || (!this.isMini && this.transform.k > 1.2)) {
-          ctx.font = '11px Inter, sans-serif';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'top';
-
-          const text = node.title || node.id;
-          const metrics = ctx.measureText(text);
-          const pad = 4;
-          ctx.fillStyle = p.badgeBg;
-          ctx.fillRect(node.x - metrics.width / 2 - pad, node.y + node.radius + 3, metrics.width + pad * 2, 14);
-
-          ctx.fillStyle = p.badgeFg;
-          ctx.fillText(text, node.x, node.y + node.radius + 4);
+        if (isHovered || isFocused || (!this.isMini && tk > 0.95)) {
+          labelsToDraw.push({ node, sx, sy, r, isFocused, isHovered });
         }
+      }
+
+      // Draw crisp unscaled label pills on top of all nodes
+      ctx.font = '500 11px Inter, system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      for (const item of labelsToDraw) {
+        const rawText = item.node.title || item.node.id;
+        const text = rawText.length > 26 ? `${rawText.slice(0, 24)}…` : rawText;
+        const metrics = ctx.measureText(text);
+        const padX = 7;
+        const boxW = Math.ceil(metrics.width + padX * 2);
+        const boxH = 19;
+        const bx = Math.round(item.sx - boxW / 2) + 0.5;
+        const by = Math.round(item.sy + item.r + 6) + 0.5;
+        const radius = 5;
+
+        ctx.beginPath();
+        if (typeof ctx.roundRect === 'function') {
+          ctx.roundRect(bx, by, boxW, boxH, radius);
+        } else {
+          ctx.rect(bx, by, boxW, boxH);
+        }
+        ctx.fillStyle = p.badgeBg;
+        ctx.fill();
+        ctx.strokeStyle = p.badgeBorder;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        ctx.fillStyle = p.badgeFg;
+        ctx.fillText(text, bx + boxW / 2, by + boxH / 2 + 0.5);
       }
 
       ctx.restore();
