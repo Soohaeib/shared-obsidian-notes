@@ -1,19 +1,18 @@
 ---
 publish: true
+title: Syllabus 4th Semester
+tags: [bba, 4th-semester, syllabus]
+aliases: [Syllabus 4th Semester]
 ---
 
-# Course Code: BCC 206
-
-## Course Title: Insurance and Risk Management
-
+## BCC 206: Insurance and Risk Management
 **Marks:** 100
 
 **Credit:** 3 hours
 
 **(Written: 75, Internal Evaluation: 20, Viva: 05)**
 
-### Course Objectives:
-
+### Course Objectives
 Insurance and Risk Management is a core course of business administration discipline of University of Chittagong. It is designed to provide an introduction to the basic principles of risk and insurance prevalent in financial decision making.
 
 1. To acquaint students with the basic knowledge of the principles of risk and insurance and the methods of risk management found in strategic planning.
@@ -23,8 +22,7 @@ Insurance and Risk Management is a core course of business administration discip
 5. To offer a systematic framework for analysing any insurance contract.
 6. To learn about the ethical issues facing business and an appreciation of the framework for making ethical decisions.
 
-### Course Contents:
-
+### Course Contents
 1. **Introduction to Risk Management:** Concept, Types of Risk, Risk Faced by Businesses and Individuals; Risk Management, The Risk Management Process and Methods, and Business Risk Management Organisation, Factors affecting risk.
 2. **Objective of Risk Management:** The Need for a Risk Management Objective, Understanding the Costs of Risk, Firm Value Maximisation and the Cost of Risk, Individual Risk Management and the Cost of Risk, and Risk Management & Societal Welfare.
 3. **Risk Identification and Measurement:** Risk Identification; Basic Concepts from Probability and Statistics; and Evaluating the Frequency & Severity of Losses.
@@ -36,14 +34,12 @@ Insurance and Risk Management is a core course of business administration discip
 9. **Other Insurance:** Health, Automobile, Social Insurance, and other Miscellaneous Insurance Policies.
 10. **Insurance Practices in Bangladesh:** Insurance Acts and Regulations of Bangladesh, Organization and Functions of Jiban Bima Corporation and Sadharan Bima Corporation, Role of Private Insurance Companies, and Problems & Prospects of Insurance Business in Bangladesh.
 
-### Basic Texts:
-
+### Basic Texts
 1. Harrington Niehaus – Risk Management & Insurance (2nd Edition)
 2. George E. Rejda – Principles of Risk Management and Insurance (10th Edition)
 3. M. N. Mishra – Insurance Principles and Practices (22nd Edition)
 
-### Reference Books:
-
+### Reference Books
 1. Azizul Huq Chaudhuri – Risk and Insurance (2nd Edition)
 2. Shahiduddin Ahmed – Insurance Business in Bangladesh: A Study of the Pattern, Problems & Prospects
 3. Publications of Insurance Development and Regulatory Authority (IDRA)
@@ -52,22 +48,17 @@ Insurance and Risk Management is a core course of business administration discip
 
 ---
 
-# Course Code: BCC 207
-
-## Course Title: Business Ethics
-
+## BCC 207: Business Ethics
 **Marks:** 100
 
 **Credit:** 3 hours
 
 **(Written: 75, Internal Evaluation: 20, Viva: 05)**
 
-### Course Objectives:
-
+### Course Objectives
 The course aims at understanding business ethics, its application, and management. To achieve the objectives, the course will highlight the theories of business ethics. The course will also elaborately explain the roles and responsibilities as well as rights and privileges of different stakeholders in the context of business ethics.
 
-### Course Contents:
-
+### Course Contents
 1. **Introduction to Business Ethics:** Definition, Importance, Globalization – a key context of business ethics? Sustainability – a key goal for business ethics?
 2. **Theories of Business Ethics:** Normative ethical theories – Individual vs. Institutional morality, Questioning vs. accepting capitalism, Justifying vs. applying moral norms, Traditional ethical theories – Consequentialist Theories: Egoism, Utilitarianism, Non-consequentialist Theories: Ethics of duties, Ethics of rights and justice, Limits of Traditional Theories, Contemporary ethical theories – Virtue ethics, Feminist ethics, Discourse ethics, Postmodern ethics.
 3. **Making Decisions in Business Ethics:** Ethical decision, Models of ethical decision-making, Individual influence on ethical decision-making, Situational influence on decision-making.
@@ -81,22 +72,17 @@ The course aims at understanding business ethics, its application, and managemen
 
 ---
 
-# Course Code: BCC 208
-
-## Course Title: Entrepreneurship Development
-
+## BCC 208: Entrepreneurship Development
 **Marks:** 100
 
 **Credit:** 3 hours
 
 **(Written: 75, Internal Evaluation: 20, Viva: 05)**
 
-### Course Objectives: 
-
+### Course Objectives
 Entrepreneurship skills accelerate economic growth by transforming a population burden into a demographic dividend. The main motto of offering this course is to inspire students to explore their potential to become entrepreneurs and to equip them with guiding principles to become effective entrepreneurs. In order to attain learning outcomes, the course has been designed considering the basic principles of entrepreneurship, the state of global environmental forces, and the dynamics of the Bangladeshi entrepreneurial environment. It covers knowledge and skills about identifying new business ideas, assessing the feasibility of those ideas, preparing a business plan, starting new ventures, conducting managerial operations, maintaining growth, and facing emerging business challenges effectively and efficiently.
 
-### Course Contents:
-
+### Course Contents
 1. **Introduction to Entrepreneurship:** What is entrepreneurship? Why become an entrepreneur? Characteristics of successful entrepreneurs; Importance of entrepreneurship; The entrepreneurial process; Approaches to entrepreneurship development; What is corporate entrepreneurship? The nature of corporate entrepreneurship; The need for corporate entrepreneuring; Corporate venturing obstacles; Conceptualizing corporate entrepreneurship strategy.
    *(Case Study: 1.1 - Basic Text: Bruce R. Barringer, 4th Edition)*
 2. **Recognizing Opportunities and Generating Ideas:** Identifying and recognizing opportunities; Finding gaps in the marketplace; Techniques for generating ideas; Encouraging and protecting new ideas.
@@ -119,34 +105,27 @@ Entrepreneurship skills accelerate economic growth by transforming a population 
 
 **Assignments:** Two (on any of the contents)
 
-### Basic Texts:
-
+### Basic Texts
 1. Bruce R. Barringer and R. Duane Ireland – Entrepreneurship: Successfully Launching New Ventures (4th Edition)
 
-### Reference Books:
-
+### Reference Books
 1. Donald F. Kuratko – Introduction to Entrepreneurship (8th Edition)
 2. Poornima M. Charantimath – Entrepreneurship Development and Small Business Enterprises (1st Edition)
 3. Tahlil Azim – Entrepreneurship Development
 
 ---
 
-# Course Code: BCC 209
-
-## Course Title: Organizational Behavior
-
+## BCC 209: Organizational Behavior
 **Marks:** 100
 
 **Credit:** 3 hours
 
 **(Written: 75, Internal Evaluation: 20, Viva: 05)**
 
-### Course Description:
-
+### Course Description
 This course focuses on the foundation of individual and group behavior at work. Special emphasis is given on the psychological roots, causes, and consequences of human behavior in organizations. Major topics include dynamics of individual and group behavior, motivation, leadership, power and politics, conflict management, and organizational change and stress management.
 
-### Course Objectives:
-
+### Course Objectives
 Upon successful completion of the course, students will be able to:
 
 1. Apply organizational behavior concepts to individual work experiences.
@@ -157,8 +136,7 @@ Upon successful completion of the course, students will be able to:
 6. Understand how organizational conflicts and negotiation have to be managed.
 7. Learn how organizational change and stress have to be managed.
 
-### Course Contents:
-
+### Course Contents
 1. **Introduction:** Meaning and Concepts of Organizational Behavior (OB); Contemporary Issues in OB; Disciplines that Contribute to the OB Field; Challenges and Opportunities for OB; OB Model; Global Implications.
 2. **Diversity in Organizations:** Diversity; Discrimination; Biographical Characteristics; Ability; Implementing Diversity Management Strategies; Global Implications.
 3. **Attitudes and Job Satisfaction:** Attitudes; Main components of Attitudes; Major Job Attitudes; Job Satisfaction; Measuring Job Satisfaction; Global Implications.
@@ -172,12 +150,10 @@ Upon successful completion of the course, students will be able to:
 11. **Conflict and Negotiations:** Definition of Conflict; Transitions in Conflict Thought; Conflict Process; Negotiation; Negotiation Process; Global Implications; Relevant Case Analysis.
 12. **Organizational Change and Stress Management:** Change; Resistance to Change; Approaches to Managing Organizational Change; Creating a Culture for Change; What is Stress; Source of Stress; Consequences of Stress; Managing Stress; Relevant Case Analysis.
 
-### Basic Texts:
-
+### Basic Texts
 1. S.P. Robbins & Others – Organizational Behavior (Latest Indian Edition)
 
-### Reference Books:
-
+### Reference Books
 1. Keith Davis and John Newstrom – Human Behavior at Work: Organizational Behavior
 2. Fred Luthans – Organizational Behavior
 3. J.M. Ivancevich, R. Konopaske, and M.T. Matteson – Organizational Behavior and Management (McGraw Hill, Current Edition)
@@ -186,18 +162,14 @@ Upon successful completion of the course, students will be able to:
 
 ---
 
-# Course Code: BCC 210
-
-## Course Title: Bangladesh Studies and Economic Development
-
+## BCC 210: Bangladesh Studies and Economic Development
 **Marks:** 100
 
 **Credit:** 3 hours
 
 **(Written: 75, Internal Evaluation: 20, Viva: 05)**
 
-### Course Objectives:
-
+### Course Objectives
 The general objective of this course is to understand and evaluate Bangladesh as an emerging country along with its economic growth and development. There are a number of specific objectives of starting this course in the BBA program, such as:
 
 1. To have a clear idea about the history of Bangladesh as an emerging country.
@@ -205,8 +177,7 @@ The general objective of this course is to understand and evaluate Bangladesh as
 3. To critically evaluate fundamental economic development theories and models.
 4. To understand the development strategies and policies for enhancing economic progress.
 
-### Course Contents:
-
+### Course Contents
 #### PART A: Bangladesh Studies
 
 1. **History of Bangladesh:** People of Bangladesh, origin and Anthropological identity; Territories of Bangladesh in Ancient Time; Muslim Rule and British Colonial Rule in Indian Sub-Continent; The Pakistan Movement and the Birth of Pakistan; Language Movement, 1948-52; Juktafront Elections, 1954 and Six Point Program, 1966; Mass Upsurge of 1969 and Elections, 1970; and Birth of Bangladesh.
@@ -222,16 +193,14 @@ The general objective of this course is to understand and evaluate Bangladesh as
 4. **Local and International Measures for Economic Development:** Local Measures: Capital formation, Role of agriculture and industry, Fiscal policy and monetary policy, Deficit financing as an investment, population growth, Entrepreneurship Development; International Measures: Role of foreign trade, Debt problem of LDCs, NIEO, Foreign capital and aid, Foreign Direct Investment (FDI), Role of MNCs.
 5. **Comparative Analysis of Developed countries and Lessons for Bangladesh:** Comparative analysis of USA, CANADA, UK, GERMANY, JAPAN, FRANCE and CHINA; lessons for the developing and less developing countries and Bangladesh.
 
-### Basic Texts:
-
+### Basic Texts
 1. Prof. Sirajul Islam (Ed.) – Banglapedia: National Encyclopedia of Bangladesh (Latest Edition, 2006)
 2. Sirajul Islam – History of Bangladesh: Social and Cultural History, Political History, Economical History
 3. A.F. Salauddin Ahmed (Ed.) – Bangladesh National Cultural and Heritage: An Introductory Reader
 4. M. L. Jhingan – The Economics of Development and Planning (Revised edition)
 5. Debraj Ray – Development Economics (Princeton University Press, 1998)
 
-### Reference Books:
-
+### Reference Books
 1. Michael P. Todaro – Economic Development in the Third World (7th Edition, Longman)
 2. G.M. Meier – Leading Issues in Economic Development (7th Edition)
 3. M. Gillis et al. – Economics of Development (2nd Edition, W.W. Norton, 1985)

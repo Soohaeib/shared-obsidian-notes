@@ -25,8 +25,10 @@ This repository includes three guides tailored to different roles:
 - **Published Scope Only:**
   - `Overview of References.md` (central hub)
   - Semester overviews (`overview-of-*`)
-  - Official syllabi (`syllabus-*`) and `semester-syllabus-mapping.md`
-  - Past Year Questions: chapter-grouped (`pyq-*.md`) and year-grouped (`raw-pyqs/raw-*.md`)
+  - Official syllabi under each semester's `Others/` folder, plus `5th Semester/Others/Syllabus Mapping (5th).md`
+  - Chapter-grouped questions under `Sorted PYQs/PYQ <CODE>.md` and source papers under `Raw PYQs/Raw <CODE>.md`
+
+Example paths: `4th Semester/Sorted PYQs/PYQ BCC 206.md`, `4th Semester/Raw PYQs/Raw BCC 206.md`, `5th Semester/Others/Syllabus Mapping (5th).md`, `5th Semester/Sorted PYQs/PYQ ACC 301.md`, and `5th Semester/Raw PYQs/Raw ACC 301.md`.
 - **Solutions Blocked by Policy:** `Solutions/` folders, `*solution*.md` files, and `[[...solution...]]` wikilinks are automatically blocked from syncing, indexing, discovery, and linting.
 
 ---

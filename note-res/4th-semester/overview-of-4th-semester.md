@@ -17,7 +17,7 @@ title: BBA 4th Semester 2025
 ---
 
 > [!important] Redirection to specific PYQs:
-> 1. [[PYQ BCC 206]]
+> 1. [[BBA Study/4th Semester/Sorted PYQs/PYQ BCC 206]]
 > 2. [[PYQ BCC 207]]
 > 3. [[PYQ BCC 208]]
 > 4. [[PYQ BCC 209]]

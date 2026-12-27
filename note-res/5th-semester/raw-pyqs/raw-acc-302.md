@@ -1,8 +1,8 @@
 ---
 publish: true
+title: PYQ — ACC 302 Financial Management
+tags: [bba, 5th-semester, acc-302, raw-pyq]
 ---
-
-# Financial Management
 
 **Institution:** University of Chittagong | **Department:** Department of Accounting
 
@@ -65,8 +65,8 @@ publish: true
 - (b) An investor owns 1% of an unlevered firm worth $5,000,000. The firm decides to remain unlevered, but the investor wants leverage equivalent to a firm with 40% debt. How can the investor create homemade leverage? **[03]**
 - (c) A firm is financed with both debt and equity. The market value of debt is $5 million and the market value of equity is also $5 million. The required rate of return on equity is 14 percent, while the cost of debt is 8 percent. The corporate tax rate is 30 percent. In addition, investors face personal taxes: interest income is taxed at 40 percent, whereas equity income is taxed at 20 percent. Find the firm's weighted average cost of capital (WACC) considering both corporate and personal taxes. **[05]**
 - (d) A firm generates an annual EBIT of $1,200,000. The required return on assets for an unlevered firm is 10 percent. The corporate tax rate is 30 percent. The firm plans to issue permanent debt of $4,000,000. In addition to corporate taxes, investors face personal taxes:
-  - Personal tax rate on interest income = 35%
-  - Personal tax rate on equity income = 15%
+    - Personal tax rate on interest income = 35%
+    - Personal tax rate on equity income = 15%
   **Required:**
     - i. Find the value of the unlevered firm. **[02]**
     - ii. Find the value of the levered firm considering both corporate and personal taxes. **[03]**
@@ -84,36 +84,36 @@ A firm is evaluating a proposal to install a new production machine to expand it
 
 **Project Information:**
 
-- Cost of new machine: USD 10,000,000
-- Installation and transportation cost: USD 1,000,000
-- Total initial investment: USD 11,000,000
-- The machine will be depreciated using the straight-line method over 5 years to a salvage value of USD 1,000,000.
-- The project life is 5 years.
+- (c) ost of new machine: USD 10,000,000
+- (i) nstallation and transportation cost: USD 1,000,000
+- (t) otal initial investment: USD 11,000,000
+- (t) he machine will be depreciated using the straight-line method over 5 years to a salvage value of USD 1,000,000.
+- (t) he project life is 5 years.
 
 **Operating Information:**
 
-- Expected annual sales revenue: USD 6,000,000
-- Annual operating costs (excluding depreciation and interest): USD 3,000,000
-- Corporate tax rate: 30%
+- (e) xpected annual sales revenue: USD 6,000,000
+- (a) nnual operating costs (excluding depreciation and interest): USD 3,000,000
+- (c) orporate tax rate: 30%
 
 **The project will be financed as follows:**
 
 - 40% debt and 60% equity
-- Loan amount will carry an interest rate of 10% per year
-- The loan will be repaid in equal principal installments over 5 years
+- (l) oan amount will carry an interest rate of 10% per year
+- (t) he loan will be repaid in equal principal installments over 5 years
 
 **Additional Information:**
 
-- Expected salvage value at the end of Year 5: USD 1,200,000
-- Working capital requirement: USD 500,000 (required at the beginning and fully recovered at the end of Year 5)
-- Required rate of return (WACC): 12%
+- (e) xpected salvage value at the end of Year 5: USD 1,200,000
+- (w) orking capital requirement: USD 500,000 (required at the beginning and fully recovered at the end of Year 5)
+- (r) equired rate of return (WACC): 12%
 
 **Required:**
 
-- i. Estimate the initial cash flows of the project. **[1]**
-- ii. Estimate the operating cash flows of the project. **[5]**
-- iii. Estimate the terminal cash flows of the project. **[3]**
-- iv. Based on the NPV, should the company accept the project? Justify your answer. **[6]**
+- (i) Estimate the initial cash flows of the project. **[01]**
+- (i) i. Estimate the operating cash flows of the project. **[05]**
+- (i) ii. Estimate the terminal cash flows of the project. **[03]**
+- (i) v. Based on the NPV, should the company accept the project? Justify your answer. **[06]**
 
 ---
 
@@ -335,9 +335,9 @@ A firm is evaluating a proposal to install a new production machine to expand it
 Write Notes on:
 
 - (i) Business risk and its determinants
-- (ii) Operating leverage
-- (iii) Stand-alone and portfolio risk and their measures
-- (iv) Factors influencing dividend policy
+- (i) i) Operating leverage
+- (i) ii) Stand-alone and portfolio risk and their measures
+- (i) v) Factors influencing dividend policy
 - (v) Weighted average cost of capital. **[15]**
 
 ---

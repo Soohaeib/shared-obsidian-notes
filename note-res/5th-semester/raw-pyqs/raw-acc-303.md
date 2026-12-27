@@ -1,8 +1,8 @@
 ---
 publish: true
+title: PYQ — ACC 303 Advanced Statistical Techniques
+tags: [bba, 5th-semester, acc-303, raw-pyq]
 ---
-
-# Advanced Statistical Techniques
 
 **Institution:** University of Chittagong | **Department:** Department of Accounting
 

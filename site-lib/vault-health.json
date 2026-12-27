@@ -1,22 +1,11 @@
 {
   "summary": {
-    "totalFiles": 22,
-    "cleanFiles": 21,
-    "filesWithWarnings": 1,
-    "totalIssues": 1,
+    "totalFiles": 27,
+    "cleanFiles": 27,
+    "filesWithWarnings": 0,
+    "totalIssues": 0,
     "autoFixedIssues": 0,
-    "healthScore": 95
+    "healthScore": 100
   },
-  "issues": [
-    {
-      "file": "note-res/5th-semester/others/raw-pyqs/raw-acc-301.md",
-      "line": 59,
-      "category": "Table Syntax",
-      "severity": "warning",
-      "message": "Table row has 3 cell(s); expected 6 to match header.",
-      "snippet": "| April 29 | 500                  | @ 6.79        |",
-      "suggestion": "Check for missing or unescaped '|' pipes so the row has 6 cells.",
-      "autoFixed": false
-    }
-  ]
+  "issues": []
 }

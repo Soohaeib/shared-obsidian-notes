@@ -1,12 +1,15 @@
 ---
 publish: true
+title: Syllabus 5th Semester
+tags: [bba, 5th-semester, syllabus]
+aliases: [Syllabus 5th Semester]
 ---
 
-# Department of Accounting
+**Department of Accounting**
 
-## University of Chittagong
+**University of Chittagong**
 
-### Program for BBA 1st Semester to 8th Semester
+**Program for BBA 1st Semester to 8th Semester**
 
 **Session:** 2020-2021 & 2021-2022
 
@@ -14,7 +17,7 @@ publish: true
 
 ---
 
-## Course Code & Title
+## Program Overview
 
 ### Core Courses
 
@@ -91,18 +94,16 @@ publish: true
 
 ## 5th Semester Detailed Syllabi
 
-### ACC 301: Intermediate Accounting
+## ACC 301: Intermediate Accounting
 
 **Marks:** 100 | **Credit:** 3.00 hours
 
 *(Written: 75, Internal Evaluation: 20, Viva: 05)*
 
-**Course Objectives:**
-
+### Course Objectives
 The main objective of this course is to acquaint the students with accounting for receivables, inventories, temporary investments, current and contingent liabilities, fixed assets, bonds & long-term notes and owners' equity. This course would also expose the students to the preparation of company accounts.
 
-**Course Contents:**
-
+### Course Contents
 1. **Accounting for Receivables:** Nature and Composition of Receivables - Accounts Receivable & Notes Receivable - Discounting - Interest and No-interest Bearing Notes Receivable - Un-collectible Accounts Receivable - Methods of Determining Un-collectible Accounts Receivable - Allowances for Doubtful Debts - Methods of Accounting for Un-collectibles - Recovery of Receivables Written off Earlier.
 2. **Accounting for Inventories:** Nature of Inventories - Classes of Inventories, Inventory Systems - Impact of Inflation on Inventory - Inventory Costing – Cost Allocation Methods - Inventory Errors - Estimation and Valuation Procedures of Inventories - Gross Profit Method - Retail Inventory Method, FIFO, LIFO - Average Cost - Recording Inventory - Presentation of Inventories in the Financial Statement - and IAS 2: Inventories.
 3. **Accounting for Temporary Investments:** Nature of Temporary Investments - Accounting for Changes in Market Value - Marketable Equity and Debt Securities - Disposition of Marketable Securities - Disclosure of Marketable securities in Financial Statements.
@@ -112,13 +113,11 @@ The main objective of this course is to acquaint the students with accounting fo
 7. **Owners' Equity: Capital Stock, Retained Earnings and Dividend:** Nature and classifications of capital stock - Accounting for common stock issues - Accounting for Treasury stock - Preferred Stock - Factors affecting retained earnings - Statement of retained earnings - Addition to or deductions from owners' equity - Types of dividend - Accounting for cash dividend - Recording Stock dividend and Stock splits - Stockholders' Equity Presentation.
 8. **Preparation of Financial Statements for Companies:** Definition, Nature, objectives and components of financial statements - Statement of Comprehensive Income - Retained Earnings - Changes in equity - Statement of Financial Position - Disclosure - interpretation and requirements as to Statement of Financial Position and Statement of Comprehensive Income as explained in Part I, Part II and Part III in Schedule XI of Companies Act, 1994 - Requirements as to Statement of Financial Position - Statement of Comprehensive Income - cash flow statement - Corporate governance report and interpretation as explained in Rule 12(2) and schedule Parts I, II, III and IV of the Securities and Exchange Rules, 1987 - IAS 1: Presentation of Financial Statements and IFRS 9 - preparation of cash flow statement IAS 7: Cash Flow Statement.
 
-**Basic Texts:**
-
+### Basic Texts
 1. Weygandt, Kieso and Kimmel, *Intermediate Accounting*.
 2. Smith and Skousen, *Intermediate Accounting*.
 
-**Reference Books:**
-
+### Reference Books
 1. R. H. Hermanson, J. E. Edwards and M. W. Maher, *Accounting Principles*.
 2. Horngren, Harrison and Bamber, *Accounting*.
 3. P. E. Fess & C. R. Niswonger, *Accounting Principles*.
@@ -128,18 +127,16 @@ The main objective of this course is to acquaint the students with accounting fo
 
 ---
 
-### ACC 302: Financial Management
+## ACC 302: Financial Management
 
 **Marks:** 100 | **Credit:** 3.00 hours
 
 *(Written: 75, Internal Evaluation: 20, Viva: 05)*
 
-**Course Objective:**
-
+### Course Objectives
 This course provides an understanding of the finance function and responsibilities of the financial manager. This course also develops concepts and tools for use in effective investment and financial decision-making and problem-solving. This course covers risk-return analysis, cost of capital, capital structure, leverage, capital budgeting decisions, and dividend policy.
 
-**Course Contents:**
-
+### Course Contents
 1. **An Overview of Financial Management:** Financial goals of the organization; Financial management Decisions; Agency Relationships and Resolving Conflicts.
 2. **Risk and Returns:** Definition and Types of Return and Risk; Measurement of Returns and Risk; Adjusted Rate of Return; Portfolio Return and Risk; The Relationship between Risk and Rate of Return; CAPM; Security Market Line; Capital Market Line.
 3. **Cost of Capital:** Definition of Cost of Capital; Cost of Specific Sources of Financing – Debt, Preference Capital, Retained Earnings, Newly Issued Common Shares of External Equity - Weighted Average Cost of Capital (WACC) - Marginal Cost of Capital (MCC) - Combining MCC and Investment Opportunity Schedule.
@@ -149,26 +146,23 @@ This course provides an understanding of the finance function and responsibiliti
 7. **Dividend Policy:** Basics of Dividend and Dividend Policy; The Mechanics of Dividend Policy; Types of Dividend Policy; Theories of Dividend Policy; Factors Influencing Dividend Policy; Stock Dividend, Stock Repurchase and Stock Split. (Ref: Gitman).
 8. **Financial Management Practice in Bangladesh:** Goals and Objectives of Financial Management of Public and Private Sector Enterprises – Technique of Public Financial Management - Organizations and Management Structures – Control Measures – Problems and Prospects. Case Studies.
 
-**Basic Texts:**
-
+### Basic Texts
 1. Eugene F. Brigham, *Fundamentals of Financial Management*.
 2. Lawrence J. Gitman and Chad J. Zutter, *Principles of Managerial Finance* (13th edition), Prentice Hall.
 
-**Reference Books:**
-
+### Reference Books
 1. *Foundations of Financial Management* – Block, Hirt, and Danielsen.
 2. *Fundamentals of Financial Management* – Horne and Wachowicz.
 
 ---
 
-### ACC 303: Advanced Statistical Techniques
+## ACC 303: Advanced Statistical Techniques
 
 **Marks:** 100 | **Credit:** 3.00 hours
 
 *(Written: 75, Internal Evaluation: 20, Viva: 05)*
 
-**Course Objective:**
-
+### Course Objectives
 This course is designed to understand the statistical processes of data analysis and the application of econometric tools and techniques for solving different kinds of economic, business and socio-economic problems, policy formulations and implications. The main focus of the course is to study different techniques to estimate different models and parameters, testing of hypotheses and uses of the estimates of parameters. Students will also learn the use of software packages like SPSS, STATA and EViews.
 
 By the end of the course, students should be able to:
@@ -179,8 +173,7 @@ By the end of the course, students should be able to:
 * Use two-variable regression analysis and multiple regression analysis.
 * Apply regression analysis to business problems.
 
-**Course Contents:**
-
+### Course Contents
 1. **Sampling and Sampling Distributions:** Definition of population, Sample, Census, sampling, Types of sampling, methods of sampling, sampling and Non-sampling errors, Definition and applications of sampling distributions and central limit theorem.
 2. **Estimation:**
    * a) Point and interval estimation: Point estimation for a mean, interval estimation for a mean and proportion.
@@ -194,13 +187,11 @@ By the end of the course, students should be able to:
 9. **Multiple Regression Analysis:** The Three-Variable Model: Notation and Assumptions, Interpretation of Multiple Regression Equation, The Meaning of Partial Coefficients, OLS Estimation of the Partial Regression Coefficients, The Multiple Coefficient of Determination $R^2$ and the Multiple Coefficient of Correlation $R$, $R^2$ and the Adjusted $R^2$, Hypothesis Testing in Multiple Regression: General Comments, Hypothesis Testing about Individual Regression Coefficients, Testing the Overall Significance of the Sample Regression.
 10. **Relaxing the Assumptions of the Classical Model:** Multicollinearity: Meaning, Detection and Remedial Measures; Heteroscedasticity: Meaning, Detection and Remedial Measures; Autocorrelation: Meaning, Detection and Remedial Measures.
 
-**Basic Texts:**
-
+### Basic Texts
 1. Lind, Marchal & Wathen, *Statistical Techniques in Business and Economics*.
 2. Damodar N. Gujarati and Dawn C. Porter, *Basic Econometrics*, 5th Edition.
 
-**Reference Books:**
-
+### Reference Books
 1. Lind, Mason, & Marchal, *Basic Statistics for Business and Economics*.
 2. Richard Levin & David S. Rubin, *Statistics for Management*.
 3. M.K. Roy and J. C. Paul, *Business Statistics*.
@@ -209,21 +200,19 @@ By the end of the course, students should be able to:
 
 ---
 
-### ACC 304: Cost Accounting-I
+## ACC 304: Cost Accounting-I
 
 **Marks:** 100 | **Credit:** 3.00 hours
 
 *(Written: 75, Internal Evaluation: 20, Viva: 05)*
 
-**Course Objectives:**
-
+### Course Objectives
 1. To introduce Cost Accounting as a separate branch of Accounting.
 2. To give an idea about measurement, analysis, accumulation and control of various elements of cost.
 3. To give an elementary knowledge about preparation of cost sheets.
 4. To give sufficient knowledge about preparation of financial statements of a manufacturing firm under integral and non-integral systems.
 
-**Course Contents:**
-
+### Course Contents
 1. **Introduction:** Manufacturing concerns; Definitions; Characteristics; Manufacturing activity; Manufacturing vs. non-manufacturing concerns; Organization structure; Producing departments and service departments; Chart of accounts; Financial statements of a manufacturing concern.
 2. **Cost Accounting as a Discipline:** Definition and objectives of Cost Accounting; Limitations of financial accounting; Importance of cost accounting; Cost accounting vs. financial accounting; Cost accounting vs. management accounting; Evolution of cost accounting; Cost accounting standards; Relationship of cost accounting with mathematics, economics and statistics; Methods and techniques of cost accounting; Characteristics of an ideal cost accounting system; Installation of a cost accounting system; Modern trends in cost accounting.
 3. **Cost Concepts, Classification and Preparation of Cost Sheets:** Concept of cost; Cost, expense, loss and asset; Classification of costs; Cost centers and cost unit; Cost object; Cost accounting cycle; Factory cost flow; Statement of cost of goods manufactured and sold; Statement of comprehensive income; BCAS 1: Cost Concepts and Classifications.
@@ -236,30 +225,27 @@ By the end of the course, students should be able to:
 8. **Selling and Administrative Overhead:** Definition, Classification, Allocation, Accounting Treatment.
 9. **Job Order and Batch Costing:** Job Order Costing: Introduction, Main features, Advantages and disadvantages; Job costing procedure; Completing a job cost sheet; Cost control in job order system; Spoiled goods; Defective goods; Scrap materials and waste materials in a job order cost system; Batch costing: Economic Batch Quantity; BCAS 7: Job Order Costing.
 
-**Text Books:**
+### Basic Texts
 
 1. Horngren, C. T., G. Foster and S. M. Datar, *Cost Accounting: A Managerial Emphasis*, New Delhi, Prentice-Hall India Ltd.
 2. Polimeni, Ralph S., Frank J. Fabozzi, and Arthur H. Adelberg, *Cost Accounting: Concepts and Applications for Managerial Decision Making* (New York: McGraw-Hill, Inc.).
 
-**Reference Books:**
-
+### Reference Books
 1. Barfield, J. T., C. A. Raiborn, and M. R. Kinney, *Cost Accounting: Traditions and Innovations*, Cincinnati, OH: South-Western.
 2. Usry, Milton F. and Hammer, *Cost Accounting: Planning & Control* (Cincinnati, Ohio: South-Western Publishing Co.).
 
 ---
 
-### ACC 305: Auditing and Assurance
+## ACC 305: Auditing and Assurance
 
 **Marks:** 100 | **Credit:** 3.00 hours
 
 *(Written: 75, Internal Evaluation: 20, Viva: 05)*
 
-**Course Objective:**
-
+### Course Objectives
 The objectives of the course are to impart knowledge among the students about the introductory concepts, conceptual framework of auditing, engagement procedures, auditing process, and audit reporting with special reference to ISAs. In addition, the course will deal with important aspects of legal, ethical, and professional responsibilities for conducting audits.
 
-**Course Contents:**
-
+### Course Contents
 1. **An Introduction to Auditing and Assurance Services:** Nature, definition, objectives and scope of an audit, Types of audit and auditors, The need for an audit, Definition and types of assurance services, Demand for auditing and assurance, Relationships among auditing, attestation, and assurance services, Generally Accepted Auditing Standards (GAAS). ISA 200: Overall Objectives of the Independent Auditor and the Conduct of an Audit in Accordance with International Standards on Auditing.
 2. **Accepting Professional Engagement and Managing Assignments:**
    * **2.1.** Explain the matters to be considered and the procedures that an audit firm/professional accountant should carry out before accepting a specified new client/engagement or continuing with an existing engagement, including: i) client acceptance; ii) engagement acceptance (new and existing engagements); iii) establish whether the preconditions for an audit are present; iv) agreeing the terms of engagement.
@@ -272,14 +258,12 @@ The objectives of the course are to impart knowledge among the students about th
 6. **Auditor’s Legal, Ethical and Professional Responsibilities:** The fundamental principles of professional ethics; Threats and safeguards; professional ethical responsibilities; ICAB Code of Ethics, IFAC Code of Ethics; statutory responsibilities and rights; appointment, remuneration, resignation, removal, powers, duties, qualifications and disqualifications etc. of auditor under Companies Act, 1994; Audit regulation in Bangladesh under Financial Reporting Act (FRA), 2015 and other statutes; key responsibilities derived from International Standards on Auditing (ISAs); auditor's responsibilities defined by case laws arising from alleged negligence and related exposure and consequences.
 7. **Audit Reporting:** Meaning and concept of audit report, distinction between report and certificate; key concepts; opinion, true and fair view, materiality and statutory requirements; basic elements of the auditor's report; types of audit reports, qualifications in audit reports; circumstances giving rise to modified reports; limitations on scope and disagreements with management; auditor's responsibility before and after the date of the auditor's reports; management representation and other special purpose audit reporting. ISA 700 (Revised): Forming an Opinion and Reporting on Financial Statements; ISA 701: Communicating Key Audit Matters in the Independent Auditor's Report; ISA 705 (Revised): Modifications to the Opinion in the Independent Auditor's Report; ISA 706 (Revised): Emphasis of Matter Paragraphs and Other Matter Paragraphs in the Independent Auditor's Report.
 
-**Basic Texts:**
-
+### Basic Texts
 1. Dr. Monjur Morshed Mahmud & Dr. Md. Salim Uddin, *Contemporary Auditing and Assurance*.
 2. *Handbook of International Quality Control, Auditing, Review, Other Assurance, and Related Services Pronouncements*, 2020 Edition, Volumes I, II, and III, Published by International Auditing and Assurance Standards Board (IAASB).
 3. William F. Messier, Steven M. Glover, Douglas F. Prawitt, *Auditing and Assurance Services: A Systematic Approach*, Fifth Edition.
 
-**Reference Books:**
-
+### Reference Books
 1. Taylor, *Auditing: Integrated Concepts and Procedures*.
 2. *Study Manual on Auditing*, Published by ICAB.
 3. *IFAC Handbook of Auditing & Ethics Pronouncements*: Latest Version.

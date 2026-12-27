@@ -2,24 +2,29 @@
   "files": [
     "4th-semester/others/syllabus-4th-semester.md",
     "4th-semester/overview-of-4th-semester.md",
-    "4th-semester/pyq-bcc-206.md",
-    "4th-semester/pyq-bcc-207.md",
-    "4th-semester/pyq-bcc-208.md",
-    "4th-semester/pyq-bcc-209.md",
-    "4th-semester/pyq-bcc-210.md",
-    "5th-semester/others/raw-pyqs/raw-acc-301.md",
-    "5th-semester/others/raw-pyqs/raw-acc-302.md",
-    "5th-semester/others/raw-pyqs/raw-acc-303.md",
-    "5th-semester/others/raw-pyqs/raw-acc-304.md",
-    "5th-semester/others/raw-pyqs/raw-acc-305.md",
-    "5th-semester/others/semester-syllabus-mapping.md",
+    "4th-semester/raw-pyqs/raw-bcc-206.md",
+    "4th-semester/raw-pyqs/raw-bcc-207.md",
+    "4th-semester/raw-pyqs/raw-bcc-208.md",
+    "4th-semester/raw-pyqs/raw-bcc-209.md",
+    "4th-semester/raw-pyqs/raw-bcc-210.md",
+    "4th-semester/sorted-pyqs/pyq-bcc-206.md",
+    "4th-semester/sorted-pyqs/pyq-bcc-207.md",
+    "4th-semester/sorted-pyqs/pyq-bcc-208.md",
+    "4th-semester/sorted-pyqs/pyq-bcc-209.md",
+    "4th-semester/sorted-pyqs/pyq-bcc-210.md",
     "5th-semester/others/syllabus-5th-semester.md",
+    "5th-semester/others/syllabus-mapping-5th.md",
     "5th-semester/overview-of-5th-semester.md",
-    "5th-semester/pyq-acc-301.md",
-    "5th-semester/pyq-acc-302.md",
-    "5th-semester/pyq-acc-303.md",
-    "5th-semester/pyq-acc-304.md",
-    "5th-semester/pyq-acc-305.md",
+    "5th-semester/raw-pyqs/raw-acc-301.md",
+    "5th-semester/raw-pyqs/raw-acc-302.md",
+    "5th-semester/raw-pyqs/raw-acc-303.md",
+    "5th-semester/raw-pyqs/raw-acc-304.md",
+    "5th-semester/raw-pyqs/raw-acc-305.md",
+    "5th-semester/sorted-pyqs/pyq-acc-301.md",
+    "5th-semester/sorted-pyqs/pyq-acc-302.md",
+    "5th-semester/sorted-pyqs/pyq-acc-303.md",
+    "5th-semester/sorted-pyqs/pyq-acc-304.md",
+    "5th-semester/sorted-pyqs/pyq-acc-305.md",
     "6th-semester/others/syllabus-6th-semester.md",
     "hub/overview-of-references.md"
   ],
@@ -110,102 +115,6 @@
       "originalName": "Overview of references",
       "isHome": true
     },
-    "PYQ ACC 305": {
-      "path": "5th-semester/pyq-acc-305.md",
-      "folder": "5th-semester",
-      "relInFolder": "pyq-acc-305.md",
-      "title": "PYQ ACC 305",
-      "originalName": "PYQ ACC 305",
-      "isHome": false
-    },
-    "pyq acc 305": {
-      "path": "5th-semester/pyq-acc-305.md",
-      "folder": "5th-semester",
-      "relInFolder": "pyq-acc-305.md",
-      "title": "PYQ ACC 305",
-      "originalName": "PYQ ACC 305",
-      "isHome": false
-    },
-    "5th-semester/pyq-acc-305.md": {
-      "path": "5th-semester/pyq-acc-305.md",
-      "folder": "5th-semester",
-      "relInFolder": "pyq-acc-305.md",
-      "title": "PYQ ACC 305",
-      "originalName": "PYQ ACC 305",
-      "isHome": false
-    },
-    "pyq-acc-305": {
-      "path": "5th-semester/pyq-acc-305.md",
-      "folder": "5th-semester",
-      "relInFolder": "pyq-acc-305.md",
-      "title": "PYQ ACC 305",
-      "originalName": "PYQ ACC 305",
-      "isHome": false
-    },
-    "PYQ ACC 303": {
-      "path": "5th-semester/pyq-acc-303.md",
-      "folder": "5th-semester",
-      "relInFolder": "pyq-acc-303.md",
-      "title": "PYQ ACC 303",
-      "originalName": "PYQ ACC 303",
-      "isHome": false
-    },
-    "pyq acc 303": {
-      "path": "5th-semester/pyq-acc-303.md",
-      "folder": "5th-semester",
-      "relInFolder": "pyq-acc-303.md",
-      "title": "PYQ ACC 303",
-      "originalName": "PYQ ACC 303",
-      "isHome": false
-    },
-    "5th-semester/pyq-acc-303.md": {
-      "path": "5th-semester/pyq-acc-303.md",
-      "folder": "5th-semester",
-      "relInFolder": "pyq-acc-303.md",
-      "title": "PYQ ACC 303",
-      "originalName": "PYQ ACC 303",
-      "isHome": false
-    },
-    "pyq-acc-303": {
-      "path": "5th-semester/pyq-acc-303.md",
-      "folder": "5th-semester",
-      "relInFolder": "pyq-acc-303.md",
-      "title": "PYQ ACC 303",
-      "originalName": "PYQ ACC 303",
-      "isHome": false
-    },
-    "PYQ ACC 301": {
-      "path": "5th-semester/pyq-acc-301.md",
-      "folder": "5th-semester",
-      "relInFolder": "pyq-acc-301.md",
-      "title": "PYQ ACC 301",
-      "originalName": "PYQ ACC 301",
-      "isHome": false
-    },
-    "pyq acc 301": {
-      "path": "5th-semester/pyq-acc-301.md",
-      "folder": "5th-semester",
-      "relInFolder": "pyq-acc-301.md",
-      "title": "PYQ ACC 301",
-      "originalName": "PYQ ACC 301",
-      "isHome": false
-    },
-    "5th-semester/pyq-acc-301.md": {
-      "path": "5th-semester/pyq-acc-301.md",
-      "folder": "5th-semester",
-      "relInFolder": "pyq-acc-301.md",
-      "title": "PYQ ACC 301",
-      "originalName": "PYQ ACC 301",
-      "isHome": false
-    },
-    "pyq-acc-301": {
-      "path": "5th-semester/pyq-acc-301.md",
-      "folder": "5th-semester",
-      "relInFolder": "pyq-acc-301.md",
-      "title": "PYQ ACC 301",
-      "originalName": "PYQ ACC 301",
-      "isHome": false
-    },
     "Overview of 5th Semester": {
       "path": "5th-semester/overview-of-5th-semester.md",
       "folder": "5th-semester",
@@ -254,100 +163,276 @@
       "originalName": "Overview of 5th Semester",
       "isHome": true
     },
-    "PYQ ACC 304": {
-      "path": "5th-semester/pyq-acc-304.md",
+    "PYQ ACC 305": {
+      "path": "5th-semester/sorted-pyqs/pyq-acc-305.md",
       "folder": "5th-semester",
-      "relInFolder": "pyq-acc-304.md",
-      "title": "PYQ ACC 304",
+      "relInFolder": "sorted-pyqs/pyq-acc-305.md",
+      "title": "PYQ \u2014 ACC 305 Auditing and Assurance",
+      "originalName": "PYQ ACC 305",
+      "isHome": false
+    },
+    "pyq acc 305": {
+      "path": "5th-semester/sorted-pyqs/pyq-acc-305.md",
+      "folder": "5th-semester",
+      "relInFolder": "sorted-pyqs/pyq-acc-305.md",
+      "title": "PYQ \u2014 ACC 305 Auditing and Assurance",
+      "originalName": "PYQ ACC 305",
+      "isHome": false
+    },
+    "5th-semester/sorted-pyqs/pyq-acc-305.md": {
+      "path": "5th-semester/sorted-pyqs/pyq-acc-305.md",
+      "folder": "5th-semester",
+      "relInFolder": "sorted-pyqs/pyq-acc-305.md",
+      "title": "PYQ \u2014 ACC 305 Auditing and Assurance",
+      "originalName": "PYQ ACC 305",
+      "isHome": false
+    },
+    "pyq-acc-305": {
+      "path": "5th-semester/sorted-pyqs/pyq-acc-305.md",
+      "folder": "5th-semester",
+      "relInFolder": "sorted-pyqs/pyq-acc-305.md",
+      "title": "PYQ \u2014 ACC 305 Auditing and Assurance",
+      "originalName": "PYQ ACC 305",
+      "isHome": false
+    },
+    "PYQ \u2014 ACC 305 Auditing and Assurance": {
+      "path": "5th-semester/raw-pyqs/raw-acc-305.md",
+      "folder": "5th-semester",
+      "relInFolder": "raw-pyqs/raw-acc-305.md",
+      "title": "PYQ \u2014 ACC 305 Auditing and Assurance",
+      "originalName": "Raw ACC 305",
+      "isHome": false
+    },
+    "pyq \u2014 acc 305 auditing and assurance": {
+      "path": "5th-semester/raw-pyqs/raw-acc-305.md",
+      "folder": "5th-semester",
+      "relInFolder": "raw-pyqs/raw-acc-305.md",
+      "title": "PYQ \u2014 ACC 305 Auditing and Assurance",
+      "originalName": "Raw ACC 305",
+      "isHome": false
+    },
+    "PYQ ACC 303": {
+      "path": "5th-semester/sorted-pyqs/pyq-acc-303.md",
+      "folder": "5th-semester",
+      "relInFolder": "sorted-pyqs/pyq-acc-303.md",
+      "title": "PYQ \u2014 ACC 303 Advanced Statistical Techniques",
+      "originalName": "PYQ ACC 303",
+      "isHome": false
+    },
+    "pyq acc 303": {
+      "path": "5th-semester/sorted-pyqs/pyq-acc-303.md",
+      "folder": "5th-semester",
+      "relInFolder": "sorted-pyqs/pyq-acc-303.md",
+      "title": "PYQ \u2014 ACC 303 Advanced Statistical Techniques",
+      "originalName": "PYQ ACC 303",
+      "isHome": false
+    },
+    "5th-semester/sorted-pyqs/pyq-acc-303.md": {
+      "path": "5th-semester/sorted-pyqs/pyq-acc-303.md",
+      "folder": "5th-semester",
+      "relInFolder": "sorted-pyqs/pyq-acc-303.md",
+      "title": "PYQ \u2014 ACC 303 Advanced Statistical Techniques",
+      "originalName": "PYQ ACC 303",
+      "isHome": false
+    },
+    "pyq-acc-303": {
+      "path": "5th-semester/sorted-pyqs/pyq-acc-303.md",
+      "folder": "5th-semester",
+      "relInFolder": "sorted-pyqs/pyq-acc-303.md",
+      "title": "PYQ \u2014 ACC 303 Advanced Statistical Techniques",
+      "originalName": "PYQ ACC 303",
+      "isHome": false
+    },
+    "PYQ \u2014 ACC 303 Advanced Statistical Techniques": {
+      "path": "5th-semester/raw-pyqs/raw-acc-303.md",
+      "folder": "5th-semester",
+      "relInFolder": "raw-pyqs/raw-acc-303.md",
+      "title": "PYQ \u2014 ACC 303 Advanced Statistical Techniques",
+      "originalName": "Raw ACC 303",
+      "isHome": false
+    },
+    "pyq \u2014 acc 303 advanced statistical techniques": {
+      "path": "5th-semester/raw-pyqs/raw-acc-303.md",
+      "folder": "5th-semester",
+      "relInFolder": "raw-pyqs/raw-acc-303.md",
+      "title": "PYQ \u2014 ACC 303 Advanced Statistical Techniques",
+      "originalName": "Raw ACC 303",
+      "isHome": false
+    },
+    "PYQ ACC 301": {
+      "path": "5th-semester/sorted-pyqs/pyq-acc-301.md",
+      "folder": "5th-semester",
+      "relInFolder": "sorted-pyqs/pyq-acc-301.md",
+      "title": "PYQ \u2014 ACC 301 Intermediate Accounting",
+      "originalName": "PYQ ACC 301",
+      "isHome": false
+    },
+    "pyq acc 301": {
+      "path": "5th-semester/sorted-pyqs/pyq-acc-301.md",
+      "folder": "5th-semester",
+      "relInFolder": "sorted-pyqs/pyq-acc-301.md",
+      "title": "PYQ \u2014 ACC 301 Intermediate Accounting",
+      "originalName": "PYQ ACC 301",
+      "isHome": false
+    },
+    "5th-semester/sorted-pyqs/pyq-acc-301.md": {
+      "path": "5th-semester/sorted-pyqs/pyq-acc-301.md",
+      "folder": "5th-semester",
+      "relInFolder": "sorted-pyqs/pyq-acc-301.md",
+      "title": "PYQ \u2014 ACC 301 Intermediate Accounting",
+      "originalName": "PYQ ACC 301",
+      "isHome": false
+    },
+    "pyq-acc-301": {
+      "path": "5th-semester/sorted-pyqs/pyq-acc-301.md",
+      "folder": "5th-semester",
+      "relInFolder": "sorted-pyqs/pyq-acc-301.md",
+      "title": "PYQ \u2014 ACC 301 Intermediate Accounting",
+      "originalName": "PYQ ACC 301",
+      "isHome": false
+    },
+    "PYQ \u2014 ACC 301 Intermediate Accounting": {
+      "path": "5th-semester/raw-pyqs/raw-acc-301.md",
+      "folder": "5th-semester",
+      "relInFolder": "raw-pyqs/raw-acc-301.md",
+      "title": "PYQ \u2014 ACC 301 Intermediate Accounting",
+      "originalName": "Raw ACC 301",
+      "isHome": false
+    },
+    "pyq \u2014 acc 301 intermediate accounting": {
+      "path": "5th-semester/raw-pyqs/raw-acc-301.md",
+      "folder": "5th-semester",
+      "relInFolder": "raw-pyqs/raw-acc-301.md",
+      "title": "PYQ \u2014 ACC 301 Intermediate Accounting",
+      "originalName": "Raw ACC 301",
+      "isHome": false
+    },
+    "PYQ ACC 304": {
+      "path": "5th-semester/sorted-pyqs/pyq-acc-304.md",
+      "folder": "5th-semester",
+      "relInFolder": "sorted-pyqs/pyq-acc-304.md",
+      "title": "PYQ \u2014 ACC 304 Cost Accounting-I",
       "originalName": "PYQ ACC 304",
       "isHome": false
     },
     "pyq acc 304": {
-      "path": "5th-semester/pyq-acc-304.md",
+      "path": "5th-semester/sorted-pyqs/pyq-acc-304.md",
       "folder": "5th-semester",
-      "relInFolder": "pyq-acc-304.md",
-      "title": "PYQ ACC 304",
+      "relInFolder": "sorted-pyqs/pyq-acc-304.md",
+      "title": "PYQ \u2014 ACC 304 Cost Accounting-I",
       "originalName": "PYQ ACC 304",
       "isHome": false
     },
-    "5th-semester/pyq-acc-304.md": {
-      "path": "5th-semester/pyq-acc-304.md",
+    "5th-semester/sorted-pyqs/pyq-acc-304.md": {
+      "path": "5th-semester/sorted-pyqs/pyq-acc-304.md",
       "folder": "5th-semester",
-      "relInFolder": "pyq-acc-304.md",
-      "title": "PYQ ACC 304",
+      "relInFolder": "sorted-pyqs/pyq-acc-304.md",
+      "title": "PYQ \u2014 ACC 304 Cost Accounting-I",
       "originalName": "PYQ ACC 304",
       "isHome": false
     },
     "pyq-acc-304": {
-      "path": "5th-semester/pyq-acc-304.md",
+      "path": "5th-semester/sorted-pyqs/pyq-acc-304.md",
       "folder": "5th-semester",
-      "relInFolder": "pyq-acc-304.md",
-      "title": "PYQ ACC 304",
+      "relInFolder": "sorted-pyqs/pyq-acc-304.md",
+      "title": "PYQ \u2014 ACC 304 Cost Accounting-I",
       "originalName": "PYQ ACC 304",
       "isHome": false
     },
-    "PYQ ACC 302": {
-      "path": "5th-semester/pyq-acc-302.md",
+    "PYQ \u2014 ACC 304 Cost Accounting-I": {
+      "path": "5th-semester/raw-pyqs/raw-acc-304.md",
       "folder": "5th-semester",
-      "relInFolder": "pyq-acc-302.md",
-      "title": "PYQ ACC 302",
+      "relInFolder": "raw-pyqs/raw-acc-304.md",
+      "title": "PYQ \u2014 ACC 304 Cost Accounting-I",
+      "originalName": "Raw ACC 304",
+      "isHome": false
+    },
+    "pyq \u2014 acc 304 cost accounting-i": {
+      "path": "5th-semester/raw-pyqs/raw-acc-304.md",
+      "folder": "5th-semester",
+      "relInFolder": "raw-pyqs/raw-acc-304.md",
+      "title": "PYQ \u2014 ACC 304 Cost Accounting-I",
+      "originalName": "Raw ACC 304",
+      "isHome": false
+    },
+    "PYQ ACC 302": {
+      "path": "5th-semester/sorted-pyqs/pyq-acc-302.md",
+      "folder": "5th-semester",
+      "relInFolder": "sorted-pyqs/pyq-acc-302.md",
+      "title": "PYQ \u2014 ACC 302 Financial Management",
       "originalName": "PYQ ACC 302",
       "isHome": false
     },
     "pyq acc 302": {
-      "path": "5th-semester/pyq-acc-302.md",
+      "path": "5th-semester/sorted-pyqs/pyq-acc-302.md",
       "folder": "5th-semester",
-      "relInFolder": "pyq-acc-302.md",
-      "title": "PYQ ACC 302",
+      "relInFolder": "sorted-pyqs/pyq-acc-302.md",
+      "title": "PYQ \u2014 ACC 302 Financial Management",
       "originalName": "PYQ ACC 302",
       "isHome": false
     },
-    "5th-semester/pyq-acc-302.md": {
-      "path": "5th-semester/pyq-acc-302.md",
+    "5th-semester/sorted-pyqs/pyq-acc-302.md": {
+      "path": "5th-semester/sorted-pyqs/pyq-acc-302.md",
       "folder": "5th-semester",
-      "relInFolder": "pyq-acc-302.md",
-      "title": "PYQ ACC 302",
+      "relInFolder": "sorted-pyqs/pyq-acc-302.md",
+      "title": "PYQ \u2014 ACC 302 Financial Management",
       "originalName": "PYQ ACC 302",
       "isHome": false
     },
     "pyq-acc-302": {
-      "path": "5th-semester/pyq-acc-302.md",
+      "path": "5th-semester/sorted-pyqs/pyq-acc-302.md",
       "folder": "5th-semester",
-      "relInFolder": "pyq-acc-302.md",
-      "title": "PYQ ACC 302",
+      "relInFolder": "sorted-pyqs/pyq-acc-302.md",
+      "title": "PYQ \u2014 ACC 302 Financial Management",
       "originalName": "PYQ ACC 302",
       "isHome": false
     },
-    "Semester Syllabus Mapping": {
-      "path": "5th-semester/others/semester-syllabus-mapping.md",
+    "PYQ \u2014 ACC 302 Financial Management": {
+      "path": "5th-semester/raw-pyqs/raw-acc-302.md",
       "folder": "5th-semester",
-      "relInFolder": "others/semester-syllabus-mapping.md",
-      "title": "Semester Syllabus Mapping",
-      "originalName": "Semester Syllabus Mapping",
+      "relInFolder": "raw-pyqs/raw-acc-302.md",
+      "title": "PYQ \u2014 ACC 302 Financial Management",
+      "originalName": "Raw ACC 302",
       "isHome": false
     },
-    "semester syllabus mapping": {
-      "path": "5th-semester/others/semester-syllabus-mapping.md",
+    "pyq \u2014 acc 302 financial management": {
+      "path": "5th-semester/raw-pyqs/raw-acc-302.md",
       "folder": "5th-semester",
-      "relInFolder": "others/semester-syllabus-mapping.md",
-      "title": "Semester Syllabus Mapping",
-      "originalName": "Semester Syllabus Mapping",
+      "relInFolder": "raw-pyqs/raw-acc-302.md",
+      "title": "PYQ \u2014 ACC 302 Financial Management",
+      "originalName": "Raw ACC 302",
       "isHome": false
     },
-    "5th-semester/others/semester-syllabus-mapping.md": {
-      "path": "5th-semester/others/semester-syllabus-mapping.md",
+    "Syllabus Mapping (5th)": {
+      "path": "5th-semester/others/syllabus-mapping-5th.md",
       "folder": "5th-semester",
-      "relInFolder": "others/semester-syllabus-mapping.md",
-      "title": "Semester Syllabus Mapping",
-      "originalName": "Semester Syllabus Mapping",
+      "relInFolder": "others/syllabus-mapping-5th.md",
+      "title": "Syllabus Mapping (5th)",
+      "originalName": "Syllabus Mapping (5th)",
       "isHome": false
     },
-    "semester-syllabus-mapping": {
-      "path": "5th-semester/others/semester-syllabus-mapping.md",
+    "syllabus mapping (5th)": {
+      "path": "5th-semester/others/syllabus-mapping-5th.md",
       "folder": "5th-semester",
-      "relInFolder": "others/semester-syllabus-mapping.md",
-      "title": "Semester Syllabus Mapping",
-      "originalName": "Semester Syllabus Mapping",
+      "relInFolder": "others/syllabus-mapping-5th.md",
+      "title": "Syllabus Mapping (5th)",
+      "originalName": "Syllabus Mapping (5th)",
+      "isHome": false
+    },
+    "5th-semester/others/syllabus-mapping-5th.md": {
+      "path": "5th-semester/others/syllabus-mapping-5th.md",
+      "folder": "5th-semester",
+      "relInFolder": "others/syllabus-mapping-5th.md",
+      "title": "Syllabus Mapping (5th)",
+      "originalName": "Syllabus Mapping (5th)",
+      "isHome": false
+    },
+    "syllabus-mapping-5th": {
+      "path": "5th-semester/others/syllabus-mapping-5th.md",
+      "folder": "5th-semester",
+      "relInFolder": "others/syllabus-mapping-5th.md",
+      "title": "Syllabus Mapping (5th)",
+      "originalName": "Syllabus Mapping (5th)",
       "isHome": false
     },
     "Syllabus 5th Semester": {
@@ -383,195 +468,163 @@
       "isHome": false
     },
     "Raw ACC 304": {
-      "path": "5th-semester/others/raw-pyqs/raw-acc-304.md",
+      "path": "5th-semester/raw-pyqs/raw-acc-304.md",
       "folder": "5th-semester",
-      "relInFolder": "others/raw-pyqs/raw-acc-304.md",
-      "title": "Raw ACC 304",
+      "relInFolder": "raw-pyqs/raw-acc-304.md",
+      "title": "PYQ \u2014 ACC 304 Cost Accounting-I",
       "originalName": "Raw ACC 304",
       "isHome": false
     },
     "raw acc 304": {
-      "path": "5th-semester/others/raw-pyqs/raw-acc-304.md",
+      "path": "5th-semester/raw-pyqs/raw-acc-304.md",
       "folder": "5th-semester",
-      "relInFolder": "others/raw-pyqs/raw-acc-304.md",
-      "title": "Raw ACC 304",
+      "relInFolder": "raw-pyqs/raw-acc-304.md",
+      "title": "PYQ \u2014 ACC 304 Cost Accounting-I",
       "originalName": "Raw ACC 304",
       "isHome": false
     },
-    "5th-semester/others/raw-pyqs/raw-acc-304.md": {
-      "path": "5th-semester/others/raw-pyqs/raw-acc-304.md",
+    "5th-semester/raw-pyqs/raw-acc-304.md": {
+      "path": "5th-semester/raw-pyqs/raw-acc-304.md",
       "folder": "5th-semester",
-      "relInFolder": "others/raw-pyqs/raw-acc-304.md",
-      "title": "Raw ACC 304",
+      "relInFolder": "raw-pyqs/raw-acc-304.md",
+      "title": "PYQ \u2014 ACC 304 Cost Accounting-I",
       "originalName": "Raw ACC 304",
       "isHome": false
     },
     "raw-acc-304": {
-      "path": "5th-semester/others/raw-pyqs/raw-acc-304.md",
+      "path": "5th-semester/raw-pyqs/raw-acc-304.md",
       "folder": "5th-semester",
-      "relInFolder": "others/raw-pyqs/raw-acc-304.md",
-      "title": "Raw ACC 304",
+      "relInFolder": "raw-pyqs/raw-acc-304.md",
+      "title": "PYQ \u2014 ACC 304 Cost Accounting-I",
       "originalName": "Raw ACC 304",
       "isHome": false
     },
     "Raw ACC 301": {
-      "path": "5th-semester/others/raw-pyqs/raw-acc-301.md",
+      "path": "5th-semester/raw-pyqs/raw-acc-301.md",
       "folder": "5th-semester",
-      "relInFolder": "others/raw-pyqs/raw-acc-301.md",
-      "title": "Raw ACC 301",
+      "relInFolder": "raw-pyqs/raw-acc-301.md",
+      "title": "PYQ \u2014 ACC 301 Intermediate Accounting",
       "originalName": "Raw ACC 301",
       "isHome": false
     },
     "raw acc 301": {
-      "path": "5th-semester/others/raw-pyqs/raw-acc-301.md",
+      "path": "5th-semester/raw-pyqs/raw-acc-301.md",
       "folder": "5th-semester",
-      "relInFolder": "others/raw-pyqs/raw-acc-301.md",
-      "title": "Raw ACC 301",
+      "relInFolder": "raw-pyqs/raw-acc-301.md",
+      "title": "PYQ \u2014 ACC 301 Intermediate Accounting",
       "originalName": "Raw ACC 301",
       "isHome": false
     },
-    "5th-semester/others/raw-pyqs/raw-acc-301.md": {
-      "path": "5th-semester/others/raw-pyqs/raw-acc-301.md",
+    "5th-semester/raw-pyqs/raw-acc-301.md": {
+      "path": "5th-semester/raw-pyqs/raw-acc-301.md",
       "folder": "5th-semester",
-      "relInFolder": "others/raw-pyqs/raw-acc-301.md",
-      "title": "Raw ACC 301",
+      "relInFolder": "raw-pyqs/raw-acc-301.md",
+      "title": "PYQ \u2014 ACC 301 Intermediate Accounting",
       "originalName": "Raw ACC 301",
       "isHome": false
     },
     "raw-acc-301": {
-      "path": "5th-semester/others/raw-pyqs/raw-acc-301.md",
+      "path": "5th-semester/raw-pyqs/raw-acc-301.md",
       "folder": "5th-semester",
-      "relInFolder": "others/raw-pyqs/raw-acc-301.md",
-      "title": "Raw ACC 301",
+      "relInFolder": "raw-pyqs/raw-acc-301.md",
+      "title": "PYQ \u2014 ACC 301 Intermediate Accounting",
       "originalName": "Raw ACC 301",
       "isHome": false
     },
     "Raw ACC 302": {
-      "path": "5th-semester/others/raw-pyqs/raw-acc-302.md",
+      "path": "5th-semester/raw-pyqs/raw-acc-302.md",
       "folder": "5th-semester",
-      "relInFolder": "others/raw-pyqs/raw-acc-302.md",
-      "title": "Raw ACC 302",
+      "relInFolder": "raw-pyqs/raw-acc-302.md",
+      "title": "PYQ \u2014 ACC 302 Financial Management",
       "originalName": "Raw ACC 302",
       "isHome": false
     },
     "raw acc 302": {
-      "path": "5th-semester/others/raw-pyqs/raw-acc-302.md",
+      "path": "5th-semester/raw-pyqs/raw-acc-302.md",
       "folder": "5th-semester",
-      "relInFolder": "others/raw-pyqs/raw-acc-302.md",
-      "title": "Raw ACC 302",
+      "relInFolder": "raw-pyqs/raw-acc-302.md",
+      "title": "PYQ \u2014 ACC 302 Financial Management",
       "originalName": "Raw ACC 302",
       "isHome": false
     },
-    "5th-semester/others/raw-pyqs/raw-acc-302.md": {
-      "path": "5th-semester/others/raw-pyqs/raw-acc-302.md",
+    "5th-semester/raw-pyqs/raw-acc-302.md": {
+      "path": "5th-semester/raw-pyqs/raw-acc-302.md",
       "folder": "5th-semester",
-      "relInFolder": "others/raw-pyqs/raw-acc-302.md",
-      "title": "Raw ACC 302",
+      "relInFolder": "raw-pyqs/raw-acc-302.md",
+      "title": "PYQ \u2014 ACC 302 Financial Management",
       "originalName": "Raw ACC 302",
       "isHome": false
     },
     "raw-acc-302": {
-      "path": "5th-semester/others/raw-pyqs/raw-acc-302.md",
+      "path": "5th-semester/raw-pyqs/raw-acc-302.md",
       "folder": "5th-semester",
-      "relInFolder": "others/raw-pyqs/raw-acc-302.md",
-      "title": "Raw ACC 302",
+      "relInFolder": "raw-pyqs/raw-acc-302.md",
+      "title": "PYQ \u2014 ACC 302 Financial Management",
       "originalName": "Raw ACC 302",
       "isHome": false
     },
     "Raw ACC 305": {
-      "path": "5th-semester/others/raw-pyqs/raw-acc-305.md",
+      "path": "5th-semester/raw-pyqs/raw-acc-305.md",
       "folder": "5th-semester",
-      "relInFolder": "others/raw-pyqs/raw-acc-305.md",
-      "title": "Raw ACC 305",
+      "relInFolder": "raw-pyqs/raw-acc-305.md",
+      "title": "PYQ \u2014 ACC 305 Auditing and Assurance",
       "originalName": "Raw ACC 305",
       "isHome": false
     },
     "raw acc 305": {
-      "path": "5th-semester/others/raw-pyqs/raw-acc-305.md",
+      "path": "5th-semester/raw-pyqs/raw-acc-305.md",
       "folder": "5th-semester",
-      "relInFolder": "others/raw-pyqs/raw-acc-305.md",
-      "title": "Raw ACC 305",
+      "relInFolder": "raw-pyqs/raw-acc-305.md",
+      "title": "PYQ \u2014 ACC 305 Auditing and Assurance",
       "originalName": "Raw ACC 305",
       "isHome": false
     },
-    "5th-semester/others/raw-pyqs/raw-acc-305.md": {
-      "path": "5th-semester/others/raw-pyqs/raw-acc-305.md",
+    "5th-semester/raw-pyqs/raw-acc-305.md": {
+      "path": "5th-semester/raw-pyqs/raw-acc-305.md",
       "folder": "5th-semester",
-      "relInFolder": "others/raw-pyqs/raw-acc-305.md",
-      "title": "Raw ACC 305",
+      "relInFolder": "raw-pyqs/raw-acc-305.md",
+      "title": "PYQ \u2014 ACC 305 Auditing and Assurance",
       "originalName": "Raw ACC 305",
       "isHome": false
     },
     "raw-acc-305": {
-      "path": "5th-semester/others/raw-pyqs/raw-acc-305.md",
+      "path": "5th-semester/raw-pyqs/raw-acc-305.md",
       "folder": "5th-semester",
-      "relInFolder": "others/raw-pyqs/raw-acc-305.md",
-      "title": "Raw ACC 305",
+      "relInFolder": "raw-pyqs/raw-acc-305.md",
+      "title": "PYQ \u2014 ACC 305 Auditing and Assurance",
       "originalName": "Raw ACC 305",
       "isHome": false
     },
     "Raw ACC 303": {
-      "path": "5th-semester/others/raw-pyqs/raw-acc-303.md",
+      "path": "5th-semester/raw-pyqs/raw-acc-303.md",
       "folder": "5th-semester",
-      "relInFolder": "others/raw-pyqs/raw-acc-303.md",
-      "title": "Raw ACC 303",
+      "relInFolder": "raw-pyqs/raw-acc-303.md",
+      "title": "PYQ \u2014 ACC 303 Advanced Statistical Techniques",
       "originalName": "Raw ACC 303",
       "isHome": false
     },
     "raw acc 303": {
-      "path": "5th-semester/others/raw-pyqs/raw-acc-303.md",
+      "path": "5th-semester/raw-pyqs/raw-acc-303.md",
       "folder": "5th-semester",
-      "relInFolder": "others/raw-pyqs/raw-acc-303.md",
-      "title": "Raw ACC 303",
+      "relInFolder": "raw-pyqs/raw-acc-303.md",
+      "title": "PYQ \u2014 ACC 303 Advanced Statistical Techniques",
       "originalName": "Raw ACC 303",
       "isHome": false
     },
-    "5th-semester/others/raw-pyqs/raw-acc-303.md": {
-      "path": "5th-semester/others/raw-pyqs/raw-acc-303.md",
+    "5th-semester/raw-pyqs/raw-acc-303.md": {
+      "path": "5th-semester/raw-pyqs/raw-acc-303.md",
       "folder": "5th-semester",
-      "relInFolder": "others/raw-pyqs/raw-acc-303.md",
-      "title": "Raw ACC 303",
+      "relInFolder": "raw-pyqs/raw-acc-303.md",
+      "title": "PYQ \u2014 ACC 303 Advanced Statistical Techniques",
       "originalName": "Raw ACC 303",
       "isHome": false
     },
     "raw-acc-303": {
-      "path": "5th-semester/others/raw-pyqs/raw-acc-303.md",
+      "path": "5th-semester/raw-pyqs/raw-acc-303.md",
       "folder": "5th-semester",
-      "relInFolder": "others/raw-pyqs/raw-acc-303.md",
-      "title": "Raw ACC 303",
+      "relInFolder": "raw-pyqs/raw-acc-303.md",
+      "title": "PYQ \u2014 ACC 303 Advanced Statistical Techniques",
       "originalName": "Raw ACC 303",
-      "isHome": false
-    },
-    "PYQ BCC 207": {
-      "path": "4th-semester/pyq-bcc-207.md",
-      "folder": "4th-semester",
-      "relInFolder": "pyq-bcc-207.md",
-      "title": "PYQ BCC 207",
-      "originalName": "PYQ BCC 207",
-      "isHome": false
-    },
-    "pyq bcc 207": {
-      "path": "4th-semester/pyq-bcc-207.md",
-      "folder": "4th-semester",
-      "relInFolder": "pyq-bcc-207.md",
-      "title": "PYQ BCC 207",
-      "originalName": "PYQ BCC 207",
-      "isHome": false
-    },
-    "4th-semester/pyq-bcc-207.md": {
-      "path": "4th-semester/pyq-bcc-207.md",
-      "folder": "4th-semester",
-      "relInFolder": "pyq-bcc-207.md",
-      "title": "PYQ BCC 207",
-      "originalName": "PYQ BCC 207",
-      "isHome": false
-    },
-    "pyq-bcc-207": {
-      "path": "4th-semester/pyq-bcc-207.md",
-      "folder": "4th-semester",
-      "relInFolder": "pyq-bcc-207.md",
-      "title": "PYQ BCC 207",
-      "originalName": "PYQ BCC 207",
       "isHome": false
     },
     "Overview of 4th Semester": {
@@ -622,132 +675,244 @@
       "originalName": "Overview of 4th Semester",
       "isHome": true
     },
-    "PYQ BCC 206": {
-      "path": "4th-semester/pyq-bcc-206.md",
+    "PYQ BCC 207": {
+      "path": "4th-semester/sorted-pyqs/pyq-bcc-207.md",
       "folder": "4th-semester",
-      "relInFolder": "pyq-bcc-206.md",
-      "title": "PYQ BCC 206",
+      "relInFolder": "sorted-pyqs/pyq-bcc-207.md",
+      "title": "PYQ \u2014 BCC 207 Business Ethics",
+      "originalName": "PYQ BCC 207",
+      "isHome": false
+    },
+    "pyq bcc 207": {
+      "path": "4th-semester/sorted-pyqs/pyq-bcc-207.md",
+      "folder": "4th-semester",
+      "relInFolder": "sorted-pyqs/pyq-bcc-207.md",
+      "title": "PYQ \u2014 BCC 207 Business Ethics",
+      "originalName": "PYQ BCC 207",
+      "isHome": false
+    },
+    "4th-semester/sorted-pyqs/pyq-bcc-207.md": {
+      "path": "4th-semester/sorted-pyqs/pyq-bcc-207.md",
+      "folder": "4th-semester",
+      "relInFolder": "sorted-pyqs/pyq-bcc-207.md",
+      "title": "PYQ \u2014 BCC 207 Business Ethics",
+      "originalName": "PYQ BCC 207",
+      "isHome": false
+    },
+    "pyq-bcc-207": {
+      "path": "4th-semester/sorted-pyqs/pyq-bcc-207.md",
+      "folder": "4th-semester",
+      "relInFolder": "sorted-pyqs/pyq-bcc-207.md",
+      "title": "PYQ \u2014 BCC 207 Business Ethics",
+      "originalName": "PYQ BCC 207",
+      "isHome": false
+    },
+    "PYQ \u2014 BCC 207 Business Ethics": {
+      "path": "4th-semester/raw-pyqs/raw-bcc-207.md",
+      "folder": "4th-semester",
+      "relInFolder": "raw-pyqs/raw-bcc-207.md",
+      "title": "PYQ \u2014 BCC 207 Business Ethics",
+      "originalName": "Raw BCC 207",
+      "isHome": false
+    },
+    "pyq \u2014 bcc 207 business ethics": {
+      "path": "4th-semester/raw-pyqs/raw-bcc-207.md",
+      "folder": "4th-semester",
+      "relInFolder": "raw-pyqs/raw-bcc-207.md",
+      "title": "PYQ \u2014 BCC 207 Business Ethics",
+      "originalName": "Raw BCC 207",
+      "isHome": false
+    },
+    "PYQ BCC 206": {
+      "path": "4th-semester/sorted-pyqs/pyq-bcc-206.md",
+      "folder": "4th-semester",
+      "relInFolder": "sorted-pyqs/pyq-bcc-206.md",
+      "title": "PYQ \u2014 BCC 206 Insurance and Risk Management",
       "originalName": "PYQ BCC 206",
       "isHome": false
     },
     "pyq bcc 206": {
-      "path": "4th-semester/pyq-bcc-206.md",
+      "path": "4th-semester/sorted-pyqs/pyq-bcc-206.md",
       "folder": "4th-semester",
-      "relInFolder": "pyq-bcc-206.md",
-      "title": "PYQ BCC 206",
+      "relInFolder": "sorted-pyqs/pyq-bcc-206.md",
+      "title": "PYQ \u2014 BCC 206 Insurance and Risk Management",
       "originalName": "PYQ BCC 206",
       "isHome": false
     },
-    "4th-semester/pyq-bcc-206.md": {
-      "path": "4th-semester/pyq-bcc-206.md",
+    "4th-semester/sorted-pyqs/pyq-bcc-206.md": {
+      "path": "4th-semester/sorted-pyqs/pyq-bcc-206.md",
       "folder": "4th-semester",
-      "relInFolder": "pyq-bcc-206.md",
-      "title": "PYQ BCC 206",
+      "relInFolder": "sorted-pyqs/pyq-bcc-206.md",
+      "title": "PYQ \u2014 BCC 206 Insurance and Risk Management",
       "originalName": "PYQ BCC 206",
       "isHome": false
     },
     "pyq-bcc-206": {
-      "path": "4th-semester/pyq-bcc-206.md",
+      "path": "4th-semester/sorted-pyqs/pyq-bcc-206.md",
       "folder": "4th-semester",
-      "relInFolder": "pyq-bcc-206.md",
-      "title": "PYQ BCC 206",
+      "relInFolder": "sorted-pyqs/pyq-bcc-206.md",
+      "title": "PYQ \u2014 BCC 206 Insurance and Risk Management",
       "originalName": "PYQ BCC 206",
       "isHome": false
     },
-    "PYQ BCC 208": {
-      "path": "4th-semester/pyq-bcc-208.md",
+    "PYQ \u2014 BCC 206 Insurance and Risk Management": {
+      "path": "4th-semester/raw-pyqs/raw-bcc-206.md",
       "folder": "4th-semester",
-      "relInFolder": "pyq-bcc-208.md",
-      "title": "PYQ BCC 208",
+      "relInFolder": "raw-pyqs/raw-bcc-206.md",
+      "title": "PYQ \u2014 BCC 206 Insurance and Risk Management",
+      "originalName": "Raw BCC 206",
+      "isHome": false
+    },
+    "pyq \u2014 bcc 206 insurance and risk management": {
+      "path": "4th-semester/raw-pyqs/raw-bcc-206.md",
+      "folder": "4th-semester",
+      "relInFolder": "raw-pyqs/raw-bcc-206.md",
+      "title": "PYQ \u2014 BCC 206 Insurance and Risk Management",
+      "originalName": "Raw BCC 206",
+      "isHome": false
+    },
+    "PYQ BCC 208": {
+      "path": "4th-semester/sorted-pyqs/pyq-bcc-208.md",
+      "folder": "4th-semester",
+      "relInFolder": "sorted-pyqs/pyq-bcc-208.md",
+      "title": "PYQ \u2014 BCC 208 Entrepreneurship Development",
       "originalName": "PYQ BCC 208",
       "isHome": false
     },
     "pyq bcc 208": {
-      "path": "4th-semester/pyq-bcc-208.md",
+      "path": "4th-semester/sorted-pyqs/pyq-bcc-208.md",
       "folder": "4th-semester",
-      "relInFolder": "pyq-bcc-208.md",
-      "title": "PYQ BCC 208",
+      "relInFolder": "sorted-pyqs/pyq-bcc-208.md",
+      "title": "PYQ \u2014 BCC 208 Entrepreneurship Development",
       "originalName": "PYQ BCC 208",
       "isHome": false
     },
-    "4th-semester/pyq-bcc-208.md": {
-      "path": "4th-semester/pyq-bcc-208.md",
+    "4th-semester/sorted-pyqs/pyq-bcc-208.md": {
+      "path": "4th-semester/sorted-pyqs/pyq-bcc-208.md",
       "folder": "4th-semester",
-      "relInFolder": "pyq-bcc-208.md",
-      "title": "PYQ BCC 208",
+      "relInFolder": "sorted-pyqs/pyq-bcc-208.md",
+      "title": "PYQ \u2014 BCC 208 Entrepreneurship Development",
       "originalName": "PYQ BCC 208",
       "isHome": false
     },
     "pyq-bcc-208": {
-      "path": "4th-semester/pyq-bcc-208.md",
+      "path": "4th-semester/sorted-pyqs/pyq-bcc-208.md",
       "folder": "4th-semester",
-      "relInFolder": "pyq-bcc-208.md",
-      "title": "PYQ BCC 208",
+      "relInFolder": "sorted-pyqs/pyq-bcc-208.md",
+      "title": "PYQ \u2014 BCC 208 Entrepreneurship Development",
       "originalName": "PYQ BCC 208",
       "isHome": false
     },
-    "PYQ BCC 209": {
-      "path": "4th-semester/pyq-bcc-209.md",
+    "PYQ \u2014 BCC 208 Entrepreneurship Development": {
+      "path": "4th-semester/raw-pyqs/raw-bcc-208.md",
       "folder": "4th-semester",
-      "relInFolder": "pyq-bcc-209.md",
-      "title": "PYQ BCC 209",
+      "relInFolder": "raw-pyqs/raw-bcc-208.md",
+      "title": "PYQ \u2014 BCC 208 Entrepreneurship Development",
+      "originalName": "Raw BCC 208",
+      "isHome": false
+    },
+    "pyq \u2014 bcc 208 entrepreneurship development": {
+      "path": "4th-semester/raw-pyqs/raw-bcc-208.md",
+      "folder": "4th-semester",
+      "relInFolder": "raw-pyqs/raw-bcc-208.md",
+      "title": "PYQ \u2014 BCC 208 Entrepreneurship Development",
+      "originalName": "Raw BCC 208",
+      "isHome": false
+    },
+    "PYQ BCC 209": {
+      "path": "4th-semester/sorted-pyqs/pyq-bcc-209.md",
+      "folder": "4th-semester",
+      "relInFolder": "sorted-pyqs/pyq-bcc-209.md",
+      "title": "PYQ \u2014 BCC 209 Organisational Behaviour",
       "originalName": "PYQ BCC 209",
       "isHome": false
     },
     "pyq bcc 209": {
-      "path": "4th-semester/pyq-bcc-209.md",
+      "path": "4th-semester/sorted-pyqs/pyq-bcc-209.md",
       "folder": "4th-semester",
-      "relInFolder": "pyq-bcc-209.md",
-      "title": "PYQ BCC 209",
+      "relInFolder": "sorted-pyqs/pyq-bcc-209.md",
+      "title": "PYQ \u2014 BCC 209 Organisational Behaviour",
       "originalName": "PYQ BCC 209",
       "isHome": false
     },
-    "4th-semester/pyq-bcc-209.md": {
-      "path": "4th-semester/pyq-bcc-209.md",
+    "4th-semester/sorted-pyqs/pyq-bcc-209.md": {
+      "path": "4th-semester/sorted-pyqs/pyq-bcc-209.md",
       "folder": "4th-semester",
-      "relInFolder": "pyq-bcc-209.md",
-      "title": "PYQ BCC 209",
+      "relInFolder": "sorted-pyqs/pyq-bcc-209.md",
+      "title": "PYQ \u2014 BCC 209 Organisational Behaviour",
       "originalName": "PYQ BCC 209",
       "isHome": false
     },
     "pyq-bcc-209": {
-      "path": "4th-semester/pyq-bcc-209.md",
+      "path": "4th-semester/sorted-pyqs/pyq-bcc-209.md",
       "folder": "4th-semester",
-      "relInFolder": "pyq-bcc-209.md",
-      "title": "PYQ BCC 209",
+      "relInFolder": "sorted-pyqs/pyq-bcc-209.md",
+      "title": "PYQ \u2014 BCC 209 Organisational Behaviour",
       "originalName": "PYQ BCC 209",
       "isHome": false
     },
-    "PYQ BCC 210": {
-      "path": "4th-semester/pyq-bcc-210.md",
+    "PYQ \u2014 BCC 209 Organisational Behaviour": {
+      "path": "4th-semester/raw-pyqs/raw-bcc-209.md",
       "folder": "4th-semester",
-      "relInFolder": "pyq-bcc-210.md",
-      "title": "PYQ BCC 210",
+      "relInFolder": "raw-pyqs/raw-bcc-209.md",
+      "title": "PYQ \u2014 BCC 209 Organisational Behaviour",
+      "originalName": "Raw BCC 209",
+      "isHome": false
+    },
+    "pyq \u2014 bcc 209 organisational behaviour": {
+      "path": "4th-semester/raw-pyqs/raw-bcc-209.md",
+      "folder": "4th-semester",
+      "relInFolder": "raw-pyqs/raw-bcc-209.md",
+      "title": "PYQ \u2014 BCC 209 Organisational Behaviour",
+      "originalName": "Raw BCC 209",
+      "isHome": false
+    },
+    "PYQ BCC 210": {
+      "path": "4th-semester/sorted-pyqs/pyq-bcc-210.md",
+      "folder": "4th-semester",
+      "relInFolder": "sorted-pyqs/pyq-bcc-210.md",
+      "title": "PYQ \u2014 BCC 210 Bangladesh Studies and Economic Development",
       "originalName": "PYQ BCC 210",
       "isHome": false
     },
     "pyq bcc 210": {
-      "path": "4th-semester/pyq-bcc-210.md",
+      "path": "4th-semester/sorted-pyqs/pyq-bcc-210.md",
       "folder": "4th-semester",
-      "relInFolder": "pyq-bcc-210.md",
-      "title": "PYQ BCC 210",
+      "relInFolder": "sorted-pyqs/pyq-bcc-210.md",
+      "title": "PYQ \u2014 BCC 210 Bangladesh Studies and Economic Development",
       "originalName": "PYQ BCC 210",
       "isHome": false
     },
-    "4th-semester/pyq-bcc-210.md": {
-      "path": "4th-semester/pyq-bcc-210.md",
+    "4th-semester/sorted-pyqs/pyq-bcc-210.md": {
+      "path": "4th-semester/sorted-pyqs/pyq-bcc-210.md",
       "folder": "4th-semester",
-      "relInFolder": "pyq-bcc-210.md",
-      "title": "PYQ BCC 210",
+      "relInFolder": "sorted-pyqs/pyq-bcc-210.md",
+      "title": "PYQ \u2014 BCC 210 Bangladesh Studies and Economic Development",
       "originalName": "PYQ BCC 210",
       "isHome": false
     },
     "pyq-bcc-210": {
-      "path": "4th-semester/pyq-bcc-210.md",
+      "path": "4th-semester/sorted-pyqs/pyq-bcc-210.md",
       "folder": "4th-semester",
-      "relInFolder": "pyq-bcc-210.md",
-      "title": "PYQ BCC 210",
+      "relInFolder": "sorted-pyqs/pyq-bcc-210.md",
+      "title": "PYQ \u2014 BCC 210 Bangladesh Studies and Economic Development",
       "originalName": "PYQ BCC 210",
+      "isHome": false
+    },
+    "PYQ \u2014 BCC 210 Bangladesh Studies and Economic Development": {
+      "path": "4th-semester/raw-pyqs/raw-bcc-210.md",
+      "folder": "4th-semester",
+      "relInFolder": "raw-pyqs/raw-bcc-210.md",
+      "title": "PYQ \u2014 BCC 210 Bangladesh Studies and Economic Development",
+      "originalName": "Raw BCC 210",
+      "isHome": false
+    },
+    "pyq \u2014 bcc 210 bangladesh studies and economic development": {
+      "path": "4th-semester/raw-pyqs/raw-bcc-210.md",
+      "folder": "4th-semester",
+      "relInFolder": "raw-pyqs/raw-bcc-210.md",
+      "title": "PYQ \u2014 BCC 210 Bangladesh Studies and Economic Development",
+      "originalName": "Raw BCC 210",
       "isHome": false
     },
     "Syllabus 4th Semester": {
@@ -780,6 +945,166 @@
       "relInFolder": "others/syllabus-4th-semester.md",
       "title": "Syllabus 4th Semester",
       "originalName": "Syllabus 4th Semester",
+      "isHome": false
+    },
+    "Raw BCC 207": {
+      "path": "4th-semester/raw-pyqs/raw-bcc-207.md",
+      "folder": "4th-semester",
+      "relInFolder": "raw-pyqs/raw-bcc-207.md",
+      "title": "PYQ \u2014 BCC 207 Business Ethics",
+      "originalName": "Raw BCC 207",
+      "isHome": false
+    },
+    "raw bcc 207": {
+      "path": "4th-semester/raw-pyqs/raw-bcc-207.md",
+      "folder": "4th-semester",
+      "relInFolder": "raw-pyqs/raw-bcc-207.md",
+      "title": "PYQ \u2014 BCC 207 Business Ethics",
+      "originalName": "Raw BCC 207",
+      "isHome": false
+    },
+    "4th-semester/raw-pyqs/raw-bcc-207.md": {
+      "path": "4th-semester/raw-pyqs/raw-bcc-207.md",
+      "folder": "4th-semester",
+      "relInFolder": "raw-pyqs/raw-bcc-207.md",
+      "title": "PYQ \u2014 BCC 207 Business Ethics",
+      "originalName": "Raw BCC 207",
+      "isHome": false
+    },
+    "raw-bcc-207": {
+      "path": "4th-semester/raw-pyqs/raw-bcc-207.md",
+      "folder": "4th-semester",
+      "relInFolder": "raw-pyqs/raw-bcc-207.md",
+      "title": "PYQ \u2014 BCC 207 Business Ethics",
+      "originalName": "Raw BCC 207",
+      "isHome": false
+    },
+    "Raw BCC 206": {
+      "path": "4th-semester/raw-pyqs/raw-bcc-206.md",
+      "folder": "4th-semester",
+      "relInFolder": "raw-pyqs/raw-bcc-206.md",
+      "title": "PYQ \u2014 BCC 206 Insurance and Risk Management",
+      "originalName": "Raw BCC 206",
+      "isHome": false
+    },
+    "raw bcc 206": {
+      "path": "4th-semester/raw-pyqs/raw-bcc-206.md",
+      "folder": "4th-semester",
+      "relInFolder": "raw-pyqs/raw-bcc-206.md",
+      "title": "PYQ \u2014 BCC 206 Insurance and Risk Management",
+      "originalName": "Raw BCC 206",
+      "isHome": false
+    },
+    "4th-semester/raw-pyqs/raw-bcc-206.md": {
+      "path": "4th-semester/raw-pyqs/raw-bcc-206.md",
+      "folder": "4th-semester",
+      "relInFolder": "raw-pyqs/raw-bcc-206.md",
+      "title": "PYQ \u2014 BCC 206 Insurance and Risk Management",
+      "originalName": "Raw BCC 206",
+      "isHome": false
+    },
+    "raw-bcc-206": {
+      "path": "4th-semester/raw-pyqs/raw-bcc-206.md",
+      "folder": "4th-semester",
+      "relInFolder": "raw-pyqs/raw-bcc-206.md",
+      "title": "PYQ \u2014 BCC 206 Insurance and Risk Management",
+      "originalName": "Raw BCC 206",
+      "isHome": false
+    },
+    "Raw BCC 210": {
+      "path": "4th-semester/raw-pyqs/raw-bcc-210.md",
+      "folder": "4th-semester",
+      "relInFolder": "raw-pyqs/raw-bcc-210.md",
+      "title": "PYQ \u2014 BCC 210 Bangladesh Studies and Economic Development",
+      "originalName": "Raw BCC 210",
+      "isHome": false
+    },
+    "raw bcc 210": {
+      "path": "4th-semester/raw-pyqs/raw-bcc-210.md",
+      "folder": "4th-semester",
+      "relInFolder": "raw-pyqs/raw-bcc-210.md",
+      "title": "PYQ \u2014 BCC 210 Bangladesh Studies and Economic Development",
+      "originalName": "Raw BCC 210",
+      "isHome": false
+    },
+    "4th-semester/raw-pyqs/raw-bcc-210.md": {
+      "path": "4th-semester/raw-pyqs/raw-bcc-210.md",
+      "folder": "4th-semester",
+      "relInFolder": "raw-pyqs/raw-bcc-210.md",
+      "title": "PYQ \u2014 BCC 210 Bangladesh Studies and Economic Development",
+      "originalName": "Raw BCC 210",
+      "isHome": false
+    },
+    "raw-bcc-210": {
+      "path": "4th-semester/raw-pyqs/raw-bcc-210.md",
+      "folder": "4th-semester",
+      "relInFolder": "raw-pyqs/raw-bcc-210.md",
+      "title": "PYQ \u2014 BCC 210 Bangladesh Studies and Economic Development",
+      "originalName": "Raw BCC 210",
+      "isHome": false
+    },
+    "Raw BCC 209": {
+      "path": "4th-semester/raw-pyqs/raw-bcc-209.md",
+      "folder": "4th-semester",
+      "relInFolder": "raw-pyqs/raw-bcc-209.md",
+      "title": "PYQ \u2014 BCC 209 Organisational Behaviour",
+      "originalName": "Raw BCC 209",
+      "isHome": false
+    },
+    "raw bcc 209": {
+      "path": "4th-semester/raw-pyqs/raw-bcc-209.md",
+      "folder": "4th-semester",
+      "relInFolder": "raw-pyqs/raw-bcc-209.md",
+      "title": "PYQ \u2014 BCC 209 Organisational Behaviour",
+      "originalName": "Raw BCC 209",
+      "isHome": false
+    },
+    "4th-semester/raw-pyqs/raw-bcc-209.md": {
+      "path": "4th-semester/raw-pyqs/raw-bcc-209.md",
+      "folder": "4th-semester",
+      "relInFolder": "raw-pyqs/raw-bcc-209.md",
+      "title": "PYQ \u2014 BCC 209 Organisational Behaviour",
+      "originalName": "Raw BCC 209",
+      "isHome": false
+    },
+    "raw-bcc-209": {
+      "path": "4th-semester/raw-pyqs/raw-bcc-209.md",
+      "folder": "4th-semester",
+      "relInFolder": "raw-pyqs/raw-bcc-209.md",
+      "title": "PYQ \u2014 BCC 209 Organisational Behaviour",
+      "originalName": "Raw BCC 209",
+      "isHome": false
+    },
+    "Raw BCC 208": {
+      "path": "4th-semester/raw-pyqs/raw-bcc-208.md",
+      "folder": "4th-semester",
+      "relInFolder": "raw-pyqs/raw-bcc-208.md",
+      "title": "PYQ \u2014 BCC 208 Entrepreneurship Development",
+      "originalName": "Raw BCC 208",
+      "isHome": false
+    },
+    "raw bcc 208": {
+      "path": "4th-semester/raw-pyqs/raw-bcc-208.md",
+      "folder": "4th-semester",
+      "relInFolder": "raw-pyqs/raw-bcc-208.md",
+      "title": "PYQ \u2014 BCC 208 Entrepreneurship Development",
+      "originalName": "Raw BCC 208",
+      "isHome": false
+    },
+    "4th-semester/raw-pyqs/raw-bcc-208.md": {
+      "path": "4th-semester/raw-pyqs/raw-bcc-208.md",
+      "folder": "4th-semester",
+      "relInFolder": "raw-pyqs/raw-bcc-208.md",
+      "title": "PYQ \u2014 BCC 208 Entrepreneurship Development",
+      "originalName": "Raw BCC 208",
+      "isHome": false
+    },
+    "raw-bcc-208": {
+      "path": "4th-semester/raw-pyqs/raw-bcc-208.md",
+      "folder": "4th-semester",
+      "relInFolder": "raw-pyqs/raw-bcc-208.md",
+      "title": "PYQ \u2014 BCC 208 Entrepreneurship Development",
+      "originalName": "Raw BCC 208",
       "isHome": false
     }
   },
@@ -1678,7 +2003,32 @@
     "6th-semester/others": "Others",
     "6th-semester/others/syllabus-6th-semester.md": "Syllabus 6th Semester",
     "hub": "Hub",
-    "hub/overview-of-references.md": "BBA Study Hub \u2014 Syllabus, Maps & PYQs"
+    "hub/overview-of-references.md": "BBA Study Hub \u2014 Syllabus, Maps & PYQs",
+    "5th-semester/sorted-pyqs": "Sorted PYQs",
+    "5th-semester/sorted-pyqs/pyq-acc-305.md": "PYQ \u2014 ACC 305 Auditing and Assurance",
+    "5th-semester/sorted-pyqs/pyq-acc-303.md": "PYQ \u2014 ACC 303 Advanced Statistical Techniques",
+    "5th-semester/sorted-pyqs/pyq-acc-301.md": "PYQ \u2014 ACC 301 Intermediate Accounting",
+    "5th-semester/sorted-pyqs/pyq-acc-304.md": "PYQ \u2014 ACC 304 Cost Accounting-I",
+    "5th-semester/sorted-pyqs/pyq-acc-302.md": "PYQ \u2014 ACC 302 Financial Management",
+    "5th-semester/others/syllabus-mapping-5th.md": "Syllabus Mapping (5th)",
+    "5th-semester/raw-pyqs": "Raw PYQs",
+    "5th-semester/raw-pyqs/raw-acc-304.md": "PYQ \u2014 ACC 304 Cost Accounting-I",
+    "5th-semester/raw-pyqs/raw-acc-301.md": "PYQ \u2014 ACC 301 Intermediate Accounting",
+    "5th-semester/raw-pyqs/raw-acc-302.md": "PYQ \u2014 ACC 302 Financial Management",
+    "5th-semester/raw-pyqs/raw-acc-305.md": "PYQ \u2014 ACC 305 Auditing and Assurance",
+    "5th-semester/raw-pyqs/raw-acc-303.md": "PYQ \u2014 ACC 303 Advanced Statistical Techniques",
+    "4th-semester/sorted-pyqs": "Sorted PYQs",
+    "4th-semester/sorted-pyqs/pyq-bcc-207.md": "PYQ \u2014 BCC 207 Business Ethics",
+    "4th-semester/sorted-pyqs/pyq-bcc-206.md": "PYQ \u2014 BCC 206 Insurance and Risk Management",
+    "4th-semester/sorted-pyqs/pyq-bcc-208.md": "PYQ \u2014 BCC 208 Entrepreneurship Development",
+    "4th-semester/sorted-pyqs/pyq-bcc-209.md": "PYQ \u2014 BCC 209 Organisational Behaviour",
+    "4th-semester/sorted-pyqs/pyq-bcc-210.md": "PYQ \u2014 BCC 210 Bangladesh Studies and Economic Development",
+    "4th-semester/raw-pyqs": "Raw PYQs",
+    "4th-semester/raw-pyqs/raw-bcc-207.md": "PYQ \u2014 BCC 207 Business Ethics",
+    "4th-semester/raw-pyqs/raw-bcc-206.md": "PYQ \u2014 BCC 206 Insurance and Risk Management",
+    "4th-semester/raw-pyqs/raw-bcc-210.md": "PYQ \u2014 BCC 210 Bangladesh Studies and Economic Development",
+    "4th-semester/raw-pyqs/raw-bcc-209.md": "PYQ \u2014 BCC 209 Organisational Behaviour",
+    "4th-semester/raw-pyqs/raw-bcc-208.md": "PYQ \u2014 BCC 208 Entrepreneurship Development"
   },
   "lockedSections": {}
 }

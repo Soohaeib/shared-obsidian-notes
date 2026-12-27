@@ -1,8 +1,8 @@
 ---
 publish: true
+title: PYQ — ACC 301 Intermediate Accounting
+tags: [bba, 5th-semester, acc-301, raw-pyq]
 ---
-
-# Intermediate Accounting
 
 **Institution:** University of Chittagong | **Department:** Department of Accounting
 
@@ -56,14 +56,14 @@ publish: true
 | April 8 | 800                   | @ 6.40        | April 11 | 600   | @ 11.00        |
 | April 13 | 1,200                | @ 6.50        | April 23 | 1,200 | @ 11.00        |
 | April 21 | 700                  | @ 6.60        | April 27 | 900   | @ 12.00        |
-| April 29 | 500                  | @ 6.79        |
+| April 29 | 500                  | @ 6.79        | | | |
 | |**Total 5,300**               |               | |  **Total 4,500**              |  |
 
 **Required:**
 
-- i. Assuming that periodic inventory records are kept, compute the inventory at April 30 using (1) FIFO and (2) average-cost.
-- ii. Assuming that perpetual inventory records are kept in both units and dollars, determine the inventory at April 30 using (1) FIFO and (2) average-cost.
-- iii. In an inflationary period, which inventory method—FIFO or average-cost—will show the highest net income?
+- (i) Assuming that periodic inventory records are kept, compute the inventory at April 30 using (1) FIFO and (2) average-cost.
+- (i) i. Assuming that perpetual inventory records are kept in both units and dollars, determine the inventory at April 30 using (1) FIFO and (2) average-cost.
+- (i) ii. In an inflationary period, which inventory method—FIFO or average-cost—will show the highest net income?
 - (c)
 
     Malone Company determined its ending inventory at cost and at LCNRV at December 31, 2019, December 31, 2020, and December 31, 2021, as shown below.
@@ -76,8 +76,8 @@ publish: true
 
 **Required:**
 
-- i. Prepare the journal entries required at December 31, 2020, and at December 31, 2021, assuming that a perpetual inventory system and the cost-of-goods-sold method of adjusting to LCNRV is used.
-- ii. Prepare the journal entries required at December 31, 2020, and at December 31, 2021, assuming that a perpetual inventory is recorded at cost and reduced to LCNRV using the loss method. **[04]**
+- (i) Prepare the journal entries required at December 31, 2020, and at December 31, 2021, assuming that a perpetual inventory system and the cost-of-goods-sold method of adjusting to LCNRV is used.
+- (i) i. Prepare the journal entries required at December 31, 2020, and at December 31, 2021, assuming that a perpetual inventory is recorded at cost and reduced to LCNRV using the loss method. **[04]**
 
 ### Question 3
 
@@ -115,8 +115,8 @@ As per IAS-16, what is the cost of the asset and what are the annual charges in 
 
 **Required:**
 
-- i. Assuming that the exchange of Assets A and B has commercial substance, record the exchange for both Hyde Ltd. and Wiggins Ltd.
-- ii. Assuming that the exchange of Assets A and B lacks commercial substance, record the exchange for both Hyde Ltd. and Wiggins Ltd. **[05]**
+- (i) Assuming that the exchange of Assets A and B has commercial substance, record the exchange for both Hyde Ltd. and Wiggins Ltd.
+- (i) i. Assuming that the exchange of Assets A and B lacks commercial substance, record the exchange for both Hyde Ltd. and Wiggins Ltd. **[05]**
 - (c)
 
 > The management of Sprague Inc. was discussing whether certain equipment should be written off as a charge to current operations because of obsolescence. This equipment has a cost of $900,000 with depreciation to date of $400,000 as of December 31, 2019. On December 31, 2019, management projected the present value of future net cash flows from this equipment to be $300,000 and its fair value less cost of disposal to be $280,000. The company intends to use this equipment in the future. The remaining useful life of the equipment is 4 years.
@@ -161,10 +161,10 @@ On January 20, 2020, Wenger, Inc. sold investment A for $15,300. The sale procee
 
 **Required:**
 
-- i. Prepare the adjusting entry at December 31, 2019, to report the portfolio at fair value.
-- ii. Show the statement of financial position presentation of the investment related accounts at December 31, 2019. (Ignore notes presentation.)
-- iii. Prepare the journal entry(ies) for the 2020 sale of investment A.
-- iv. Repeat requirement (i), assuming the portfolio of investments is non-trading. **[07]**
+- (i) Prepare the adjusting entry at December 31, 2019, to report the portfolio at fair value.
+- (i) i. Show the statement of financial position presentation of the investment related accounts at December 31, 2019. (Ignore notes presentation.)
+- (i) ii. Prepare the journal entry(ies) for the 2020 sale of investment A.
+- (i) v. Repeat requirement (i), assuming the portfolio of investments is non-trading. **[07]**
 
 ### Question 5
 
@@ -188,9 +188,9 @@ On January 20, 2020, Wenger, Inc. sold investment A for $15,300. The sale procee
 
 **Required:**
 
-- i. Prepare journal entries for the selected transactions above.
-- ii. Prepare adjusting entries at December 31.
-- iii. Compute the total net liability to be reported on the December 31 statement of financial position for: (I) The interest-bearing note; (II) The zero-interest-bearing note. **[06]**
+- (i) Prepare journal entries for the selected transactions above.
+- (i) i. Prepare adjusting entries at December 31.
+- (i) ii. Compute the total net liability to be reported on the December 31 statement of financial position for: (I) The interest-bearing note; (II) The zero-interest-bearing note. **[06]**
 - (d)
 
     Chen Company has been operating for several years, and on December 31, 2015, presented the following statement of financial position (amounts in thousands).
@@ -304,8 +304,8 @@ During 2020, Elizabeth took part in the following transactions concerning equity
 
 **Required:**
 
-- i. Prepare journal entries to record the transactions described above.
-- ii. Prepare the December 31, 2020, equity section of the statement of financial position. Assume 2020 net income was $330,000. **[09]**
+- (i) Prepare journal entries to record the transactions described above.
+- (i) i. Prepare the December 31, 2020, equity section of the statement of financial position. Assume 2020 net income was $330,000. **[09]**
 - (b)
 
     Presented below is information related to Tao Ltd. for the year 2019 (amounts in thousands).
@@ -321,8 +321,8 @@ During 2020, Elizabeth took part in the following transactions concerning equity
 
 **Required:**
 
-- i. Prepare an income statement for 2019. Assume that 60,000 ordinary shares are outstanding.
-- ii. Prepare a retained earnings statement for 2019. **[06]**
+- (i) Prepare an income statement for 2019. Assume that 60,000 ordinary shares are outstanding.
+- (i) i. Prepare a retained earnings statement for 2019. **[06]**
 
 ## 2024 Final Examination
 
@@ -474,13 +474,13 @@ You are given the following information of Bexi Fabrics Company Ltd.
 **Additional Information:**
 
 - (i) Ending inventory Tk. 73,000 and supplies Tk. 2,500.
-- (ii) Machine worth Tk. 6,000 that purchased on 1st October, 2024 has been included in purchase.
-- (iii) Accrued rent expenses are Tk. 4,000 and sales salaries expenses for 2 months.
-- (iv) Goods returned to supplies Tk. 2,000 but not recorded at the end of the period.
+- (i) i) Machine worth Tk. 6,000 that purchased on 1st October, 2024 has been included in purchase.
+- (i) ii) Accrued rent expenses are Tk. 4,000 and sales salaries expenses for 2 months.
+- (i) v) Goods returned to supplies Tk. 2,000 but not recorded at the end of the period.
 - (v) Estimated dep. On premises 10% and on machinery 5%.
-- (vi) Interest incurred on notes payable Tk. 2,500 but not cleared.
-- (vii) Tk. 4,000 of accounts receivable is uncollectible, Allowances for doubtful account to be increased by 5%.
-- (viii) Bank dishonored a check of Tk. 4,000.
+- (v) i) Interest incurred on notes payable Tk. 2,500 but not cleared.
+- (v) ii) Tk. 4,000 of accounts receivable is uncollectible, Allowances for doubtful account to be increased by 5%.
+- (v) iii) Bank dishonored a check of Tk. 4,000.
 
 **Prepare:** Multiple-step Income Statement, Retained Earnings Statement and classified Balance Sheet. **[15]**
 
@@ -536,11 +536,11 @@ You are given the following information of Bexi Fabrics Company Ltd.
 **Additional Information:**
 
 - (i) Operating expenses include depreciation expense of Tk. 33,000 and charges from prepaid expenses Tk. 2,000.
-- (ii) Cash dividends of Tk. 55,000 were declared and paid in 2021.
-- (iii) Equipment with a cost of Tk. 166,000 was purchased for cash. Equipment with a cost of Tk. 41,000 and a book value of Tk. 36,000 was sold for Tk. 34,000.
-- (iv) Bonds of Tk. 10,000 were redeemed at their book value for cash; bonds of Tk. 30,000 were converted into common stock.
+- (i) i) Cash dividends of Tk. 55,000 were declared and paid in 2021.
+- (i) ii) Equipment with a cost of Tk. 166,000 was purchased for cash. Equipment with a cost of Tk. 41,000 and a book value of Tk. 36,000 was sold for Tk. 34,000.
+- (i) v) Bonds of Tk. 10,000 were redeemed at their book value for cash; bonds of Tk. 30,000 were converted into common stock.
 - (v) Common stock (Tk. 1 par) of Tk. 130,000 was issued for cash.
-- (vi) Accounts payable pertain to merchandise suppliers. **[10]**
+- (v) i) Accounts payable pertain to merchandise suppliers. **[10]**
 
 ---
 
@@ -638,11 +638,11 @@ Prepare the necessary journal entries assuming the following:
 
 **Instructions:**
 
-- i. Compute the inventory at September 30 on each of the following bases. Assume that perpetual inventory records are kept in units only. (Carry unit costs to the nearest cent.)
+- (i) Compute the inventory at September 30 on each of the following bases. Assume that perpetual inventory records are kept in units only. (Carry unit costs to the nearest cent.)
 - (a) First-in, first-out (FIFO).
 - (b) Average-cost.
 - (c) Last-in, first-out (LIFO).
-- ii. If the perpetual inventory record is kept in dollars, and costs are computed at the time of each withdrawal, what amount would be shown as ending inventory in 1 and 2 above? (Carry average unit costs to four decimal places.) **[12]**
+- (i) i. If the perpetual inventory record is kept in dollars, and costs are computed at the time of each withdrawal, what amount would be shown as ending inventory in 1 and 2 above? (Carry average unit costs to four decimal places.) **[12]**
 - (b)
 
     **Data:**
@@ -657,8 +657,8 @@ Prepare the necessary journal entries assuming the following:
 
 **Instructions:**
 
-- i. Prepare the journal entries required at December 31, 2020, and at December 31, 2021, assuming that a perpetual inventory system and the cost-of-goods-sold method of adjusting to LCNRV is used.
-- ii. Prepare the journal entries required at December 31, 2020, and at December 31, 2021, assuming that a perpetual inventory is recorded at cost and reduced to LCNRV using the loss method. **[03]**
+- (i) Prepare the journal entries required at December 31, 2020, and at December 31, 2021, assuming that a perpetual inventory system and the cost-of-goods-sold method of adjusting to LCNRV is used.
+- (i) i. Prepare the journal entries required at December 31, 2020, and at December 31, 2021, assuming that a perpetual inventory is recorded at cost and reduced to LCNRV using the loss method. **[03]**
 
 ### Question 3
 
@@ -739,8 +739,8 @@ During 2020, Elizabeth took part in the following transactions concerning equity
 
 **Instructions:**
 
-- i. Prepare journal entries to record the transactions described above.
-- ii. Prepare the December 31, 2020, equity section of the statement of financial position. Assume 2020 net income was $330,000. **[10]**
+- (i) Prepare journal entries to record the transactions described above.
+- (i) i. Prepare the December 31, 2020, equity section of the statement of financial position. Assume 2020 net income was $330,000. **[10]**
 
 ### Question 6
 
@@ -825,4 +825,5 @@ Andrews AG, a greeting card company, had the following statements prepared as of
 |&nbsp;&nbsp;Less: Interest expense|11,400|
 
 > [!warning] OCR NOTE
+>
 > Source image cuts off here. Requirements/Instructions for this question are missing from the physical scan.

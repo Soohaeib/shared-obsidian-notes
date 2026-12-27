@@ -1,26 +1,26 @@
 ---
 publish: true
+title: PYQ — BCC 208 Entrepreneurship Development
+tags: [bba, 4th-semester, bcc-208, pyq]
 ---
-
-# Entrepreneurship Development (BCC 208)
 
 ## Chapter 1: Introduction to Entrepreneurship
 
 ### 2024 Examination - Question 1
 
-- **(a)** Define entrepreneur, corporate entrepreneurship, and entrepreneurship. **\[03]**
+- (a) Define entrepreneur, corporate entrepreneurship, and entrepreneurship. **[03]**
 
-- **(b)** Discuss the qualities of a successful entrepreneur. **\[04]**
+- (b) Discuss the qualities of a successful entrepreneur. **[04]**
 
-- **(c)** Explain the steps of the entrepreneurial process. **\[08]**
+- (c) Explain the steps of the entrepreneurial process. **[08]**
 
 ### 2023 Examination - Question 1
 
-- **(a)** Define Entrepreneurship. "Entrepreneurs Are Born, Not Made"—is it a myth or reality? Explain. **\[04]**
+- (a) Define Entrepreneurship. "Entrepreneurs Are Born, Not Made"—is it a myth or reality? Explain. **[04]**
 
-- **(b)** Briefly explain the steps of the entrepreneurial process. **\[05]**
+- (b) Briefly explain the steps of the entrepreneurial process. **[05]**
 
-- **(c)** Case Analysis:
+- (c) Case Analysis:
 
   > \[!example] Case Study: Arif Hossain (Sylhet, Bangladesh)
   >
@@ -32,21 +32,21 @@ publish: true
 
   **Required:**
 
-  - **i.** Explain why educated people like Arif Hossain choose to start their businesses.
-  - **ii.** How did Green Harvest affect farms and the farming business?
-  - **iii.** What entrepreneurial traits did Arif exhibit?
+    - **i.** Explain why educated people like Arif Hossain choose to start their businesses.
+    - **ii.** How did Green Harvest affect farms and the farming business?
+    - **iii.** What entrepreneurial traits did Arif exhibit?
 
 ### 2022 Examination - Question 1
 
-- **(a)** Define Entrepreneur and Entrepreneurship. "All you need is money to be an entrepreneur." Is it a myth or reality? Explain. **\[05]**
+- (a) Define Entrepreneur and Entrepreneurship. "All you need is money to be an entrepreneur." Is it a myth or reality? Explain. **[05]**
 
-- **(b)** Do you agree with the notion that entrepreneurs are born and not made? Explain your answer. **\[04]**
+- (b) Do you agree with the notion that entrepreneurs are born and not made? Explain your answer. **[04]**
 
-- **(c)** Briefly explain the skills and abilities required to execute a business idea effectively. **\[06]**
+- (c) Briefly explain the skills and abilities required to execute a business idea effectively. **[06]**
 
 ### 2022 Examination - Question 2
 
-- **(a)** Case Analysis:
+- (a) Case Analysis:
 
   > \[!example] Case Study: Rajesh & GreenFields
   >
@@ -56,9 +56,9 @@ publish: true
 
   **Required:**
 
-  - **i.** What are the different entrepreneurial schools of thought? **\[04]**
-  - **ii.** Explain Rajesh's entrepreneurial journey using the macro views of entrepreneurial schools of thought. **\[04]**
-- **(b)** Complete the following table:
+    - **i.** What are the different entrepreneurial schools of thought? **[04]**
+    - **ii.** Explain Rajesh's entrepreneurial journey using the macro views of entrepreneurial schools of thought. **[04]**
+- (b) Complete the following table:
 
   |**Generation**|**Born between or after**|
   |---|---|
@@ -70,11 +70,11 @@ publish: true
 
   What are the generational differences in entrepreneurial activity? Which generation group are you in? Do you think your generation has a better opportunity to become entrepreneurs than the generations of the pre-internet world?
 
-- **(c)** What are the components of a university-based entrepreneurship ecosystem? Are you studying in an entrepreneurial university? Explain your answer. **\[03]**
+- (c) What are the components of a university-based entrepreneurship ecosystem? Are you studying in an entrepreneurial university? Explain your answer. **[03]**
 
 ### 2022 Examination - Question 3
 
-- **(a)** Case Analysis:
+- (a) Case Analysis:
 
   > \[!example] Case Study: Sarah's Renewable Energy Startup
   >
@@ -84,9 +84,9 @@ publish: true
 
   **Required:**
 
-  - **i.** What are the key psychological characteristics and traits exhibited by Sarah that contribute to her entrepreneurial success? **\[2.5]**
-  - **ii.** How can entrepreneurs cultivate and strengthen their psychological characteristics for entrepreneurial success? **\[2.5]**
-- **(b)** Case Analysis:
+    - **i.** What are the key psychological characteristics and traits exhibited by Sarah that contribute to her entrepreneurial success? **\[2.5]**
+    - **ii.** How can entrepreneurs cultivate and strengthen their psychological characteristics for entrepreneurial success? **\[2.5]**
+- (b) Case Analysis:
 
   > \[!example] Case Study: Innovation at Google
   >
@@ -96,17 +96,17 @@ publish: true
 
   **Required:**
 
-  - **i.** From the above case, discuss the characteristics of firms with higher entrepreneurial intensity. **\[2.5]**
-  - **ii.** How does Google differ from a conservative firm? **\[2.5]**
-- **(c)** What are the four specific areas of risk that entrepreneurs face? How can an entrepreneur deal with stress? **\[05]**
+    - **i.** From the above case, discuss the characteristics of firms with higher entrepreneurial intensity. **\[2.5]**
+    - **ii.** How does Google differ from a conservative firm? **\[2.5]**
+- (c) What are the four specific areas of risk that entrepreneurs face? How can an entrepreneur deal with stress? **[05]**
 
 ### 2021 Examination - Question 1
 
-- **(a)** Define the term: 'corporate entrepreneurship'. Name some organizations with high entrepreneurial intensity. **\[3]**
+- (a) Define the term: 'corporate entrepreneurship'. Name some organizations with high entrepreneurial intensity. **[03]**
 
-- **(b)** Do entrepreneurs suffer more from mental disorders than other people? Answer the question considering the dark side of entrepreneurship. **\[4]**
+- (b) Do entrepreneurs suffer more from mental disorders than other people? Answer the question considering the dark side of entrepreneurship. **[04]**
 
-- **(c)** Case Analysis:
+- (c) Case Analysis:
 
   > \[!example] Case Study: Islam's Generational Shift
   >
@@ -114,115 +114,115 @@ publish: true
   >
   > Islam is a classical entrepreneur, but how should he teach his children? Does he encourage them to follow his lead and create financial success as entrepreneurs? The chances are he won't. Fewer than one in five do. Instead, Islam wants his children to have a 'better' life. He encourages them to spend many years at university. He wants his children to become physicians, lawyers, accountants, executives and so on. But in encouraging them so, Islam essentially discourages his children from becoming entrepreneurs. He unknowingly has them postpone their entry into the labor market until they have finished the finest education. And, of course, he encourages them to reject his lifestyle of thrift and the self-imposed environment of scarcity and instead to be consumers of material goods.
   >
-  > Islam defines 'better' as having better 'stuff': finer homes, new cars, quality clothing and costly foods. What he doesn't include are the elements that were the foundation stones of his own success: hard work, risk taking and perseverance. Islam does not realize that being well educated but having a materialistic mentality has certain economic drawbacks. What Islam's well-educated children often learn by the time they are adults is to be the grand consumers of material goods. And at the same time, they are also underperformers as entrepreneurs. They are the opposite of their father; the blue-collar, successful business owner. They are part of the high-consuming, self-employment-postponing generation, and what's worse they still live at home enjoying the old man's wealth! **\[8]**
+  > Islam defines 'better' as having better 'stuff': finer homes, new cars, quality clothing and costly foods. What he doesn't include are the elements that were the foundation stones of his own success: hard work, risk taking and perseverance. Islam does not realize that being well educated but having a materialistic mentality has certain economic drawbacks. What Islam's well-educated children often learn by the time they are adults is to be the grand consumers of material goods. And at the same time, they are also underperformers as entrepreneurs. They are the opposite of their father; the blue-collar, successful business owner. They are part of the high-consuming, self-employment-postponing generation, and what's worse they still live at home enjoying the old man's wealth! **[08]**
 
   **Required:**
 
-  - **i.** In your own experience, what are the social and cultural reasons that Islam's children are underachievers?
-  - **ii.** Do you know people who are like Islam's children? Are you like them?
-  - **iii.** What would you recommend 'to kick some sense' into their heads?
+    - **i.** In your own experience, what are the social and cultural reasons that Islam's children are underachievers?
+    - **ii.** Do you know people who are like Islam's children? Are you like them?
+    - **iii.** What would you recommend 'to kick some sense' into their heads?
 
 ### 2021 Examination - Question 2
 
-- **(b)** How does cultural diversity affect entrepreneurship development? Explain your answer from a theoretical background. **\[4]**
+- (b) How does cultural diversity affect entrepreneurship development? Explain your answer from a theoretical background. **[04]**
 
-- **(d)** What are the basic principles of the entrepreneurship cycle? **\[3]**
+- (d) What are the basic principles of the entrepreneurship cycle? **[03]**
 
 ### 2020 Examination - Question 1
 
-- **(a)** Define entrepreneur and entrepreneurship. **\[3]**
+- (a) Define entrepreneur and entrepreneurship. **[03]**
 
-- **(b)** Explain the major tasks of an entrepreneur. **\[5]**
+- (b) Explain the major tasks of an entrepreneur. **[05]**
 
-- **(c)** What are the essential characteristics of an entrepreneur? Explain in brief. **\[4]**
+- (c) What are the essential characteristics of an entrepreneur? Explain in brief. **[04]**
 
-- **(d)** Differentiate between an entrepreneur and an intrapreneur. **\[3]**
+- (d) Differentiate between an entrepreneur and an intrapreneur. **[03]**
 
 ### 2019 Examination - Question 1
 
-- **(a)** Give two definitions each of 'entrepreneur' and 'entrepreneurship'. **\[2]**
+- (a) Give two definitions each of 'entrepreneur' and 'entrepreneurship'. **[02]**
 
-- **(b)** Discuss the qualities of a successful entrepreneur. **\[5]**
+- (b) Discuss the qualities of a successful entrepreneur. **[05]**
 
 ### 2019 Examination - Question 2
 
-- **(a)** What do you mean by entrepreneurial stress? What are the causes of entrepreneurial stress? How would you deal with this stress? **\[10]**
+- (a) What do you mean by entrepreneurial stress? What are the causes of entrepreneurial stress? How would you deal with this stress? **[10]**
 
-- **(b)** State the needs and objectives of entrepreneurship development programs. **\[5]**
+- (b) State the needs and objectives of entrepreneurship development programs. **[05]**
 
 ### 2019 Examination - Question 3
 
-- **(a)** Name the Psychological theories of entrepreneurship development. Discuss the 'Achievement Motivation Theory' of ED. **\[6]**
+- (a) Name the Psychological theories of entrepreneurship development. Discuss the 'Achievement Motivation Theory' of ED. **[06]**
 
-- **(b)** What do you mean by locus of control? State the 'locus of control theory' of ED. **\[6]**
+- (b) What do you mean by locus of control? State the 'locus of control theory' of ED. **[06]**
 
-- **(c)** Briefly discuss the 'Social Cohesion Theory' of ED. **\[3]**
+- (c) Briefly discuss the 'Social Cohesion Theory' of ED. **[03]**
 
 ### 2019 Examination - Question 6
 
-- **(a)** What is the entrepreneurship development cycle? Briefly discuss the activities included in the ED cycle. **\[11]**
+- (a) What is the entrepreneurship development cycle? Briefly discuss the activities included in the ED cycle. **[11]**
 
 ## Chapter 2: Recognizing Opportunities and Generating Ideas
 
 ### 2024 Examination - Question 2
 
-- **(a)** Briefly explain the difference between opportunity and ideas. **\[02]**
+- (a) Briefly explain the difference between opportunity and ideas. **[02]**
 
-- **(b)** Identify and describe techniques entrepreneurs use to generate ideas. **\[05]**
+- (b) Identify and describe techniques entrepreneurs use to generate ideas. **[05]**
 
 ### 2023 Examination - Question 2
 
-- **(a)** Briefly explain the difference between opportunity and idea. **\[02]**
+- (a) Briefly explain the difference between opportunity and idea. **[02]**
 
-- **(b)** Identify and describe techniques entrepreneurs use to generate ideas. **\[05]**
+- (b) Identify and describe techniques entrepreneurs use to generate ideas. **[05]**
 
 ### 2021 Examination - Question 4
 
-- **(a)** Identify the challenges in new product development. **\[4]**
+- (a) Identify the challenges in new product development. **[04]**
 
 ### 2020 Examination - Question 2
 
-- **(a)** What is the difference between an opportunity and an idea? **\[3]**
+- (a) What is the difference between an opportunity and an idea? **[03]**
 
-- **(b)** Describe the three general approaches entrepreneurs use to identify opportunities. **\[6]**
+- (b) Describe the three general approaches entrepreneurs use to identify opportunities. **[06]**
 
-- **(c)** Explain how to use the techniques to generate new business ideas. **\[6]**
+- (c) Explain how to use the techniques to generate new business ideas. **[06]**
 
 ## Chapter 3: Feasibility Analysis
 
 ### 2024 Examination - Question 3
 
-- **(a)** Explain the role of feasibility analysis in developing successful business ideas. **\[02]**
+- (a) Explain the role of feasibility analysis in developing successful business ideas. **[02]**
 
-- **(b)** Mention the four main components of a properly conducted feasibility analysis. **\[02]**
+- (b) Mention the four main components of a properly conducted feasibility analysis. **[02]**
 
-- **(c)** Point out some methods used for an effective product/service feasibility analysis. **\[03]**
+- (c) Point out some methods used for an effective product/service feasibility analysis. **[03]**
 
-- **(d)** You have just come up with an idea for a smart reusable water bottle that tracks hydration. How would you creatively test product desirability without spending much money? **\[02]**
+- (d) You have just come up with an idea for a smart reusable water bottle that tracks hydration. How would you creatively test product desirability without spending much money? **[02]**
 
-- **(e)** Case Analysis:
+- (e) Case Analysis:
 
   > \[!example] Case Study: Tariq's Solar Cold Storage
   >
   > Tariq, a young entrepreneur from Rangpur, noticed that farmers in his area lose a large portion of their vegetable harvest due to lack of proper storage facilities. Most rely on selling produce immediately after harvest, often at low prices. Inspired by renewable energy solutions, Tariq proposes building solar-powered cold storage units that allow farmers to preserve vegetables longer and sell when prices are higher.
   >
-  > He prepares a feasibility analysis. In the product/service test, farmers show interest but worry about rental costs. For the market feasibility, he finds many small farmers but limited awareness of solar technology. Organizational feasibility looks promising since an NGO is willing to provide technical support. Financial feasibility remains challenging because the upfront investment is high, though microfinance institutions show partial interest. Tariq wonders: Should he launch this idea now, or refine it further before scaling? **\[06]**
+  > He prepares a feasibility analysis. In the product/service test, farmers show interest but worry about rental costs. For the market feasibility, he finds many small farmers but limited awareness of solar technology. Organizational feasibility looks promising since an NGO is willing to provide technical support. Financial feasibility remains challenging because the upfront investment is high, though microfinance institutions show partial interest. Tariq wonders: Should he launch this idea now, or refine it further before scaling? **[06]**
 
   **Required:**
 
-  - **i.** Which part of Tariq's feasibility analysis seems most critical to decide before launching? Why?
-  - **ii.** How could Tariq use low-cost experiments to test farmers' willingness to pay?
-  - **iii.** What "fatal flaw" could still threaten this business, even if everything looks feasible?
+    - **i.** Which part of Tariq's feasibility analysis seems most critical to decide before launching? Why?
+    - **ii.** How could Tariq use low-cost experiments to test farmers' willingness to pay?
+    - **iii.** What "fatal flaw" could still threaten this business, even if everything looks feasible?
 
 ### 2023 Examination - Question 3
 
-- **(a)** Define feasibility analysis and explain its importance briefly. **\[04]**
+- (a) Define feasibility analysis and explain its importance briefly. **[04]**
 
-- **(b)** Imagine, after graduation, you want to start a restaurant at your university campus. What factors should you consider in conducting a market feasibility analysis for your business? How can you assess the financial feasibility? **\[06]**
+- (b) Imagine, after graduation, you want to start a restaurant at your university campus. What factors should you consider in conducting a market feasibility analysis for your business? How can you assess the financial feasibility? **[06]**
 
 ### 2022 Examination - Question 4
 
-- **(a)** Gym Venture Scenario:
+- (a) Gym Venture Scenario:
 
   > \[!info] Scenario: Female-Only Gym Venture
   >
@@ -230,94 +230,94 @@ publish: true
 
   **Required:**
 
-  - **i.** Prepare a concept statement for 'Female only Gym'. **\[06]**
-  - **ii.** Briefly explain how you will conduct organizational and financial feasibility analysis for your new venture. **\[04]**
+    - **i.** Prepare a concept statement for 'Female only Gym'. **[06]**
+    - **ii.** Briefly explain how you will conduct organizational and financial feasibility analysis for your new venture. **[04]**
 
 ### 2021 Examination - Question 4
 
-- **(b)** Discuss the steps in conducting marketing research. **\[6]**
+- (b) Discuss the steps in conducting marketing research. **[06]**
 
 ### 2021 Examination - Question 5
 
-- **(a)** You are planning to open a restaurant near the CU Railway Station targeting the students of CU. Your target customer will be those students who either earn a good amount (more than Tk. 20,000) or received the same from their parents. Prepare a concept statement for the restaurant. Briefly write how you would use the concept statement to conduct a buying intention survey. **\[6]**
+- (a) You are planning to open a restaurant near the CU Railway Station targeting the students of CU. Your target customer will be those students who either earn a good amount (more than Tk. 20,000) or received the same from their parents. Prepare a concept statement for the restaurant. Briefly write how you would use the concept statement to conduct a buying intention survey. **[06]**
 
 ### 2020 Examination - Question 3
 
-- **(a)** What is feasibility analysis? **\[3]**
+- (a) What is feasibility analysis? **[03]**
 
-- **(b)** When to conduct a feasibility analysis? **\[3]**
+- (b) When to conduct a feasibility analysis? **[03]**
 
-- **(c)** Discuss different forms of feasibility analysis. **\[9]**
+- (c) Discuss different forms of feasibility analysis. **[09]**
 
 ## Chapter 4: Writing a Business Plan
 
 ### 2024 Examination - Question 2 (Continued)
 
-- **(c)** Define business plan. Explain the two primary reasons for writing a business plan. **\[03]**
+- (c) Define business plan. Explain the two primary reasons for writing a business plan. **[03]**
 
-- **(d)** Suppose one of your friends wants to start a business. Give him a guideline for writing a business plan. **\[05]**
+- (d) Suppose one of your friends wants to start a business. Give him a guideline for writing a business plan. **[05]**
 
 ### 2024 Examination - Question 4
 
-- **(b)** Mention 2 reasons for writing a business plan. Who reads the plan and what are they looking for when doing so? **\[03]**
+- (b) Mention 2 reasons for writing a business plan. Who reads the plan and what are they looking for when doing so? **[03]**
 
-- **(c)** Briefly point out the main contents of a business plan. **\[04]**
+- (c) Briefly point out the main contents of a business plan. **[04]**
 
-- **(d)** Case Analysis:
+- (d) Case Analysis:
 
   > \[!example] Case Study: EcoPack Bangladesh
   >
   > Rafiq, a young entrepreneur from Dhaka, noticed the growing problem of plastic waste in urban areas. He decided to launch EcoPack Bangladesh, a startup producing biodegradable packaging materials for local restaurants and e-commerce businesses. After conducting preliminary market research, Rafiq identified that many small businesses were willing to pay slightly more for eco-friendly packaging if it helped them appeal to environmentally conscious customers.
   >
-  > Rafiq drafted a business plan outlining his mission, target market, and value proposition. He included a marketing strategy focusing on social media campaigns and partnerships with eco-conscious brands. Operationally, he planned to source raw materials from a supplier and establish a small production facility near Dhaka. The financial section projected initial investment requirements of BDT 15 lacs, break-even within 18 months, and a net profit margin of 12% by year two. To secure funding Rafiq prepared an executive summary highlighting both environmental impact and potential financial returns. However, potential challenges included competition from imported packaging products, fluctuating raw material costs, and convincing traditional businesses to switch from plastic. **\[06]**
+  > Rafiq drafted a business plan outlining his mission, target market, and value proposition. He included a marketing strategy focusing on social media campaigns and partnerships with eco-conscious brands. Operationally, he planned to source raw materials from a supplier and establish a small production facility near Dhaka. The financial section projected initial investment requirements of BDT 15 lacs, break-even within 18 months, and a net profit margin of 12% by year two. To secure funding Rafiq prepared an executive summary highlighting both environmental impact and potential financial returns. However, potential challenges included competition from imported packaging products, fluctuating raw material costs, and convincing traditional businesses to switch from plastic. **[06]**
 
   **Required:**
 
-  - **i.** Identify the key components of Rafiq's business plan.
-  - **ii.** How does Ecopack's value proposition address a market need in Bangladesh?
-  - **iii.** How can a strong business plan help Rafiq secure funding from investors?
+    - **i.** Identify the key components of Rafiq's business plan.
+    - **ii.** How does Ecopack's value proposition address a market need in Bangladesh?
+    - **iii.** How can a strong business plan help Rafiq secure funding from investors?
 
 ### 2023 Examination - Question 2 (Continued)
 
-- **(c)** Define the business plan. Explain the two primary reasons for writing a business plan. **\[03]**
+- (c) Define the business plan. Explain the two primary reasons for writing a business plan. **[03]**
 
-- **(d)** Suppose one of your friends wants to start a business. Give him a guideline for writing a business plan. **\[05]**
+- (d) Suppose one of your friends wants to start a business. Give him a guideline for writing a business plan. **[05]**
 
 ### 2022 Examination - Question 5
 
-- **(a)** Write your understanding of a business plan. What are the advantages of preparing a business plan for a new venture? **\[04]**
+- (a) Write your understanding of a business plan. What are the advantages of preparing a business plan for a new venture? **[04]**
 
-- **(b)** Briefly explain the differences among a summary business plan, a full business plan, and an operational business plan. **\[05]**
+- (b) Briefly explain the differences among a summary business plan, a full business plan, and an operational business plan. **[05]**
 
-- **(c)** If you are developing a completely new product or service, what type of information should you include in your business plan regarding the status of the development efforts? **\[04]**
+- (c) If you are developing a completely new product or service, what type of information should you include in your business plan regarding the status of the development efforts? **[04]**
 
-- **(d)** Who reads the business plan? **\[02]**
+- (d) Who reads the business plan? **[02]**
 
 ### 2021 Examination - Question 5
 
-- **(b)** What are the differences between a full business plan and an operational plan? Describe the red flags in writing business plans. **\[05]**
+- (b) What are the differences between a full business plan and an operational plan? Describe the red flags in writing business plans. **[05]**
 
 ### 2020 Examination - Question 4
 
-- **(b)** Explain the difference among a summary business plan, a full business plan, and an operational business plan. **\[3]**
+- (b) Explain the difference among a summary business plan, a full business plan, and an operational business plan. **[03]**
 
 ### 2019 Examination - Question 7
 
-- **(a)** What is a business plan? State the importance of a business plan. **\[7]**
+- (a) What is a business plan? State the importance of a business plan. **[07]**
 
 ## Chapter 5: Developing an Effective Business Model
 
 ### 2024 Examination - Question 4 (Continued)
 
-- **(a)** What is the best time for a firm to develop its business model? **\[02]**
+- (a) What is the best time for a firm to develop its business model? **[02]**
 
 ### 2023 Examination - Question 6
 
-- **(b)** Describe the key aspects of standard business models and disruptive business models. **\[06]**
+- (b) Describe the key aspects of standard business models and disruptive business models. **[06]**
 
 ### 2023 Examination - Question 7
 
-- **(a)** Case Analysis:
+- (a) Case Analysis:
 
   > \[!example] Case Study: TOMS Shoes - A Business with Purpose
   >
@@ -331,13 +331,13 @@ publish: true
 
   **Required:**
 
-  - **i.** How does TOMS Shoes integrate social responsibility into its business model?
-  - **ii.** What criticisms did TOMS face in its efforts to make a positive social impact?
-  - **iii.** How did TOMS respond to criticism about its "One for One" business model?
+    - **i.** How does TOMS Shoes integrate social responsibility into its business model?
+    - **ii.** What criticisms did TOMS face in its efforts to make a positive social impact?
+    - **iii.** How did TOMS respond to criticism about its "One for One" business model?
 
 ### 2021 Examination - Question 5
 
-- **(c)** The following figure shows Dell's approach to selling PCs versus Traditional Manufacturers'. Based on the figure, describe the concept of business model innovation. **\[4]**
+- (c) The following figure shows Dell's approach to selling PCs versus Traditional Manufacturers'. Based on the figure, describe the concept of business model innovation. **[04]**
 
 ```mermaid
 flowchart TD
@@ -357,15 +357,15 @@ end
 
 ### 2020 Examination - Question 4
 
-- **(a)** What is a business model? Identify the two potential fatal flaws of a business model. **\[4]**
+- (a) What is a business model? Identify the two potential fatal flaws of a business model. **[04]**
 
-- **(c)** Discuss the four major components of a business model. **\[8]**
+- (c) Discuss the four major components of a business model. **[08]**
 
 ## Chapter 6: Entrepreneurship Development through Small Business
 
 ### 2024 Examination - Question 7
 
-- **(a)** Case Analysis:
+- (a) Case Analysis:
 
   > \[!example] Case Study: The Ahmed Family Handicraft Business
   >
@@ -373,66 +373,66 @@ end
   >
   > The father prefers to maintain the traditional model, focusing on loyal local customers. On the other hand, the younger members want to modernize operations—introducing e-commerce, targeting international markets, and adopting professional management practices. Disagreements over succession planning, profit-sharing, and decision-making have created tension.
   >
-  > Additionally, the business faces broader challenges common in Bangladesh's entrepreneurial landscape: limited access to financing, bureaucratic barriers in exports, lack of modern infrastructure, and competition from cheap machine-made imports. Despite these hurdles, the Ahmed family recognizes that innovation, professionalization, and a clear strategic plan are vital for long-term survival and growth. **\[08]**
+  > Additionally, the business faces broader challenges common in Bangladesh's entrepreneurial landscape: limited access to financing, bureaucratic barriers in exports, lack of modern infrastructure, and competition from cheap machine-made imports. Despite these hurdles, the Ahmed family recognizes that innovation, professionalization, and a clear strategic plan are vital for long-term survival and growth. **[08]**
 
   **Required:**
 
-  - **i.** What strategic management approaches could help the Ahmed family balance tradition and modernization?
-  - **ii.** How can succession planning be effectively handled in a Bangladeshi family business context?
-  - **iii.** What are the key challenges of entrepreneurship development in Bangladesh reflected in this case?
-  - **iv.** Suggest strategies the family can adopt to expand internationally while preserving their cultural identity.
+    - **i.** What strategic management approaches could help the Ahmed family balance tradition and modernization?
+    - **ii.** How can succession planning be effectively handled in a Bangladeshi family business context?
+    - **iii.** What are the key challenges of entrepreneurship development in Bangladesh reflected in this case?
+    - **iv.** Suggest strategies the family can adopt to expand internationally while preserving their cultural identity.
 
 ### 2022 Examination - Question 4 (Continued)
 
-- **(b)** What are the causes of small business failure? Draw a funding matrix to show a balanced debt-equity ratio for the business. **\[05]**
+- (b) What are the causes of small business failure? Draw a funding matrix to show a balanced debt-equity ratio for the business. **[05]**
 
 ### 2021 Examination - Question 3
 
-- **(a)** What are the personnel management problems faced by small entrepreneurs in Bangladesh? Suggest some remedies for them. **\[5]**
+- (a) What are the personnel management problems faced by small entrepreneurs in Bangladesh? Suggest some remedies for them. **[05]**
 
-- **(c)** What are the causes of small business failure? **\[5]**
+- (c) What are the causes of small business failure? **[05]**
 
 ### 2019 Examination - Question 4
 
-- **(a)** What are the secrets of success of small businesses? **\[4]**
+- (a) What are the secrets of success of small businesses? **[04]**
 
-- **(b)** Explain the symptoms of small business failure and contrast these symptoms with the symptoms of large-scale business failure. **\[6]**
+- (b) Explain the symptoms of small business failure and contrast these symptoms with the symptoms of large-scale business failure. **[06]**
 
-- **(c)** Do you see any evidence of the increasing or decreasing importance of small businesses in a country like Bangladesh? Explain. **\[5]**
+- (c) Do you see any evidence of the increasing or decreasing importance of small businesses in a country like Bangladesh? Explain. **[05]**
 
 ## Chapter 7: Ethical, Legal and Financing Issues
 
 ### 2024 Examination - Question 5
 
-- **(a)** What are the prerequisites for building a strong ethical culture in a firm? **\[03]**
+- (a) What are the prerequisites for building a strong ethical culture in a firm? **[03]**
 
-- **(b)** Briefly discuss the 4 main financial objectives of an entrepreneurial firm. **\[04]**
+- (b) Briefly discuss the 4 main financial objectives of an entrepreneurial firm. **[04]**
 
-- **(c)** What is a forecast? What factors does a firm use to create its forecasts of future income and expenses? **\[03]**
+- (c) What is a forecast? What factors does a firm use to create its forecasts of future income and expenses? **[03]**
 
-- **(e)** Why do firms prepare pro forma balance sheets? **\[02]**
+- (e) Why do firms prepare pro forma balance sheets? **[02]**
 
 ### 2024 Examination - Question 6 (Continued)
 
-- **(c)** Define intellectual property. What are the four key forms of intellectual property? **\[03]**
+- (c) Define intellectual property. What are the four key forms of intellectual property? **[03]**
 
-- **(d)** Case Analysis:
+- (d) Case Analysis:
 
   > \[!example] Case Study: Nusrat's Heritage Threads
   >
   > Nusrat, a young entrepreneur from Dhaka, launched an online fashion brand named Heritage Threads, inspired by traditional Jamdani weaving. To stand out, she developed unique fusion designs blending Jamdani patterns with modern cuts. Soon after her business gained popularity, a larger fashion house copied several of her designs and marketed them under a similar brand name, confusing customers.
   >
-  > Nusrat was frustrated as she invested heavily in design, brand identity, and online marketing. She realized she had not formally registered her brand name, logo, or applied for design protection. With sales declining due to imitation, Nusrat sought advice on how to protect her creations through intellectual property rights. She wanted to know whether trademarks, copyrights, or design patents would apply in her case and how these protections could help her business survive in a highly competitive Bangladeshi fashion market. **\[06]**
+  > Nusrat was frustrated as she invested heavily in design, brand identity, and online marketing. She realized she had not formally registered her brand name, logo, or applied for design protection. With sales declining due to imitation, Nusrat sought advice on how to protect her creations through intellectual property rights. She wanted to know whether trademarks, copyrights, or design patents would apply in her case and how these protections could help her business survive in a highly competitive Bangladeshi fashion market. **[06]**
 
   **Required:**
 
-  - **i.** What forms of intellectual property protection are most relevant to Nusrat's business?
-  - **ii.** How can trademark registration help protect Heritage Threads?
-  - **iii.** What steps should Nusrat take immediately to safeguard her brand and designs?
+    - **i.** What forms of intellectual property protection are most relevant to Nusrat's business?
+    - **ii.** How can trademark registration help protect Heritage Threads?
+    - **iii.** What steps should Nusrat take immediately to safeguard her brand and designs?
 
 ### 2023 Examination - Question 4
 
-- **(a)** Case Analysis:
+- (a) Case Analysis:
 
   > \[!example] Case Study: Alacritech vs. Microsoft
   >
@@ -442,22 +442,22 @@ end
 
   **Required:**
 
-  - **i.** Define patent. Why is securing and enforcing patents important for start-ups like Alacritech?
-  - **ii.** Why did Alacritech file a lawsuit against Microsoft?
+    - **i.** Define patent. Why is securing and enforcing patents important for start-ups like Alacritech?
+    - **ii.** Why did Alacritech file a lawsuit against Microsoft?
 
-- **(b)** Define trade secrets with an example. **\[02]**
+- (b) Define trade secrets with an example. **[02]**
 
-- **(c)** Define intellectual property. How does it differ from other properties like land, buildings, etc.? **\[05]**
+- (c) Define intellectual property. How does it differ from other properties like land, buildings, etc.? **[05]**
 
-- **(d)** Define copyright. What is protected by copyright? **\[03]**
+- (d) Define copyright. What is protected by copyright? **[03]**
 
 ### 2023 Examination - Question 6 (Continued)
 
-- **(a)** What are the ethical considerations in entrepreneurship development? **\[06]**
+- (a) What are the ethical considerations in entrepreneurship development? **[06]**
 
 ### 2022 Examination - Question 6
 
-- **(a)** Case Analysis:
+- (a) Case Analysis:
 
   > \[!example] Case Study: Dhaka Commercial Evictions
   >
@@ -471,96 +471,96 @@ end
 
   **Required:**
 
-  - **i.** Which side do you agree with in this case - Government or businesspeople? Explain your answer. **\[03]**
-  - **ii.** If you started a business, how would you go about determining the proper licenses and permits to obtain, and whether there are additional government regulations that affect the product or service you plan to offer? Relate your answer to the above case. **\[04]**
+    - **i.** Which side do you agree with in this case - Government or businesspeople? Explain your answer. **[03]**
+    - **ii.** If you started a business, how would you go about determining the proper licenses and permits to obtain, and whether there are additional government regulations that affect the product or service you plan to offer? Relate your answer to the above case. **[04]**
 
-- **(b)** Discuss the actions founders can take to establish a strong ethical culture in their entrepreneurial ventures.
+- (b) Discuss the actions founders can take to establish a strong ethical culture in their entrepreneurial ventures.
 
-- **(c)** Discuss the steps entrepreneurs can take to avoid legal disputes and complications.
+- (c) Discuss the steps entrepreneurs can take to avoid legal disputes and complications.
 
 ### 2021 Examination - Question 6
 
-- **(a)** Suppose you, as an owner, are struggling to tackle the legal complexities of your start-up business. What are some of the more important criteria you will consider when selecting a consultant lawyer for your new firm? **\[5]**
+- (a) Suppose you, as an owner, are struggling to tackle the legal complexities of your start-up business. What are some of the more important criteria you will consider when selecting a consultant lawyer for your new firm? **[05]**
 
 ### 2020 Examination - Question 5
 
-- **(a)** What do you mean by a founder's agreement? **\[3]**
+- (a) What do you mean by a founder's agreement? **[03]**
 
-- **(b)** Describe how to create a strong ethical culture in an entrepreneurial venture. **\[5]**
+- (b) Describe how to create a strong ethical culture in an entrepreneurial venture. **[05]**
 
-- **(c)** Discuss the four major forms of intellectual property. **\[7]**
+- (c) Discuss the four major forms of intellectual property. **[07]**
 
 ## Chapter 8: Building a New Venture Team and Getting Funding
 
 ### 2024 Examination - Question 5 (Continued)
 
-- **(d)** Define liability of newness. How can a new venture overcome the liability of newness? **\[03]**
+- (d) Define liability of newness. How can a new venture overcome the liability of newness? **[03]**
 
 ### 2024 Examination - Question 6
 
-- **(a)** Why do startup firms need capital investments? Will they be able to sustain themselves without capital investment? **\[03]**
+- (a) Why do startup firms need capital investments? Will they be able to sustain themselves without capital investment? **[03]**
 
-- **(b)** What are the sources of personal financing available to entrepreneurs? **\[03]**
+- (b) What are the sources of personal financing available to entrepreneurs? **[03]**
 
 ### 2023 Examination - Question 5
 
-- **(b)** Imagine you want to start a business. As an entrepreneur, explain the sources from where you can arrange funds to start or grow your business. **\[07]**
+- (b) Imagine you want to start a business. As an entrepreneur, explain the sources from where you can arrange funds to start or grow your business. **[07]**
 
 ### 2023 Examination - Question 6 (Continued)
 
-- **(c)** State the elements of a new venture team. **\[03]**
+- (c) State the elements of a new venture team. **[03]**
 
 ### 2022 Examination - Question 7
 
-- **(a)** Describe a new-venture team and discuss the primary elements that form such a team.
+- (a) Describe a new-venture team and discuss the primary elements that form such a team.
 
-- **(b)** What are the common mistakes made in putting together a new-venture team?
+- (b) What are the common mistakes made in putting together a new-venture team?
 
 ### 2021 Examination - Question 4 (Continued)
 
-- **(c)** What problems do small firms face in financing? Explain briefly. **\[5]**
+- (c) What problems do small firms face in financing? Explain briefly. **[05]**
 
 ### 2020 Examination - Question 6
 
-- **(a)** Why do most new ventures need financing or funding? **\[3]**
+- (a) Why do most new ventures need financing or funding? **[03]**
 
-- **(b)** Discuss the primary elements of a new venture team. **\[5]**
+- (b) Discuss the primary elements of a new venture team. **[05]**
 
 ### 2019 Examination - Question 5
 
-- **(a)** Some entrepreneurs do not like to seek new venture financing because they feel that venture capitalists are greedy. In your opinion, is this true? Do these capitalists want too much? **\[7]**
+- (a) Some entrepreneurs do not like to seek new venture financing because they feel that venture capitalists are greedy. In your opinion, is this true? Do these capitalists want too much? **[07]**
 
-- **(b)** In a new-venture evaluation, what are the four stages through which a proposal typically goes? Describe each in detail. **\[8]**
+- (b) In a new-venture evaluation, what are the four stages through which a proposal typically goes? Describe each in detail. **[08]**
 
 ### 2019 Examination - Question 7 (Continued)
 
-- **(b)** What is debt finance? Discuss the merits and demerits of debt financing for BMRE of an industry. **\[8]**
+- (b) What is debt finance? Discuss the merits and demerits of debt financing for BMRE of an industry. **[08]**
 
 ## Chapter 9: Managing and Growing an Entrepreneurial Firm
 
 ### 2023 Examination - Question 3 (Continued)
 
-- **(c)** Explain the internal and external growth strategy for entrepreneurial firms. **\[05]**
+- (c) Explain the internal and external growth strategy for entrepreneurial firms. **[05]**
 
 ### 2022 Examination - Question 7 (Continued)
 
-- **(c)** Is it possible for a firm to grow too fast? What are the warning signs that a business is growing too fast?
+- (c) Is it possible for a firm to grow too fast? What are the warning signs that a business is growing too fast?
 
-- **(d)** Discuss the six most common reasons firms pursue growth.
+- (d) Discuss the six most common reasons firms pursue growth.
 
 ### 2021 Examination - Question 6 (Continued)
 
-- **(b)** Briefly discuss the stages in the organizational life cycle. **\[5]**
+- (b) Briefly discuss the stages in the organizational life cycle. **[05]**
 
-- **(c)** What are the steps involved in setting up a franchise system? Differentiate between a product and trademark franchise and a business format franchise with appropriate examples. **\[5]**
+- (c) What are the steps involved in setting up a franchise system? Differentiate between a product and trademark franchise and a business format franchise with appropriate examples. **[05]**
 
 ### 2021 Examination - Question 7
 
-- **(a)** Based on the article given below, explain the reasons for business failure. Cite specific examples.
+- (a) Based on the article given below, explain the reasons for business failure. Cite specific examples.
 
-- **(b)** Is it possible for a firm to grow too fast? If so, what are the potential downsides? Did you find any such case in the story below? Explain the case.
+- (b) Is it possible for a firm to grow too fast? If so, what are the potential downsides? Did you find any such case in the story below? Explain the case.
 
-- **(c)** Is it possible for something to be an enticing business idea but a poor business? Explain your answer with an appropriate example from the article below. **\[15]**
+- (c) Is it possible for something to be an enticing business idea but a poor business? Explain your answer with an appropriate example from the article below. **[15]**
 
   > \[!info] Article Text Reference: Failures in the Bangladeshi Market & Global Context
   >
@@ -586,36 +586,36 @@ end
 
 ### 2020 Examination - Question 6 (Continued)
 
-- **(c)** Describe the internal and external strategies for firms' growth. **\[7]**
+- (c) Describe the internal and external strategies for firms' growth. **[07]**
 
 ## Chapter 10: Contemporary Issues in Entrepreneurship
 
 ### 2024 Examination - Question 7 (Continued)
 
-- **(b)** Case Analysis:
+- (b) Case Analysis:
 
   > \[!example] Case Study: Shahnaz & Women Empowerment in Rangpur
   >
   > In recent years, Bangladesh has witnessed a remarkable rise in women entrepreneurs, contributing significantly to the economy and social development. One inspiring example is Shahnaz, who started a small handicraft business in Rangpur with just a few thousand taka. Initially, she faced challenges such as limited access to finance, lack of family support, and difficulty in reaching larger markets. However, through perseverance and training from a local NGO, she expanded her business, now employing 25 women from her community.
   >
-  > Her enterprise produces eco-friendly products such as jute bags, handmade home décor, and traditional crafts, which are sold both locally and internationally. Shahnaz has become a role model, empowering women by providing employment opportunities and encouraging others to pursue entrepreneurship. Despite her success, challenges remain: accessing larger capital, competing with machine-made cheap imports, and navigating bureaucratic barriers. Yet, stories like hers highlight the resilience of women entrepreneurs in Bangladesh who not only uplift their families but also strengthen the nation's socio-economic fabric. **\[07]**
+  > Her enterprise produces eco-friendly products such as jute bags, handmade home décor, and traditional crafts, which are sold both locally and internationally. Shahnaz has become a role model, empowering women by providing employment opportunities and encouraging others to pursue entrepreneurship. Despite her success, challenges remain: accessing larger capital, competing with machine-made cheap imports, and navigating bureaucratic barriers. Yet, stories like hers highlight the resilience of women entrepreneurs in Bangladesh who not only uplift their families but also strengthen the nation's socio-economic fabric. **[07]**
 
   **Required:**
 
-  - **i.** What challenges do women entrepreneurs like Shahnaz commonly face in Bangladesh?
-  - **ii.** How did training and NGO support contribute to Shahnaz's success?
-  - **iii.** In what ways can women-led enterprises impact communities and the broader economy?
-  - **iv.** What policy measures could further encourage women entrepreneurship in Bangladesh?
+    - **i.** What challenges do women entrepreneurs like Shahnaz commonly face in Bangladesh?
+    - **ii.** How did training and NGO support contribute to Shahnaz's success?
+    - **iii.** In what ways can women-led enterprises impact communities and the broader economy?
+    - **iv.** What policy measures could further encourage women entrepreneurship in Bangladesh?
 
 ### 2023 Examination - Question 5 (Continued)
 
-- **(a)** Would you prefer to be a social entrepreneur, a commercial entrepreneur with social values, or a sustainable entrepreneur? Explain. **\[04]**
+- (a) Would you prefer to be a social entrepreneur, a commercial entrepreneur with social values, or a sustainable entrepreneur? Explain. **[04]**
 
-- **(c)** State the problems and constraints faced by the entrepreneurs of Bangladesh. **\[04]**
+- (c) State the problems and constraints faced by the entrepreneurs of Bangladesh. **[04]**
 
 ### 2023 Examination - Question 7 (Continued)
 
-- **(b)** Case Analysis:
+- (b) Case Analysis:
 
   > \[!example] Case Study: Anika Rahman & "Crafted by Her"
   >
@@ -629,33 +629,33 @@ end
 
   **Required:**
 
-  - **i.** What challenges did Anika face while building her business, and how did she overcome them?
-  - **ii.** How does Anika's business contribute to Bangladesh's economic and social development?
+    - **i.** What challenges did Anika face while building her business, and how did she overcome them?
+    - **ii.** How does Anika's business contribute to Bangladesh's economic and social development?
 
 ### 2021 Examination - Question 2 (Continued)
 
-- **(a)** "Digital social media explore opportunities for women entrepreneurship in Bangladesh". Explain from a critical perspective. **\[4]**
+- (a) "Digital social media explore opportunities for women entrepreneurship in Bangladesh". Explain from a critical perspective. **[04]**
 
-- **(c)** Identify and explain the technical aspects that stimulate entrepreneurship development. **\[4]**
+- (c) Identify and explain the technical aspects that stimulate entrepreneurship development. **[04]**
 
 ### 2021 Examination - Question 3 (Continued)
 
-- **(b)** What are the government and non-government supporting institutions for entrepreneurship development in Bangladesh? Elaborate on the function of the SME Foundation and BSCIC regarding entrepreneurship development. **\[5]**
+- (b) What are the government and non-government supporting institutions for entrepreneurship development in Bangladesh? Elaborate on the function of the SME Foundation and BSCIC regarding entrepreneurship development. **[05]**
 
 ### 2020 Examination - Question 7
 
-- **(a)** What are the problems affecting entrepreneurial development in Bangladesh? What roles can trade associations play in solving these problems? **\[6]**
+- (a) What are the problems affecting entrepreneurial development in Bangladesh? What roles can trade associations play in solving these problems? **[06]**
 
-- **(b)** Why is training and development needed for entrepreneurial success? What types of training do the entrepreneurs of Bangladesh receive regularly? **\[5]**
+- (b) Why is training and development needed for entrepreneurial success? What types of training do the entrepreneurs of Bangladesh receive regularly? **[05]**
 
-- **(c)** Identify the role and scope of social media for small entrepreneurial development. **\[4]**
+- (c) Identify the role and scope of social media for small entrepreneurial development. **[04]**
 
 ### 2019 Examination - Question 1 (Continued)
 
-- **(c)** Discuss the importance of entrepreneurship development in Bangladesh. **\[5]**
+- (c) Discuss the importance of entrepreneurship development in Bangladesh. **[05]**
 
-- **(d)** State the individual problems of entrepreneurship development. **\[3]**
+- (d) State the individual problems of entrepreneurship development. **[03]**
 
 ### 2019 Examination - Question 6 (Continued)
 
-- **(b)** Discuss the goals and objectives of the Bangladesh Small and Cottage Industries Corporation (BSCIC). **\[4]**
+- (b) Discuss the goals and objectives of the Bangladesh Small and Cottage Industries Corporation (BSCIC). **[04]**

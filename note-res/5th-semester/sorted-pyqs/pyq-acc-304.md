@@ -1,8 +1,8 @@
 ---
 publish: true
+title: PYQ — ACC 304 Cost Accounting-I
+tags: [bba, 5th-semester, acc-304, pyq]
 ---
-
-# Master PYQ Compilation: ACC 304 Cost Accounting-I
 
 **Institution:** University of Chittagong | **Department:** Department of Accounting
 
@@ -10,7 +10,7 @@ publish: true
 
 **Standard Instructions:** Answer any FIVE questions. Figures in the right margin indicate marks. Time: 4 Hours | Total Marks: 75
 
---------------------------------------------------------------------------------
+---
 
 ## Chapter 1: Introduction to Cost Accounting
 
@@ -18,7 +18,7 @@ publish: true
 
 **Tracking Ref:** Course Code ACC 304 | BBA 5th Semester 2025
 
-- **(a)** Distinguish between Normal Costing and Actual Costing. Why is the use of a predetermined overhead rate considered essential for timely management decision-making in a normal costing environment? **[05]**
+- (a) Distinguish between Normal Costing and Actual Costing. Why is the use of a predetermined overhead rate considered essential for timely management decision-making in a normal costing environment? **[05]**
 
 ---
 
@@ -26,7 +26,7 @@ publish: true
 
 **Tracking Ref:** Course Code ACC 304 | BBA 5th Semester 2024
 
-- **a.** Define Cost Objects, Cost Drivers, Direct Costs, Indirect Costs and Period Costs. **[05]**
+- (a) Define Cost Objects, Cost Drivers, Direct Costs, Indirect Costs and Period Costs. **[05]**
 
 ---
 
@@ -34,10 +34,10 @@ publish: true
 
 **Tracking Ref:** Course Code ACC 304 | BBA 5th Semester 2023
 
-- **a)** Define cost and cost accounting? **[03]**
-- **b)** Explain the difference between cost and expense. **[03]**
-- **c)** Describe how standard costing and budgeting are used in cost control. **[04]**
-- **d)** Define manufacturing concern. What are the features of manufacturing concerns? **[05]**
+- (a) Define cost and cost accounting? **[03]**
+- (b) Explain the difference between cost and expense. **[03]**
+- (c) Describe how standard costing and budgeting are used in cost control. **[04]**
+- (d) Define manufacturing concern. What are the features of manufacturing concerns? **[05]**
 
 ---
 
@@ -45,10 +45,10 @@ publish: true
 
 **Tracking Ref:** Course Code ACC 310 | BBA 6th Semester 2022
 
-- **(a)** Define financial accounting and cost accounting. Explain the relationship among financial accounting, cost accounting and management accounting. **[5]**
-- **(b)** What are the methods of costing? Explain each of them in brief giving an example of an enterprise in which each may be suitable. **[5]**
-- **(c)** How the following techniques of cost accounting are used in ascertain and controlling cost:
-    (i) Absorption costing (ii) Marginal costing (iii) Life cycle costing (iv) Target costing, (v) Standard costing and (vi) Budgeting. **[5]**
+- (a) Define financial accounting and cost accounting. Explain the relationship among financial accounting, cost accounting and management accounting. **[05]**
+- (b) What are the methods of costing? Explain each of them in brief giving an example of an enterprise in which each may be suitable. **[05]**
+- (c) How the following techniques of cost accounting are used in ascertain and controlling cost:
+    (i) Absorption costing (ii) Marginal costing (iii) Life cycle costing (iv) Target costing, (v) Standard costing and (vi) Budgeting. **[05]**
 
 ---
 
@@ -56,11 +56,11 @@ publish: true
 
 **Tracking Ref:** Course Code ACC 310 | BBA 6th Semester 2021
 
-- **(a)** Define cost accounting. Explain the relationship between cost accounting and financial accounting. **[05]**
-- **(b)** The limitations of financial accounting lead to the origin and development of cost accounting - Explain. **[05]**
-- **(c)** What are the different methods of costing? Explain each of them in brief with examples of enterprises to which it is applicable. **[05]**
+- (a) Define cost accounting. Explain the relationship between cost accounting and financial accounting. **[05]**
+- (b) The limitations of financial accounting lead to the origin and development of cost accounting - Explain. **[05]**
+- (c) What are the different methods of costing? Explain each of them in brief with examples of enterprises to which it is applicable. **[05]**
 
---------------------------------------------------------------------------------
+---
 
 ## Chapter 2: Cost Concepts and Cost Sheet
 
@@ -68,7 +68,7 @@ publish: true
 
 **Tracking Ref:** Course Code ACC 304 | BBA 5th Semester 2025
 
-- **(b)** The following particulars have been extracted from the accounting records of Peterson Manufacturing Ltd. for the fiscal year ended December 31, 2024:
+- (b) The following particulars have been extracted from the accounting records of Peterson Manufacturing Ltd. for the fiscal year ended December 31, 2024:
 
 $$
 \renewcommand{\arraystretch}{1.2}
@@ -111,23 +111,23 @@ Profit: 25% on Sales
 
 **Required:** Compute the following:
 
-- Cost of materials used
-- Prime cost
-- Manufacturing Overhead Costs
-- Cost of goods manufactured
-- Cost of goods sold
-- Cost of sales
-- Total Sales value **[10]**
+- (c) ost of materials used
+- (p) rime cost
+- (m) anufacturing Overhead Costs
+- (c) ost of goods manufactured
+- (c) ost of goods sold
+- (c) ost of sales
+- (t) otal Sales value **[10]**
 
 ### 2025 Examination - Question 2
 
-- **(b)** Gayle's Glassworks makes glass flanges for scientific use. Materials cost $1 per flange, and the glass blowers are paid a wage rate of $28 per hour. A glass blower blows 10 flanges per hour. Fixed manufacturing costs for flanges are $28,000. Period (non-manufacturing) costs associated with flanges are $10,000 per period and are fixed.
+- (b) Gayle's Glassworks makes glass flanges for scientific use. Materials cost $1 per flange, and the glass blowers are paid a wage rate of $28 per hour. A glass blower blows 10 flanges per hour. Fixed manufacturing costs for flanges are $28,000. Period (non-manufacturing) costs associated with flanges are $10,000 per period and are fixed.
 
-**Required:** Graph the fixed, variable cost for flanges, using units (number of flanges) on the x-axis. Assume Gayle's Glassworks manufactures and sells 5,000 flanges this period. Its competitor, Flora's Flasks, sells flanges for $10 each. Can Gayle sell below Flora's price and still make a profit on the flanges? **[5]**
+**Required:** Graph the fixed, variable cost for flanges, using units (number of flanges) on the x-axis. Assume Gayle's Glassworks manufactures and sells 5,000 flanges this period. Its competitor, Flora's Flasks, sells flanges for $10 each. Can Gayle sell below Flora's price and still make a profit on the flanges? **[05]**
 
 ### 2025 Examination - Question 5
 
-- **(a)** TSN Office Equipment manufactures and sells metal shelving. It began operations on January 1, 2020. Costs incurred for 2020 are as follows (V stands for variable; F stands for fixed):
+- (a) TSN Office Equipment manufactures and sells metal shelving. It began operations on January 1, 2020. Costs incurred for 2020 are as follows (V stands for variable; F stands for fixed):
 
 Direct materials used: Tk. 140,000 V
 
@@ -182,7 +182,7 @@ Calculate selling price in 2020. (1.5)
 
 Calculate operating income for 2020. (2.5) **[08]**
 
-- **(b)** Surge Automotive Ltd. specializes in producing a high-capacity off-road vehicle called the "Terrain." The company has provided the following manufacturing cost data for the upcoming budget year:
+- (b) Surge Automotive Ltd. specializes in producing a high-capacity off-road vehicle called the "Terrain." The company has provided the following manufacturing cost data for the upcoming budget year:
 
 *Fixed Costs (Annual):*
 
@@ -220,7 +220,7 @@ Briefly explain the primary reasons why the average manufacturing cost per unit 
 
 **Tracking Ref:** Course Code ACC 304 | BBA 5th Semester 2024
 
-- **b.** The following particulars have been extracted from the books of Alfa Ltd.
+- (b) The following particulars have been extracted from the books of Alfa Ltd.
 
 $$
 \renewcommand{\arraystretch}{1.2}
@@ -257,13 +257,13 @@ $$
 
 You are asked to compute:
 
-- **i.** Cost of materials used
-- **ii.** Prime cost
-- **iii.** Works cost
-- **iv.** Cost of goods manufactured
-- **v.** Cost of goods sold
-- **vi.** Cost of sales
-- **vii.** Sales **[10]**
+- (i) Cost of materials used
+- (i) i.** Prime cost
+- (i) ii.** Works cost
+- (i) v.** Cost of goods manufactured
+- (v) Cost of goods sold
+- (v) i.** Cost of sales
+- (v) ii.** Sales **[10]**
 
 ---
 
@@ -303,10 +303,10 @@ Selling expenses......$80,000
 
 **Required:**
 
-- **(a)** Prepare a schedule of cost of goods manufactured. **[05]**
-- **(b)** Prepare an Income Statement. **[03]**
-- **(c)** Assume the company produced equivalent of 10,000 units of product during the year just completed. What was the average cost per unit for direct materials? What was the average cost per unit for fixed manufacturing overhead? **[03]**
-- **(d)** Assume that the company expects to produce 15,000 units of product during the coming year. What average cost per unit and what total cost would you expect the company to incur for direct materials at this level of activity? For fixed manufacturing overhead? Assume that the direct material is a variable cost. **[04]**
+- (a) Prepare a schedule of cost of goods manufactured. **[05]**
+- (b) Prepare an Income Statement. **[03]**
+- (c) Assume the company produced equivalent of 10,000 units of product during the year just completed. What was the average cost per unit for direct materials? What was the average cost per unit for fixed manufacturing overhead? **[03]**
+- (d) Assume that the company expects to produce 15,000 units of product during the coming year. What average cost per unit and what total cost would you expect the company to incur for direct materials at this level of activity? For fixed manufacturing overhead? Assume that the direct material is a variable cost. **[04]**
 
 ---
 
@@ -346,10 +346,10 @@ Selling expenses......$60,000
 
 **Required:**
 
-- **(i)** Prepare a schedule of cost of goods manufactured.
-- **(ii)** Prepare an Income Statement.
-- **(iii)** Assume the company produced equivalent of 10,000 units of product during the year just completed. What was the average cost per unit for direct materials? What was the average cost per unit for fixed manufacturing overhead?
-- **(iv)** Assume that the company expects to produce 15,000 units of product during the coming year. What average cost per unit and what total cost would you expect the company to incur for direct materials at this level of activity? For fixed manufacturing overhead? Assume that the direct material is a variable cost. **[15]**
+- (i) Prepare a schedule of cost of goods manufactured.
+- (i) i)** Prepare an Income Statement.
+- (i) ii)** Assume the company produced equivalent of 10,000 units of product during the year just completed. What was the average cost per unit for direct materials? What was the average cost per unit for fixed manufacturing overhead?
+- (i) v)** Assume that the company expects to produce 15,000 units of product during the coming year. What average cost per unit and what total cost would you expect the company to incur for direct materials at this level of activity? For fixed manufacturing overhead? Assume that the direct material is a variable cost. **[15]**
 
 ---
 
@@ -402,11 +402,11 @@ $$
 
 **Requirements:**
 
-- **(a)** Prepare a statement of goods manufactured.
-- **(b)** Prepare a statement of goods sold.
-- **(c)** Prepare a statement of comprehensive income. **[15]**
+- (a) Prepare a statement of goods manufactured.
+- (b) Prepare a statement of goods sold.
+- (c) Prepare a statement of comprehensive income. **[15]**
 
---------------------------------------------------------------------------------
+---
 
 ## Chapter 3: Material Costing
 
@@ -414,7 +414,7 @@ $$
 
 **Tracking Ref:** Course Code ACC 304 | BBA 5th Semester 2025
 
-- **(a)** M/s Global Tech Ltd. manufactures high-precision industrial valves. The company provides the following information regarding one of its primary raw materials:
+- (a) M/s Global Tech Ltd. manufactures high-precision industrial valves. The company provides the following information regarding one of its primary raw materials:
 
 Annual Requirement: 10,000 units
 
@@ -438,7 +438,7 @@ Calculate the Re-order Level for this material. (02) **[10]**
 
 ### 2025 Examination - Question 6
 
-- **6. (a)** Pran Company made the following materials purchases and issues during January.
+- (a) Pran Company made the following materials purchases and issues during January.
     **Inventory**: 
     January 1: 500 units @ Tk.12.00
     **Receipts**: 
@@ -455,7 +455,7 @@ i) Average costing.
 
 ii) Fifo costing. **[05]**
 
-- **(b)** LcMaster Company would like to determine the safety stock to main a product, so that the lowest combination of stockout cost and carrying cost would result. Each stock out will cost Tk.75; the carrying cost for each safety stock unit will be Tk. 1; the product will be ordered five times a year. The following probabilities of running out of stock during an order period are associated with various safety stock levels:
+- (b) LcMaster Company would like to determine the safety stock to main a product, so that the lowest combination of stockout cost and carrying cost would result. Each stock out will cost Tk.75; the carrying cost for each safety stock unit will be Tk. 1; the product will be ordered five times a year. The following probabilities of running out of stock during an order period are associated with various safety stock levels:
 
 $$
 \renewcommand{\arraystretch}{1.2}
@@ -470,7 +470,7 @@ $$
 
 **Required:** Determine the combined stockout and safety stock carrying cost associated with each level and the recommended level of safety stock. **[04]**
 
-- **(c)** Evan Company has developed the following costs and other data pertaining to one of its raw materials:
+- (c) Evan Company has developed the following costs and other data pertaining to one of its raw materials:
 
 Normal use per day.......................400 units
 
@@ -490,16 +490,16 @@ Carrying cost percentage..................10%
 
 **Required:** Compute the following:
 
-- **i** Economic order quantity.
-- **ii** Safety stock.
-- **iii** Reorder point.
-- **iv** Normal maximum inventory.
-- **v** Absolute maximum inventory.
-- **vi** Average normal inventory. **[06]**
+- (i) Economic order quantity.
+- (i) i** Safety stock.
+- (i) ii** Reorder point.
+- (i) v** Normal maximum inventory.
+- (v) Absolute maximum inventory.
+- (v) i** Average normal inventory. **[06]**
 
 ### 2025 Examination - Question 7
 
-- **7. (a)** Dempsey Inc. is a retailer operating in British Columbia. Dempsey uses the periodic inventory system. All sales returns from customers result in the goods being returned to inventory; the inventory is not damaged. Assume that there are no credit transactions; all amounts are settled in cash. You are provided with the following information for Dempsey Inc. for the month of January 2022:
+- (a) Dempsey Inc. is a retailer operating in British Columbia. Dempsey uses the periodic inventory system. All sales returns from customers result in the goods being returned to inventory; the inventory is not damaged. Assume that there are no credit transactions; all amounts are settled in cash. You are provided with the following information for Dempsey Inc. for the month of January 2022:
 
 $$
 \renewcommand{\arraystretch}{1.2}
@@ -538,7 +538,7 @@ Compare the results for the three cost flow assumptions. (03) **[09]**
 
 **Tracking Ref:** Course Code ACC 304 | BBA 5th Semester 2024
 
-- **2 a)** ABC & Sons, Inc. wants to determine the appropriate safety stock level for a product to minimize the total cost from stockouts and carrying inventory. The cost of a stock out is $30 per occurrence, and the annual carrying cost for each unit of safety stock is $0.50. The product is ordered 10 times per year.
+- (a) ABC & Sons, Inc. wants to determine the appropriate safety stock level for a product to minimize the total cost from stockouts and carrying inventory. The cost of a stock out is $30 per occurrence, and the annual carrying cost for each unit of safety stock is $0.50. The product is ordered 10 times per year.
     The probabilities of running out of stock during an order cycle based on different safety stock levels are as follows:
 
 $$
@@ -562,7 +562,7 @@ $$
 
 Calculate the total cost (stock out cost plus carrying cost) for each safety stock level and recommend the optimal safety stock level. **[04]**
 
-- **b)** The Knot manufactures men's neckwear at its Spartanburg plant. The Knot is considering implementing a JIT production system. The following are the estimated costs and benefits of JIT production:
+- (b) The Knot manufactures men's neckwear at its Spartanburg plant. The Knot is considering implementing a JIT production system. The following are the estimated costs and benefits of JIT production:
     i) Annual additional tooling costs $250,000 annually.
     ii) Average inventory would decline by 80% from the current level of $1,000,000.
     iii) Insurance, space, materials-handling, and setup costs, which currently total $400,000 annually, would decline by 20%.
@@ -572,7 +572,7 @@ Calculate the total cost (stock out cost plus carrying cost) for each safety sto
 
 Calculate the net benefit or cost to the Knot if it adopts JIT production at the Spartanburg plant. And also state some non-financial and qualitative factors that should be considered when adopting JIT production. **[05]**
 
-- **c)** The following information is to be used in costing inventory on May 31:
+- (c) The following information is to be used in costing inventory on May 31:
 
 $$
 \renewcommand{\arraystretch}{1.2}
@@ -601,7 +601,7 @@ ii) Weighted average method **[06]**
 
 ### 2024 Examination - Question 3
 
-- **3 a)** M/s Tubes Ltd. are the manufacturers of picture tubes for T.V. The following are the details of their operation during the year 2024:
+- (a) M/s Tubes Ltd. are the manufacturers of picture tubes for T.V. The following are the details of their operation during the year 2024:
     - Cost of placing a purchase order is $20
     - Number of units to be purchased during the year is 5,000
     - Purchase price per unit inclusive of transportation cost is $50
@@ -611,12 +611,12 @@ ii) Weighted average method **[06]**
 
 Compute from the above :
 
-- **(i)** Re-ordering level
-- **(ii)** Maximum level
-- **(iii)** Minimum level
-- **(iv)** Danger level.
-- **(v)** Re-order quantity **[06]**
-- **b)** From the following particulars with respect to a particular item of materials of a manufacturing company, calculate the best quantity to order:
+- (i) Re-ordering level
+- (i) i)** Maximum level
+- (i) ii)** Minimum level
+- (i) v)** Danger level.
+- (v) Re-order quantity **[06]**
+- (b) From the following particulars with respect to a particular item of materials of a manufacturing company, calculate the best quantity to order:
 
 $$
 \renewcommand{\arraystretch}{1.2}
@@ -643,9 +643,9 @@ Define EOQ. State the key assumptions of EOQ model. **[03]**
 
 **Tracking Ref:** Course Code ACC 304 | BBA 5th Semester 2023
 
-- **2. a)** What do you understand by Economic order quantity? Explain with graph. **[02]**
-- **b)** What are the differences between bin card and stores ledger? **[02]**
-- **c)** Maxim Limited manufactures a special product "Zed". The following particulars were collected for the current year:
+- (a) What do you understand by Economic order quantity? Explain with graph. **[02]**
+- (b) What are the differences between bin card and stores ledger? **[02]**
+- (c) Maxim Limited manufactures a special product "Zed". The following particulars were collected for the current year:
     Monthly demand of Zed, 1000 units.
     Cost of placing an order $100.
     Annual carrying cost per unit $15.
@@ -654,7 +654,7 @@ Define EOQ. State the key assumptions of EOQ model. **[03]**
     Minimum usage: 65 units per week.
     Reorder period: 4 to 6 weeks.
     Compute: (i) Reorder quantity, (ii) Reorder level, (iii) Maximum level and (iv) Minimum level, and (v) Average stock level. **[05]**
-- **d)** Exe Limited has received an offer of quantity discounts on its order of materials as under:
+- (d) Exe Limited has received an offer of quantity discounts on its order of materials as under:
 
 $$
 \renewcommand{\arraystretch}{1.2}
@@ -697,8 +697,8 @@ Prepare Store Ledger according to First in First Out Method (FIFO) for December 
 
 **Tracking Ref:** Course Code ACC 310 | BBA 6th Semester 2022
 
-- **2. (a)** What do you understand by Economic Order Quantity? What are the factors to be considered in determining this quantity? Explain in brief. **[3]**
-- **(b)** Myler Tubes Limited are the manufacturer of picture tubes of Television. The following are the details of the operations during the current year:
+- (a) What do you understand by Economic Order Quantity? What are the factors to be considered in determining this quantity? Explain in brief. **[03]**
+- (b) Myler Tubes Limited are the manufacturer of picture tubes of Television. The following are the details of the operations during the current year:
 
 Average monthly market demands (tubes)......... 2,000
 
@@ -718,11 +718,11 @@ Lead time to supply (weeks)............................ 6 to 8
 
 Compute from the above:
 
-- **(i)** Economic order quantity. If the supplier is willing to supply quarterly 1,300 units at a discount of 5 per cent, is it worth accepting?
-- **(ii)** Maximum stock level.
-- **(iii)** Minimum stock level and
-- **(iv)** Reorder level. **[6]**
-- **(c)** The purchase department of an organization has received an offer of quantity discounts on its order of materials as under:
+- (i) Economic order quantity. If the supplier is willing to supply quarterly 1,300 units at a discount of 5 per cent, is it worth accepting?
+- (i) i)** Maximum stock level.
+- (i) ii)** Minimum stock level and
+- (i) v)** Reorder level. **[06]**
+- (c) The purchase department of an organization has received an offer of quantity discounts on its order of materials as under:
 
 $$
 \renewcommand{\arraystretch}{1.2}
@@ -736,11 +736,11 @@ $$
     \end{array}
 $$
 
-**[6]**
+**[06]**
 
 - **3.** The annual requirement of the materials is 5000 tons. The delivery cost per order is $1,200 and the annual stock holding cost is estimated at 20 per cent of the average inventory. The purchase department wants you the following purchase options and advise which among them will be the most economical order quantity, presenting the information in a tabular form. The purchase quantity options to be considered are: 400 tons, 500 tons, 1,000 tons, 2000 tons, and 3,000 tons.
 
---------------------------------------------------------------------------------
+---
 
 ## Chapter 4: Labor Costing
 
@@ -748,10 +748,10 @@ $$
 
 **Tracking Ref:** Course Code ACC 304 | BBA 5th Semester 2025
 
-- **4. (a)** An employee working under a bonus scheme saves 4 hours in a job for which the standard time is 32 hours. Calculate the rate per hour worked and wages payable for the time taken under the following alternative schemes. (Award rate Tk. 1/- per hour)
+- (a) An employee working under a bonus scheme saves 4 hours in a job for which the standard time is 32 hours. Calculate the rate per hour worked and wages payable for the time taken under the following alternative schemes. (Award rate Tk. 1/- per hour)
     Employee receives an increase in the hourly rate based on the percentage of the time saved to the time set.
     A bonus of 10 per cent on award rate is payable when standard time (namely, 100 per cent efficiency) is achieved plus a further bonus of 1 per cent on award rate for each 1 per cent in excess of that 100 per cent efficiency. **[05]**
-- **(b)** Calculate the normal and overtime wages payable to a work man from the following data:
+- (b) Calculate the normal and overtime wages payable to a work man from the following data:
 
 $$
 \renewcommand{\arraystretch}{1.2}
@@ -768,7 +768,7 @@ $$
 
 Normal working hours per day is 8 hours. Normal rate per hour is Tk.10. Overtime rate up to 9 hours a day at single rate and over 9 hours in a day at double rate or up to 48 hours in a week at single rate and over 48 hours in a week at double rate, whichever is more beneficial to a worker. **[06]**
 
-- **(c)** The HRM department of a company gives you the following information regarding labor. Calculate labor turnover rate using the different methods.
+- (c) The HRM department of a company gives you the following information regarding labor. Calculate labor turnover rate using the different methods.
     Number of workers on the payroll:
     At the beginning of the month: 1,900
     At the end of the month: 2,100
@@ -776,7 +776,7 @@ Normal working hours per day is 8 hours. Normal rate per hour is Tk.10. Overtime
 
 ### 2025 Examination - Question 7
 
-- **7. (b)** The finishing shop of a manufacturing concern employs 60 direct workers. Each worker is currently paid a guaranteed wage of Rs. 400 for a 40-hour week. The current average output is 6 units per man-hour, which the management regards as the standard. The company is considering the introduction of a shop-wide incentive scheme. It is expected that under such a scheme, the output will increase to 8 units per man-hour. The company has a budgeted weekly production target of 19,200 units.
+- (b) The finishing shop of a manufacturing concern employs 60 direct workers. Each worker is currently paid a guaranteed wage of Rs. 400 for a 40-hour week. The current average output is 6 units per man-hour, which the management regards as the standard. The company is considering the introduction of a shop-wide incentive scheme. It is expected that under such a scheme, the output will increase to 8 units per man-hour. The company has a budgeted weekly production target of 19,200 units.
     The following additional budgeted data for the week is provided:
     Selling Price: Rs. 11 per unit
     Direct Material Cost: Rs. 8 per unit
@@ -795,14 +795,14 @@ Rowan Premium Scheme **[06]**
 
 **Tracking Ref:** Course Code ACC 304 | BBA 5th Semester 2024
 
-- **4 a)** Two workmen, 'A' and 'B', produce the same product using the same material. Their normal wage rate is also the same. 'A' is paid a bonus according to the Rowan system, while 'B' is paid a bonus according to the Halsey system. The time allowed to make the product is 50 hours. 'A' takes 30 hours, while 'B' takes 40 hours to complete the product. The factory overhead rate is BDT 5 per man-hour actually worked. The factory cost for the product for 'A' is BDT 3,490, and for 'B' it is BDT 3,600.
+- (a) Two workmen, 'A' and 'B', produce the same product using the same material. Their normal wage rate is also the same. 'A' is paid a bonus according to the Rowan system, while 'B' is paid a bonus according to the Halsey system. The time allowed to make the product is 50 hours. 'A' takes 30 hours, while 'B' takes 40 hours to complete the product. The factory overhead rate is BDT 5 per man-hour actually worked. The factory cost for the product for 'A' is BDT 3,490, and for 'B' it is BDT 3,600.
 
 **Required:**
 
-- **(i)** Compute the normal rate of wages.
-- **(ii)** Compute the cost of materials.;
-- **(iii)** Prepare a statement comparing the factory cost of the products as made by the two workmen. **[07]**
-- **b)** Calculate the earnings of A and B from the following particulars for a month and allocate the employee cost to each job X, Y, and Z:
+- (i) Compute the normal rate of wages.
+- (i) i)** Compute the cost of materials.;
+- (i) ii)** Prepare a statement comparing the factory cost of the products as made by the two workmen. **[07]**
+- (b) Calculate the earnings of A and B from the following particulars for a month and allocate the employee cost to each job X, Y, and Z:
 
 $$
 \renewcommand{\arraystretch}{1.2}
@@ -840,7 +840,7 @@ $$
 
 Overtime was done on job Y. **[06]**
 
-- **c)** Define labour turn-over. State some causes of labour turn-over. **[02]**
+- (c) Define labour turn-over. State some causes of labour turn-over. **[02]**
 
 ---
 
@@ -848,7 +848,7 @@ Overtime was done on job Y. **[06]**
 
 **Tracking Ref:** Course Code ACC 304 | BBA 5th Semester 2023
 
-- **4 a)** White Plains, Inc. produces printed circuits for the electronic industry. The firm has recently initiated a 100 percent group bonus plan with standard production set at 50 units per hour.
+- (a) White Plains, Inc. produces printed circuits for the electronic industry. The firm has recently initiated a 100 percent group bonus plan with standard production set at 50 units per hour.
     The company employs 10 workers on an 8-hour shift at $8 per hour. Depreciation on plant equipment is $9 per hour, and other overhead is applied at $7 per hour. Production for the first week under 100 percent group bonus plan was:
     Monday........3,800 units,
     Tuesday.........4,500 units,
@@ -860,7 +860,7 @@ Management is interested in appraising the results of the new incentive wage pla
 
 **Required:** Prepare a schedule showing employee earnings, unit labor cost, unit overhead cost, and conversion cost per unit (Round off unit costs to three decimal places). **[05]**
 
-- **b)** Calculate the earnings payable to a worker from the following information:
+- (b) Calculate the earnings payable to a worker from the following information:
 
 Days: Saturday, Sunday, Monday, Tuesday, Wednesday, Thursday
 
@@ -868,7 +868,7 @@ Hours Worked: 9, 10, 12, 8, 13, 4
 
 Normal working hours per day is 8 hours. Normal rate per hour is $15. Overtime rate up to 9 hours a day at single rate and over 9 hours in a day at double rate or up to 48 hours in a week at single rate and over 48 hours in a week at double rate whichever is beneficial to a worker. **[05]**
 
-- **c)** What will be the earnings of a worker at $7.50 per hour when he takes 140 hours to do a volume of work for which the standard time allowed is 200 hours? The plan of payment of bonus is on a sliding scale as under:
+- (c) What will be the earnings of a worker at $7.50 per hour when he takes 140 hours to do a volume of work for which the standard time allowed is 200 hours? The plan of payment of bonus is on a sliding scale as under:
     Within the first 20% of savings in standard time, bonus is...........30% of time saved.
     Within the second 10% of savings in standard time, bonus is.......40% of time saved.
     Within the third 40% savings in standard time, bonus is...............50% of time saved.
@@ -880,18 +880,18 @@ Normal working hours per day is 8 hours. Normal rate per hour is $15. Overtime r
 
 **Tracking Ref:** Course Code ACC 310 | BBA 6th Semester 2022
 
-- **4 (a)** State what do you understand by "time-keeping". What purposes does it serve? **[2]**
-- **(b)** How productivity is related with labour costs? Explain. **[2]**
-- **c)** Calculate total monthly remuneration of three workers, A, B, and C, from the following data:
+- (a) State what do you understand by "time-keeping". What purposes does it serve? **[02]**
+- (b) How productivity is related with labour costs? Explain. **[02]**
+- (c) Calculate total monthly remuneration of three workers, A, B, and C, from the following data:
     i. Standard production per month per worker: 2,000 units
     ii. Actual production during the month: A: 1,700 units; B: 1,500 units; C: 1,900 units.
     iii. Piece work rate is taka 0.05 per unit
     iv. Additional production bonus is taka 10 for each percentage of actual production exceeding 80% actual production over standard (e.g., 79% nil, 81% taka 10, 82% taka 20, and so on).
     v. Fixed dearness allowance: taka 100 per month.
 
-- **(d)** Standard production for an employee in the Finishing Department is 20 units per hour in an 8-hour day. The hourly wage rate is 100 Taka. Calculate the employee's earnings under each of the following conditions:
+- (d) Standard production for an employee in the Finishing Department is 20 units per hour in an 8-hour day. The hourly wage rate is 100 Taka. Calculate the employee's earnings under each of the following conditions:
 
-- **i.** If an incentive plan is used, with the worker receiving 90% of time saved each day, and records indicate:
+- (i) If an incentive plan is used, with the worker receiving 90% of time saved each day, and records indicate:
 
 $$
 \renewcommand{\arraystretch}{1.2}
@@ -908,8 +908,8 @@ $$
     \end{array}
 $$
 
-- **ii.** If the 100% percent bonus plan is used and 840 units are produced in a 40-hour week.
-- **iii.** If an employee plan is used, providing an hourly rate increase of 5% for all hours worked each day that quota production is achieved and records indicate:
+- (i) i.** If the 100% percent bonus plan is used and 840 units are produced in a 40-hour week.
+- (i) ii.** If an employee plan is used, providing an hourly rate increase of 5% for all hours worked each day that quota production is achieved and records indicate:
 
 $$
 \renewcommand{\arraystretch}{1.2}
@@ -926,7 +926,7 @@ $$
     \end{array}
 $$
 
-**[5]**
+**[05]**
 
 ---
 
@@ -934,7 +934,7 @@ $$
 
 **Tracking Ref:** Course Code ACC 310 | BBA 6th Semester 2021
 
-- **2. (a)** J. Martin employed by the Beach City Canning Company, submitted the following labour data for the first week of June:
+- (a) J. Martin employed by the Beach City Canning Company, submitted the following labour data for the first week of June:
 
 $$
 \renewcommand{\arraystretch}{1.2}
@@ -951,11 +951,11 @@ $$
 
 **Requirement:** Prepare a schedule showing Martin's weekly earnings, the effective hourly rate, and the labour cost per unit, assuming a 100 percent bonus plan with a base wage of $15 per hour and a standard production rate of 30 units per hour. (Round off the bonus percentage to two decimal places) **[04]**
 
-- **(b)** Standard production for an employee in the Assembly Department is 20 units per hour in an 8-hour day. The hourly wage rate is $10.
+- (b) Standard production for an employee in the Assembly Department is 20 units per hour in an 8-hour day. The hourly wage rate is $10.
 
 **Requirement:** Compute the employee's earnings under each of the following conditions (carrying all computations to three decimal places):
 
-- **(i)** If an incentive plan is used, with the worker receiving 80% of the time saved each day, and record indicate:
+- (i) If an incentive plan is used, with the worker receiving 80% of the time saved each day, and record indicate:
 
 $$
 \renewcommand{\arraystretch}{1.2}
@@ -972,8 +972,8 @@ $$
     \end{array}
 $$
 
-- **(ii)** If the 100 percent bonus plan is used, and 840 units are produced in a 40 hours week.
-- **(iii)** If an incentive plan is used, providing an hourly rate increase of 5% for all hours worked each day that quota production is achieved, and record indicate:
+- (i) i)** If the 100 percent bonus plan is used, and 840 units are produced in a 40 hours week.
+- (i) ii)** If an incentive plan is used, providing an hourly rate increase of 5% for all hours worked each day that quota production is achieved, and record indicate:
 
 $$
 \renewcommand{\arraystretch}{1.2}
@@ -992,7 +992,7 @@ $$
 
 **[06]**
 
-- **(c)** Calculate the earnings payable to a worker from the following information:
+- (c) Calculate the earnings payable to a worker from the following information:
 
 $$
 \renewcommand{\arraystretch}{1.2}
@@ -1007,7 +1007,7 @@ $$
 
 Normal working hours per day is 8 hours. Normal rate per hour is $15. Overtime rate up to 9 hours a day at single rate and over 9 hours in a day at double rate or up to 48 hours in a week at single rate and over 48 hours in a week at double rate whichever is beneficial to a worker. **[05]**
 
---------------------------------------------------------------------------------
+---
 
 ## Chapter 5: Overhead Costing
 
@@ -1015,8 +1015,8 @@ Normal working hours per day is 8 hours. Normal rate per hour is $15. Overtime r
 
 **Tracking Ref:** Course Code ACC 304 | BBA 5th Semester 2024
 
-- **6. a)** Define overhead cost. Explain different types of overhead cost. **[03]**
-- **b)** XYZ company has decided to distribute the cost of service departments by algebraic method. The production departments are Department A and Department B. The service departments are Boiler house and Pump room. The monthly data are:
+- (a) Define overhead cost. Explain different types of overhead cost. **[03]**
+- (b) XYZ company has decided to distribute the cost of service departments by algebraic method. The production departments are Department A and Department B. The service departments are Boiler house and Pump room. The monthly data are:
 
 $$
 \renewcommand{\arraystretch}{1.2}
@@ -1058,7 +1058,7 @@ Compute the total factory overhead of production department A and production dep
 
 **Tracking Ref:** Course Code ACC 304 | BBA 5th Semester 2023
 
-- **5. a)** Global Manufacturing Company is divided into four departments: A, B, and C are production departments and D is service department. The expenses for a period are as follows:
+- (a) Global Manufacturing Company is divided into four departments: A, B, and C are production departments and D is service department. The expenses for a period are as follows:
 
 Particulars - Taka
 
@@ -1098,10 +1098,10 @@ $$
 
 **Required:**
 
-- **(i)** Apportion the expenses among the various departments by the most equitable method.
-- **(ii)** Re-apportion the costs of service department to the production departments based on 7:8:5.
-- **(iii)** Ascertain the overhead rates per hour for the production department. **[08]**
-- **b)** A factory has three production departments and two service departments. The following is the summary of primary distribution of overheads:
+- (i) Apportion the expenses among the various departments by the most equitable method.
+- (i) i)** Re-apportion the costs of service department to the production departments based on 7:8:5.
+- (i) ii)** Ascertain the overhead rates per hour for the production department. **[08]**
+- (b) A factory has three production departments and two service departments. The following is the summary of primary distribution of overheads:
 
 Production departments: A (TK 20,000), B (15,000), C (10,000)
 
@@ -1131,9 +1131,9 @@ Show how the expense of the two service departments are to be charged to the pro
 
 If the cost of materials consumed on Job No. 253 is TK 2000 and labor cost amount to TK 1650. Ascertain the production cost by the following methods of allocating overheads:
 
-- **i.** Percentage on direct wages
-- **ii.** Machine hour rate
-- **iii.** Direct labor hour rate
+- (i) Percentage on direct wages
+- (i) i.** Machine hour rate
+- (i) ii.** Direct labor hour rate
 
 Presume the labor hours worked for the job were 1650 hours and hours of machine operated for the job were 1200 hours. **[15]**
 
@@ -1143,9 +1143,9 @@ Presume the labor hours worked for the job were 1650 hours and hours of machine 
 
 **Tracking Ref:** Course Code ACC 310 | BBA 6th Semester 2022
 
-- **6. a)** What is overhead? How do you classify overhead function wise? Cite example. **[4]**
-- **b)** Distinguish between cost allocation and cost apportionment. **[2]**
-- **c)** A manufacturing company has two production departments and three service departments. Overheads allocated for a period to these departments are as follows:
+- (a) What is overhead? How do you classify overhead function wise? Cite example. **[04]**
+- (b) Distinguish between cost allocation and cost apportionment. **[02]**
+- (c) A manufacturing company has two production departments and three service departments. Overheads allocated for a period to these departments are as follows:
 
 $$
 \renewcommand{\arraystretch}{1.2}
@@ -1183,8 +1183,8 @@ $$
 
 You are required to show the total overheads chargeable to the two production departments by using:
 
-- **i.** Repeated distribution method, and
-- **ii.** Simultaneous equation method. **[9]**
+- (i) Repeated distribution method, and
+- (i) i.** Simultaneous equation method. **[09]**
 
 ---
 
@@ -1192,7 +1192,7 @@ You are required to show the total overheads chargeable to the two production de
 
 **Tracking Ref:** Course Code ACC 310 | BBA 6th Semester 2021
 
-- **5. (a)** National Company is divided into four departments: A, B, and C are production departments and D is service departments. The expenses for a period are as follows:
+- (a) National Company is divided into four departments: A, B, and C are production departments and D is service departments. The expenses for a period are as follows:
 
 $$
 \renewcommand{\arraystretch}{1.2}
@@ -1240,10 +1240,10 @@ $$
 
 *Requirements:*
 
-- **(i)** Apportion the expenses among the various departments by the most equitable method.
-- **(ii)** Re-apportion the costs of service department to the production departments based on 6:4:3.
-- **(iii)** Ascertain the rates per hour for the production department. **[08]**
-- **(b)** A factory has three production departments and two service departments. The following is the summary of primary distribution of overheads:
+- (i) Apportion the expenses among the various departments by the most equitable method.
+- (i) i)** Re-apportion the costs of service department to the production departments based on 6:4:3.
+- (i) ii)** Ascertain the rates per hour for the production department. **[08]**
+- (b) A factory has three production departments and two service departments. The following is the summary of primary distribution of overheads:
 
 $$
 \renewcommand{\arraystretch}{1.2}
@@ -1275,7 +1275,7 @@ $$
 
 Show how the expense of the two service departments are to be charged to the production departments under 'simultaneous equation' method. **[07]**
 
---------------------------------------------------------------------------------
+---
 
 ## Chapter 6: Job Order and Batch Costing
 
@@ -1339,9 +1339,9 @@ $$
 
 **Required:**
 
-- **i.** Prepare journal entries to summarize the 2024 transactions (ignore explanations). (06)
-- **ii.** Compute the amount of under allocated or over allocated manufacturing overhead for the year. (02)
-- **iii.** Dispose of the overhead difference using the following two methods: a. Write-off directly to Cost of Goods Sold. b. Proration based on the amount of overhead already allocated in the ending balances of WIP, Finished Goods, and COGS. (04) Briefly evaluate which disposal method provides a more accurate representation of the balance sheet at year-end and why. (03) **[15]**
+- (i) Prepare journal entries to summarize the 2024 transactions (ignore explanations). (06)
+- (i) i.** Compute the amount of under allocated or over allocated manufacturing overhead for the year. (02)
+- (i) ii.** Dispose of the overhead difference using the following two methods: a. Write-off directly to Cost of Goods Sold. b. Proration based on the amount of overhead already allocated in the ending balances of WIP, Finished Goods, and COGS. (04) Briefly evaluate which disposal method provides a more accurate representation of the balance sheet at year-end and why. (03) **[15]**
 
 ---
 
@@ -1390,13 +1390,13 @@ $$
 
 **Required:**
 
-- **i)** Prepare an overview diagram of the job-costing system at the University of Chicago Press.
-- **ii)** Prepare journal entries to summarize the 2024 transactions. As your final entry, dispose of the year-end under or over-allocated manufacturing overhead as a write-off to Cost of Goods Sold. Number your entries. Explanations for each entry may be omitted.
-- **iii)** How did the University of Chicago Press perform in 2024? **[15]**
+- (i) Prepare an overview diagram of the job-costing system at the University of Chicago Press.
+- (i) i)** Prepare journal entries to summarize the 2024 transactions. As your final entry, dispose of the year-end under or over-allocated manufacturing overhead as a write-off to Cost of Goods Sold. Number your entries. Explanations for each entry may be omitted.
+- (i) ii)** How did the University of Chicago Press perform in 2024? **[15]**
 
 ### 2024 Examination - Question 6
 
-- **6. c)** Rowan Company produces pipes for concert quality organs. Each job is unique. In April 2025, it completed all outstanding orders, and then, in May 2025, it worked on only two jobs, A and B:
+- (c) Rowan Company produces pipes for concert quality organs. Each job is unique. In April 2025, it completed all outstanding orders, and then, in May 2025, it worked on only two jobs, A and B:
 
 **Rowan Company, May 2025**
 
@@ -1415,10 +1415,10 @@ $$
 
 Direct manufacturing labor is paid at the rate of $25 per hour. Manufacturing overhead costs are allocated at a budgeted rate of $22 per direct manufacturing labor-hour. Only Job A was completed in May.
 
-- **i)** Calculate the total cost for job A.
-- **ii)** 1600 pipes were produced for Job A. Calculate the cost per pipe.
-- **iii)** Prepare the journal entry transferring Job A to finished goods.
-- **iv)** What is the ending balance in the Work-in-progress Control account? **[07]**
+- (i) Calculate the total cost for job A.
+- (i) i)** 1600 pipes were produced for Job A. Calculate the cost per pipe.
+- (i) ii)** Prepare the journal entry transferring Job A to finished goods.
+- (i) v)** What is the ending balance in the Work-in-progress Control account? **[07]**
 
 ### 2024 Examination - Question 7
 
@@ -1433,7 +1433,7 @@ Direct manufacturing labor is paid at the rate of $25 per hour. Manufacturing ov
 
 **Tracking Ref:** Course Code ACC 310 | BBA 6th Semester 2022
 
-- **5.a)** White Company has two departments, Cutting and Finishing. The company uses a Job-order costing system and computes a predetermined overhead rate in each department. The cutting department bases its rate on machine hours and the Finishing department bases its rate on direct labor hours. At the beginning of the year, the company made the following estimates:
+- (a) White Company has two departments, Cutting and Finishing. The company uses a Job-order costing system and computes a predetermined overhead rate in each department. The cutting department bases its rate on machine hours and the Finishing department bases its rate on direct labor hours. At the beginning of the year, the company made the following estimates:
 
 $$
 \renewcommand{\arraystretch}{1.2}
@@ -1447,9 +1447,9 @@ $$
     \end{array}
 $$
 
-**Required:** Compute the predetermined overhead rate to be used in each department. **[4]**
+**Required:** Compute the predetermined overhead rate to be used in each department. **[04]**
 
-- **b)** Assume that the overhead rates that you computed in (a) above are in effect. The Job cost sheet for Job 203, which was started and completed during the year, showed the following:
+- (b) Assume that the overhead rates that you computed in (a) above are in effect. The Job cost sheet for Job 203, which was started and completed during the year, showed the following:
 
 $$
 \renewcommand{\arraystretch}{1.2}
@@ -1462,10 +1462,10 @@ $$
     \end{array}
 $$
 
-Compute the total manufacturing cost assigned to Job 203. **[3]**
+Compute the total manufacturing cost assigned to Job 203. **[03]**
 
-- **c)** Would you expect substantially different amounts of overhead cost to be assigned to some jobs if the company used a plant wide-overhead rate based on direct labor-hours, rather than using departmental rates? Explain. No computations are necessary. **[3]**
-- **d)** Hellman Corporation uses job order costing and has two production departments, M and A. Budgeted manufacturing costs for 2022 were as follows:
+- (c) Would you expect substantially different amounts of overhead cost to be assigned to some jobs if the company used a plant wide-overhead rate based on direct labor-hours, rather than using departmental rates? Explain. No computations are necessary. **[03]**
+- (d) Hellman Corporation uses job order costing and has two production departments, M and A. Budgeted manufacturing costs for 2022 were as follows:
 
 $$
 \renewcommand{\arraystretch}{1.2}
@@ -1491,7 +1491,7 @@ Total: 20,000
 
 Hellman applied factory overhead to production orders on the basis of direct labor cost, using departmental rate predetermined at the beginning of the year on the basis of annual budget.
 
-**Required:** Determine the manufacturing cost associated with job 432 of 2022. **[5]**
+**Required:** Determine the manufacturing cost associated with job 432 of 2022. **[05]**
 
 ---
 
@@ -1499,7 +1499,7 @@ Hellman applied factory overhead to production orders on the basis of direct lab
 
 **Tracking Ref:** Course Code ACC 310 | BBA 6th Semester 2021
 
-- **3. (a)** Moody Corporation uses a Job order costing system with a plant-wide overhead rate based on machine-hours. At the beginning of the year, the company made the following estimates:
+- (a) Moody Corporation uses a Job order costing system with a plant-wide overhead rate based on machine-hours. At the beginning of the year, the company made the following estimates:
 
 $$
 \renewcommand{\arraystretch}{1.2}
@@ -1516,8 +1516,8 @@ $$
 
 *Requirements:*
 
-- **(i)** Compute the pre-determined overhead rate.
-- **(ii)** During the year Job 400 was started and completed. The following information was available with respect to this Job:
+- (i) Compute the pre-determined overhead rate.
+- (i) i)** During the year Job 400 was started and completed. The following information was available with respect to this Job:
 
 $$
 \renewcommand{\arraystretch}{1.2}
@@ -1534,8 +1534,8 @@ $$
 
 Compute the total manufacturing cost assigned to job 400
 
-- **(iii)** During the year, the company worked a total of 146,000 machine-hours on all jobs and incurred actual manufacturing overhead costs $1,400,000. What was the amount is of under applied and over applied overhead for the year? If this amount were closed out entirely to cost of goods sold, would the journal entry increase or decrease the operating income? **[07]**
-- **(b)** Mullin Machine works collects its cost data by the Job order cost accumulation procedure. For Job 909, the following data are available:
+- (i) ii)** During the year, the company worked a total of 146,000 machine-hours on all jobs and incurred actual manufacturing overhead costs $1,400,000. What was the amount is of under applied and over applied overhead for the year? If this amount were closed out entirely to cost of goods sold, would the journal entry increase or decrease the operating income? **[07]**
+- (b) Mullin Machine works collects its cost data by the Job order cost accumulation procedure. For Job 909, the following data are available:
 
 $$
 \renewcommand{\arraystretch}{1.2}
@@ -1556,9 +1556,9 @@ Factory overhead is applied at the rate of $7.50 per direct labor hour.
 
 *Requirements:*
 
-- **(i)** Enter the appropriate information on a Job order cost sheet.
-- **(ii)** Determine the sales price of the job, assuming that it was contracted with a markup of 40% of cost. **[04]**
-- **(c)** Hellman Corporation uses job order costing and has two production departments, M and A. Budgeted manufacturing costs for 2022 were as follows:
+- (i) Enter the appropriate information on a Job order cost sheet.
+- (i) i)** Determine the sales price of the job, assuming that it was contracted with a markup of 40% of cost. **[04]**
+- (c) Hellman Corporation uses job order costing and has two production departments, M and A. Budgeted manufacturing costs for 2022 were as follows:
 
 $$
 \renewcommand{\arraystretch}{1.2}
@@ -1600,7 +1600,7 @@ Hellman applied factory overhead to production orders on the basis of direct lab
 
 ### 2021 Examination - Question 6
 
-- **6. (a)** The following direct costs were incurred on Job No. 2390 of ABC Company:
+- (a) The following direct costs were incurred on Job No. 2390 of ABC Company:
     Materials: $4,010
     Wages:
     Dept. A – 60 hours @ $3 per hour
@@ -1625,11 +1625,11 @@ Estimated at $20,000 for 10,000 normal working hours.
 
 Calculate the cost of Job No. 2390 and the price to give profit of 25% on selling price. **[09]**
 
-- **(b)** Component 89-X is made entirely in cost center 75. Material cost is $0.06 per component and each component takes 10 minutes to produce. The machine operator is paid $0.72 per hour and the machine hour rate is $1.50. The setting up of the machine to produce component 89-X takes 2 hours 20 minutes.
+- (b) Component 89-X is made entirely in cost center 75. Material cost is $0.06 per component and each component takes 10 minutes to produce. The machine operator is paid $0.72 per hour and the machine hour rate is $1.50. The setting up of the machine to produce component 89-X takes 2 hours 20 minutes.
     On the basis of this information, prepare cost sheet showing the production and setting up cost, both in total and per component, assuming a batch:
     (i) 10 components, (ii) 100 components and (iii) 1,000 components is produced. **[06]**
 
---------------------------------------------------------------------------------
+---
 
 ## Chapter 7: Additional Topics / Short Notes
 

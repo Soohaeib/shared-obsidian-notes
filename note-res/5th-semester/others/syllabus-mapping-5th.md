@@ -1,6 +1,6 @@
 ---
 aliases:
-  - Semester Syllabus Mapping
+  - Syllabus Mapping (5th)
   - ACC Course Tracker
 tags:
   - syllabus

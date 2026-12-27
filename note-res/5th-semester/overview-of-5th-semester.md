@@ -18,7 +18,7 @@ title: BBA 5th Semester 2026
 
 > [!important] Redirection to specific PYQs:
 > 1. [[PYQ ACC 301]]
-> 2. [[PYQ ACC 302]]
+> 2. [[BBA Study/5th Semester/Sorted PYQs/PYQ ACC 302]]
 > 3. [[PYQ ACC 303]]
 > 4. [[PYQ ACC 304]]
 > 5. [[PYQ ACC 305]]

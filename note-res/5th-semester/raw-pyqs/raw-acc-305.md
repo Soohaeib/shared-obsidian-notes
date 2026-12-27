@@ -1,8 +1,8 @@
 ---
 publish: true
+title: PYQ — ACC 305 Auditing and Assurance
+tags: [bba, 5th-semester, acc-305, raw-pyq]
 ---
-
-# Auditing and Assurance
 
 **Institution:** University of Chittagong | **Department:** Department of Accounting
 

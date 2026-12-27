@@ -39,20 +39,24 @@ BBA Study/
 │   └── Overview of References.md       # Opens when clicking the central Sun
 ├── 4th Semester/
 │   ├── Overview of 4th Semester.md
-│   ├── pyq-bcc-206.md
-│   └── others/
-│       └── syllabus-4th-semester.md
+│   ├── Others/
+│   │   └── Syllabus 4th Semester.md
+│   ├── Sorted PYQs/
+│   │   └── PYQ BCC 206.md
+│   └── Raw PYQs/
+│       └── Raw BCC 206.md
 ├── 5th Semester/
 │   ├── Overview of 5th Semester.md
-│   ├── pyq-acc-301.md
-│   └── others/
-│       ├── syllabus-5th-semester.md
-│       ├── semester-syllabus-mapping.md
-│       └── raw-pyqs/
-│           └── raw-acc-301.md
+│   ├── Others/
+│   │   ├── Syllabus 5th Semester.md
+│   │   └── Syllabus Mapping (5th).md
+│   ├── Sorted PYQs/
+│   │   └── PYQ ACC 301.md
+│   └── Raw PYQs/
+│       └── Raw ACC 301.md
 └── 6th Semester/
-    └── others/
-        └── syllabus-6th-semester.md
+    └── Others/
+        └── Syllabus 6th Semester.md
 ```
 
 ### Ring Completion Targets
@@ -62,7 +66,7 @@ On the landing page, each semester's dotted ring reflects upload progress based 
 | :--- | :--- | :---: |
 | Overview | `overview-of-*` | 1 |
 | Syllabus | `syllabus-*` | 1 |
-| Syllabus Mapping | `*syllabus-mapping*` | 1 |
+| Syllabus Mapping | `syllabus-mapping*` | 1 |
 | Chapter-Grouped PYQs | `pyq-*` | 5 |
 | Year-Grouped Raw PYQs | `raw-*` | 5 |
 
@@ -93,16 +97,16 @@ The reader's **Contents** panel displays Markdown hash badges (`#`, `##`, `###`,
 
 ## 4. Past Year Questions (PYQ) Formatting
 
-The reader detects PYQ notes automatically by path (`pyq-*.md`, `raw-pyqs/*.md`, `raw-*-*.md`) or heading structure. Following the template below activates **icon-only raw Markdown copy buttons** for every Year/Chapter, Question, and individual `(a)`, `(b)`, `(c)` part.
+The reader detects PYQ notes automatically by path (`Sorted PYQs/PYQ *.md` and `Raw PYQs/Raw *.md`) or heading structure. Following the template below activates **icon-only raw Markdown copy buttons** for every Year/Chapter, Question, and individual `(a)`, `(b)`, `(c)` part.
 
-### Year-Grouped Template (`raw-acc-301.md`)
+### Raw PYQ Template (`Raw ACC 301.md`)
 
 ```markdown
 ---
 publish: true
 ---
 
-## 2025
+## 2025 Final Examination
 
 ### Question 1
 
@@ -126,18 +130,18 @@ publish: true
 **Required:** Prepare the journal entries. **[03]**
 ```
 
-### Chapter-Grouped Template (`pyq-bcc-206.md`)
+### Sorted PYQ Template (`PYQ BCC 206.md`)
 
 Use `## Chapter 1: Topic Name` instead of `## 2025`, and `### 2025 Examination - Question 1` (or `### Question 1`).
 
 ### Critical PYQ Rules
-- **Top-level parts MUST use list bullets:** Write `- (a) ...` or `- **(a)** ...`, **never** bare `(a) ...` paragraphs. Only list items receive per-part raw Markdown copy buttons.
+- **Top-level parts MUST use list bullets:** Write `- (a) ...`, **never** bold the part label or use a bare `(a) ...` paragraph. Only list items receive per-part raw Markdown copy buttons.
 - **Keep `H2` headings starting with a year (`## 2025`) or `Chapter` (`## Chapter 1: ...`)** so the copy-section button attaches.
 - **Keep `H3` headings as `### Question N` or `### YYYY ... - Question N`** so the copy-question button attaches.
 - **Exam Directives:** Start directive lines with bold labels ending in a colon so the reader styles them as badges:
   `**Required:**`, `**Instructions:**`, `**Requirements:**`, `**Data:**`, `**Scenario:**`, `**Note:**`, `**Additional Information:**`, `**Given:**`, `**Case:**`.
 - **Mark Badges:** Wrap marks in bold brackets at the end of a prompt: `**[03]**`, `**[05]**`, or `**[10 Marks]**`.
-- **Nested sub-items:** Use `- i.`, `- ii.`, `- iii.` inside blockquotes or indented under a part.
+- **Nested sub-items:** Indent nested list items by exactly four spaces, for example `    - i. ...`.
 
 ---
 
