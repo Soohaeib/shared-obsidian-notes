@@ -943,6 +943,50 @@ body.theme-light aside.obsidian-sidebar.right {
   box-shadow: 0 16px 40px rgba(24, 16, 44, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.78) !important;
 }
 
+/* Lighter glass blur on phones (<= 768px) and low-RAM / Save-Data devices */
+@media (max-width: 768px) {
+  .note-header-card {
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+  aside.obsidian-sidebar.left,
+  aside.obsidian-sidebar.right {
+    background-color: rgba(20, 20, 28, 0.84) !important;
+    backdrop-filter: blur(10px) saturate(125%) !important;
+    -webkit-backdrop-filter: blur(10px) saturate(125%) !important;
+  }
+  body.theme-light aside.obsidian-sidebar.left,
+  body.theme-light aside.obsidian-sidebar.right {
+    background-color: rgba(248, 247, 255, 0.88) !important;
+    backdrop-filter: blur(10px) saturate(125%) !important;
+    -webkit-backdrop-filter: blur(10px) saturate(125%) !important;
+  }
+}
+
+html.perf-lite .note-header-card {
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+html.perf-lite aside.obsidian-sidebar.left,
+html.perf-lite aside.obsidian-sidebar.right {
+  background-color: rgba(20, 20, 28, 0.82) !important;
+  backdrop-filter: blur(10px) saturate(125%) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(125%) !important;
+}
+html.perf-lite body.theme-light aside.obsidian-sidebar.left,
+html.perf-lite body.theme-light aside.obsidian-sidebar.right {
+  background-color: rgba(248, 247, 255, 0.86) !important;
+  backdrop-filter: blur(10px) saturate(125%) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(125%) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  aside.obsidian-sidebar.left,
+  aside.obsidian-sidebar.right {
+    transition: none !important;
+  }
+}
+
 /* Superscript Mathematical Footnotes (Obsidian Style — No Box/Brackets) */
 .markdown-rendered sup.footnote-ref,
 article#note-article sup.footnote-ref {

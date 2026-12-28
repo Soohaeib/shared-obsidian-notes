@@ -32,6 +32,17 @@
       this.themeMode = localStorage.getItem('obsidian_theme_mode') || localStorage.getItem('obsidian_theme') || 'dark';
       this.theme = this.themeMode;
 
+      // Local-only, privacy-safe performance hint (no tracking or storage)
+      const navConn = (typeof navigator !== 'undefined') ? (navigator.connection || navigator.mozConnection || navigator.webkitConnection) : null;
+      this.isLowEndOrSaveData = (typeof navigator !== 'undefined') && (
+        (typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 4) ||
+        (typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 4) ||
+        Boolean(navConn && navConn.saveData)
+      );
+      if (this.isLowEndOrSaveData && typeof document !== 'undefined' && document.documentElement) {
+        document.documentElement.classList.add('perf-lite');
+      }
+
       // Active note state
       this.activeNoteTitle = '';
       this.activeNotePath = '';
@@ -232,6 +243,7 @@
     }
 
     enqueueIdlePrefetch(notePaths) {
+      if (this.isLowEndOrSaveData) return;
       if (!Array.isArray(notePaths) || notePaths.length === 0) return;
       const pending = notePaths.filter(p => !this.noteContents.has(p) && !this.activePrefetches.has(p));
       if (pending.length === 0) return;

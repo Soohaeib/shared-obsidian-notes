@@ -63,6 +63,7 @@ The root `index.html` uses celestial naming internally:
 - **Planets:** Semester folders (`4th-semester`, `5th-semester`, `6th-semester`, ...) rendered with **Sun-lit 3D sphere shading** (day-side highlight facing the Sun, night-side shadow tuned per theme, specular dot, thin rim edge). Orbit pace scales gently with ring completion (`0.001 + (pct/100)*0.0032`). **Reverse cursor attraction** pulls newer/incomplete semesters more strongly (`pullStrength = 0.04 + incompleteFactor * 0.34`, `pullRadius = CURSOR_PULL_RADIUS * (0.78 + incompleteFactor * 0.42)`) so active semesters stay easier to reach.
 - **Dotted Rings:** Progress completion calculated from filename-stem categories (`COMPLETION_TARGETS`: 1 overview, 1 syllabus, 1 mapping, 5 PYQs, 5 raw PYQs).
 - **Atmosphere:** Starfield, shooting stars, and soft cosmic nebula clouds tuned for both dark (`#1c1c1c`) and light themes (violet stars `#5b21b6`, violet shooting stars, `2.0x` nebula cloud alpha, `#f5f3ff` inner corona highlight).
+- **Performance Guardrails:** Caps canvas DPR at `2` (`1.5` on optional Chromium `deviceMemory <= 4` / `hardwareConcurrency <= 4` / `saveData` hints), drops to 26 stars / 30fps without shooting stars in lite mode, and renders a static interactive frame under `prefers-reduced-motion: reduce`.
 
 ### Cache-Busting Convention
 All stylesheets and scripts are linked directly in `site-lib/html/viewer.html` (no duplicate CSS `@import` chain inside `app-custom.css`). Whenever CSS or JS under `site-lib/` changes, bump the `?v=YYYYMMDD` query string in:
@@ -97,7 +98,8 @@ Bold/italic elements inside headings inherit their heading's color (`color: inhe
 ### Reader Nebula Backdrop, Frosted Panels & Performance
 - Both dark and light modes apply a **static multi-stop CSS `radial-gradient` nebula** layered behind a subtle `30px` dot grid on `.obsidian-main-center` (light-mode dot color `rgba(76, 55, 130, 0.085)`).
 - `#note-viewport` keeps a **transparent background** (`transparent !important`) so the underlying nebula wash and dot grid remain clearly visible while scrolling.
-- Floating sidebars use frosted glass (`--sidebar-glass-bg` at `0.68` opacity with `blur(22px) saturate(165%)`; `--header-glass-bg` at `0.72`; light-mode `.panel-section` at `0.36`).
+- Floating sidebars use frosted glass (`--sidebar-glass-bg` at `0.68` opacity with `blur(22px) saturate(165%)`; `--header-glass-bg` at `0.72`; light-mode `.panel-section` at `0.36`). On mobile viewports (`<= 768px`) and optional Chromium `html.perf-lite` devices (`deviceMemory <= 4`, `hardwareConcurrency <= 4`, or `saveData`), sidebar blur relaxes to `blur(10px)` with slightly higher opacity (`0.82`–`0.88`), header blur drops to `6px`, and idle background prefetching is skipped while click/hover loading stays instant.
+- `prefers-reduced-motion: reduce` disables sidebar slide transitions and pauses the landing-page orbit loop.
 - **Performance impact is negligible:** `.obsidian-main-center` is a non-scrolling container (`#note-viewport` scrolls inside it), there is no JavaScript animation loop, and no full-screen `filter: blur()` layer. GPU repaints are avoided during reading/scrolling.
 - Avoid putting `will-change: transform` on floating sidebars or diagram viewports, because browsers rasterize those layers at initial scale and blur text, canvases, and zoomed SVGs.
 

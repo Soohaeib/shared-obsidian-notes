@@ -796,13 +796,23 @@ html_template = r'''<!DOCTYPE html>
 
         const rawBodies = __BODIES_JSON__;
 
+        // Local-only, privacy-safe performance hints (zero tracking or storage)
+        const reducedMotionMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+        let prefersReducedMotion = Boolean(reducedMotionMQ.matches);
+        const navConn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+        const isLiteDevice = (typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 4)
+            || (typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 4)
+            || Boolean(navConn && navConn.saveData);
+
         let width, height;
         function resize() {
             width = window.innerWidth;
             height = window.innerHeight;
-            canvas.width = width * window.devicePixelRatio;
-            canvas.height = height * window.devicePixelRatio;
-            ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+            const maxDpr = isLiteDevice ? 1.5 : 2;
+            const dpr = Math.min(maxDpr, window.devicePixelRatio || 1);
+            canvas.width = Math.round(width * dpr);
+            canvas.height = Math.round(height * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         }
         window.addEventListener('resize', resize);
         resize();
@@ -858,7 +868,10 @@ html_template = r'''<!DOCTYPE html>
             };
         }
         refreshPalette();
-        const themeObserver = new MutationObserver(refreshPalette);
+        const themeObserver = new MutationObserver(() => {
+            refreshPalette();
+            if (prefersReducedMotion && typeof draw === 'function') draw(performance.now());
+        });
         themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme'] });
         themeObserver.observe(document.body, { attributes: true, attributeFilter: ['class', 'data-theme'] });
 
@@ -876,10 +889,10 @@ html_template = r'''<!DOCTYPE html>
         let cursorPos = { x: width / 2, y: height / 2, active: false };
         let time = 0;
         let lastFrameTime = performance.now();
-        const frameInterval = 1000 / 60;
+        const frameInterval = isLiteDevice ? (1000 / 30) : (1000 / 60);
 
         // Background starfield
-        const starfield = Array.from({ length: 45 }, () => ({
+        const starfield = Array.from({ length: isLiteDevice ? 26 : 45 }, () => ({
             x: Math.random() * width,
             y: Math.random() * height,
             radius: Math.random() * 1.2 + 0.4,
@@ -907,15 +920,26 @@ html_template = r'''<!DOCTYPE html>
             });
         }
 
+        let loopScheduled = false;
+        function scheduleNextFrame() {
+            if (prefersReducedMotion || loopScheduled) return;
+            loopScheduled = true;
+            requestAnimationFrame((ts) => {
+                loopScheduled = false;
+                draw(ts);
+            });
+        }
+
         function draw(now = performance.now()) {
-            requestAnimationFrame(draw);
+            if (!prefersReducedMotion) scheduleNextFrame();
             if (document.hidden) return;
 
-            const elapsed = now - lastFrameTime;
-            if (elapsed < frameInterval) return;
-            lastFrameTime = now - (elapsed % frameInterval);
-
-            time += 0.015;
+            if (!prefersReducedMotion) {
+                const elapsed = now - lastFrameTime;
+                if (elapsed < frameInterval) return;
+                lastFrameTime = now - (elapsed % frameInterval);
+                time += isLiteDevice ? 0.03 : 0.015;
+            }
 
             const { cBg, cPlanet, cAccent, cOrbitLine, cText, cTextMuted, cNebulaBlue, cNebulaViolet, font, isLight } = palette;
 
@@ -960,8 +984,10 @@ html_template = r'''<!DOCTYPE html>
 
             // Twinkling starfield (soft cosmic violet specks in light mode, white in dark mode)
             starfield.forEach(star => {
-                star.y -= star.speed;
-                if (star.y < 0) { star.y = height; star.x = Math.random() * width; }
+                if (!prefersReducedMotion) {
+                    star.y -= star.speed;
+                    if (star.y < 0) { star.y = height; star.x = Math.random() * width; }
+                }
                 ctx.beginPath();
                 ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
                 ctx.fillStyle = isLight ? '#5b21b6' : '#ffffff';
@@ -969,8 +995,8 @@ html_template = r'''<!DOCTYPE html>
                 ctx.fill();
             });
 
-            // Minimal falling stars
-            if (now >= nextFallingStarAt && fallingStars.length < 2) {
+            // Minimal falling stars (skipped in lite or reduced-motion mode)
+            if (!isLiteDevice && !prefersReducedMotion && now >= nextFallingStarAt && fallingStars.length < 2) {
                 spawnFallingStar();
                 nextFallingStarAt = now + 2200 + Math.random() * 3600;
             }
@@ -1024,6 +1050,7 @@ html_template = r'''<!DOCTYPE html>
             ctx.restore();
 
             // --- B. GRAVITY, ORBITS & REPULSION ---
+            if (!prefersReducedMotion) {
             bodies.forEach(b1 => {
                 bodies.forEach(b2 => {
                     if (b1 === b2) return;
@@ -1117,6 +1144,7 @@ html_template = r'''<!DOCTYPE html>
                     else if (body.y > height - pad) { body.y = height - pad; body.vy *= -0.3; }
                 }
             });
+            }
 
             // Draw tether lines between the Sun and orbiting planets
             ctx.lineWidth = 1.5;
@@ -1402,6 +1430,7 @@ html_template = r'''<!DOCTYPE html>
                 hoveredBody = getHoveredBody(pos);
             }
             canvas.style.cursor = hoveredBody ? 'pointer' : 'default';
+            if (prefersReducedMotion) draw(performance.now());
         }
 
         function handleDown(e) {
@@ -1545,7 +1574,17 @@ html_template = r'''<!DOCTYPE html>
             }
         });
 
-        // Start solar-system loop
+        if (typeof reducedMotionMQ.addEventListener === 'function') {
+            reducedMotionMQ.addEventListener('change', (ev) => {
+                prefersReducedMotion = Boolean(ev.matches);
+                draw(performance.now());
+            });
+        }
+        window.addEventListener('resize', () => {
+            if (prefersReducedMotion) draw(performance.now());
+        });
+
+        // Start solar-system loop (single static frame if prefers-reduced-motion is enabled)
         draw();
       });
     </script>
