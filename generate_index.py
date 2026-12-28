@@ -1338,19 +1338,21 @@ html_template = r'''<!DOCTYPE html>
                 }
                 ctx.restore();
 
-                // Label
-                const labelOffsetY = body.isSun ? r + 14 : r + 17;
-                ctx.font = `${body.isSun ? 'bold 16px' : '13.5px'} ${font}`;
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'top';
-                ctx.fillStyle = isHovered ? cText : (body.isSun ? cText : cTextMuted);
-                ctx.fillText(body.label, body.x, body.y + labelOffsetY);
+                // Label (Sun stays clean when idle; reveal its label & hint on hover)
+                if (!body.isSun || isHovered) {
+                    const labelOffsetY = body.isSun ? r + 14 : r + 17;
+                    ctx.font = `${body.isSun ? 'bold 16px' : '13.5px'} ${font}`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'top';
+                    ctx.fillStyle = isHovered ? cText : (body.isSun ? cText : cTextMuted);
+                    ctx.fillText(body.label, body.x, body.y + labelOffsetY);
 
-                // Subtle Hub hint only on the Sun
-                if (isHovered && body.isSun && body.url) {
-                    ctx.font = `600 11px ${font}`;
-                    ctx.fillStyle = cAccent;
-                    ctx.fillText('Open Hub', body.x, body.y + labelOffsetY + 21);
+                    // Subtle Hub hint only on the Sun when hovered
+                    if (isHovered && body.isSun && body.url) {
+                        ctx.font = `600 11px ${font}`;
+                        ctx.fillStyle = cAccent;
+                        ctx.fillText('Open Hub', body.x, body.y + labelOffsetY + 21);
+                    }
                 }
             });
         }

@@ -65,7 +65,7 @@
       this._hideLinkPreview = null;
 
       // Pipeline & Render Cache
-      this.rendererVersion = '2027.01.01.tables-v5';
+      this.rendererVersion = '2027.01.04.toc-list-v6';
 
       this.init();
     }
@@ -298,11 +298,16 @@
             .replace(/[ \t]+#+[ \t]*$/, '')
             .trim();
 
-          const slug = plainHeading
+          const baseSlug = plainHeading
             .toLowerCase()
             .replace(/[^\w\s-]/g, '')
             .replace(/\s+/g, '-')
             .replace(/^-+|-+$/g, '') || `heading-${headingLevel}`;
+
+          if (!this._headingSlugCounts) this._headingSlugCounts = new Map();
+          const seenCount = this._headingSlugCounts.get(baseSlug) || 0;
+          this._headingSlugCounts.set(baseSlug, seenCount + 1);
+          const slug = seenCount === 0 ? baseSlug : `${baseSlug}-${seenCount + 1}`;
 
           const safeDataHeading = plainHeading.replace(/"/g, '&quot;');
           return `<h${headingLevel} id="${slug}" data-heading="${safeDataHeading}">${headingText}</h${headingLevel}>`;
@@ -892,6 +897,7 @@
         readingTime = Math.ceil(words / 200);
 
         let processed = this.preprocessObsidianMarkdown(bodyMarkdown);
+        this._headingSlugCounts = new Map();
         renderedHtml = marked.parse(processed);
         renderedHtml = this.postprocessObsidianHtml(renderedHtml);
 
@@ -1442,17 +1448,22 @@
       const root = { depth: 0, children: [] };
       const stack = [root];
 
+      const seenIds = new Map();
+      const nodeById = new Map();
       headings.forEach((h, index) => {
         const headingText = (h.getAttribute('data-heading') || h.innerText || '')
           .replace(/^#{1,6}[ \t]+/, '')
           .replace(/[ \t]+#+[ \t]*$/, '')
           .replace(/\s+/g, ' ')
           .trim();
-        if (!h.id) {
-          h.id = `heading-${index}-${headingText.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`;
-        }
+        const rawId = h.id || `heading-${index}-${headingText.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`;
+        const count = seenIds.get(rawId) || 0;
+        seenIds.set(rawId, count + 1);
+        const uniqueId = count === 0 ? rawId : `${rawId}-${count + 1}`;
+        h.id = uniqueId;
         const depth = parseInt(h.tagName.substring(1), 10);
-        const node = { id: h.id, text: headingText, depth: depth, element: h, children: [] };
+        const node = { id: uniqueId, text: headingText, depth: depth, element: h, children: [] };
+        nodeById.set(uniqueId, node);
 
         while (stack.length > 1 && stack[stack.length - 1].depth >= depth) stack.pop();
         stack[stack.length - 1].children.push(node);
@@ -1524,14 +1535,14 @@
       tocLinks.forEach(link => {
         const labelEl = link.querySelector('.toc-link-text') || link;
         link._rawText = labelEl.textContent;
+        const headingId = link.getAttribute('data-heading-id');
+        link._targetEl = nodeById.get(headingId)?.element || null;
         link.addEventListener('click', (e) => {
           e.preventDefault();
-          const headingId = link.getAttribute('data-heading-id');
-          const targetEl = document.getElementById(headingId);
+          const targetEl = link._targetEl || document.getElementById(headingId);
           if (targetEl) {
             setActiveLink(headingId, false);
             targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            history.replaceState(null, '', `#${headingId}`);
             if (typeof window !== 'undefined' && window.innerWidth <= 768) {
               this.isRightOpen = false;
               this.applyPreferences();

@@ -138,11 +138,38 @@
     postprocess(html) {
       if (!html || typeof html !== 'string') return html;
 
-      // 1. Transform sub-list items starting with (a), **(a)**, a., i., I., **I.**, **i)**, 1), (1), etc. into styled list items
-      const sublistMarkerRegex = /<li>(\s*(?:<p>\s*)?)(?:<(?:strong|b)>)?((?:\([a-zA-Z0-9ivxlcdmIVXLCDM]+\)|(?:[a-zA-Z]|\d+|[ivxlcdmIVXLCDM]+)[\.\)])(?:\s*[-–—]\s*)?)(?:<\/(?:strong|b)>)?[ \t]*/g;
-      html = html.replace(sublistMarkerRegex, (match, pTag, marker) => {
-        const cleanMarker = marker.trim().replace(/[-–—]$/, '').trim();
-        return `<li class="sublist-item">${pTag || ''}<span class="sublist-marker">${cleanMarker}</span> `;
+      // 1. Transform sub-list items ONLY inside <ul> (never <ol>), so numbered bibliographies
+      //    and syllabus lists (e.g. "2. G.M. Meier", "3. M. Gillis") keep their real numbers.
+      const markerAtStartRe = /^(?:<(?:strong|b)>)?((?:\([a-zA-Z0-9ivxlcdmIVXLCDM]+\)|(?:[a-zA-Z]|\d+|[ivxlcdmIVXLCDM]+)[\.\)])(?:\s*[-–—]\s*)?)(?:<\/(?:strong|b)>)?([ \t]+)/;
+      const listStack = [];
+      html = html.replace(/<\/?(?:ul|ol)\b[^>]*>|<li>(\s*(?:<p>\s*)?)([^\n<]*(?:<(?:strong|b)>[^<]*<\/(?:strong|b)>)?[^\n<]*)/gi, (match, pTag, afterLi) => {
+        const lower = match.toLowerCase();
+        if (lower.startsWith('<ul')) {
+          listStack.push('ul');
+          return match;
+        }
+        if (lower.startsWith('<ol')) {
+          listStack.push('ol');
+          return match;
+        }
+        if (lower.startsWith('</ul') || lower.startsWith('</ol')) {
+          listStack.pop();
+          return match;
+        }
+        // Only apply custom sublist badges inside unordered <ul> lists
+        if (listStack[listStack.length - 1] !== 'ul') {
+          return match;
+        }
+        const m = (afterLi || '').match(markerAtStartRe);
+        if (!m) return match;
+        const rawMarker = m[1];
+        const cleanMarker = rawMarker.trim().replace(/[-–—]$/, '').trim();
+        const remainder = (afterLi || '').slice(m[0].length);
+        // Guard against single uppercase author initial followed by another initial (e.g. "M. P. Todaro")
+        if (/^[A-Z]\.$/.test(cleanMarker) && /^[A-Z]\.\s/.test(remainder)) {
+          return match;
+        }
+        return `<li class="sublist-item">${pTag || ''}<span class="sublist-marker">${cleanMarker}</span> ${remainder}`;
       });
 
       // 2. Identify and style question section headers (**Required:**, **Instructions:**, **Data:**, etc.)
