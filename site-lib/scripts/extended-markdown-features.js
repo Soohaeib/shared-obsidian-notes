@@ -54,11 +54,82 @@
       // 5. Ensure non-list text following a list item starts on its own paragraph block
       text = text.replace(/([ \t]*(?:[-*+]|\d+[\.\)]|[a-zA-Z][\.\)]|[ivxlcdmIVXLCDM]+[\.\)])\s+[^\n\r]+)\r?\n([^\s\-*+\d>#`~|][^\n\r]*)/g, '$1\n\n$2');
 
-      // 6. Ensure markdown tables have clean blank lines before and after
-      text = text.replace(/([^\n\r])\r?\n([ \t]*\|?[^\n\r|]+\|[^\n\r]+\r?\n[ \t]*\|?[\s\-:|]+\|?)/g, '$1\n\n$2');
-      text = text.replace(/(\|[^\n\r]+\|)\r?\n([^\s|#\-*+\d>])/g, '$1\n\n$2');
+      // 6. Ensure markdown tables have clean blank lines before and after without ever splitting rows
+      text = this.ensureTableBoundaries(text);
 
       return text;
+    }
+
+    /**
+     * Line-by-line Markdown table boundary normalizer.
+     * Adds a blank line before a table header and after the last table row when
+     * attached directly to non-table text, while NEVER splitting header, separator,
+     * or body rows apart (works for both leading-pipe and bare-pipe GFM tables).
+     */
+    ensureTableBoundaries(text) {
+      if (!text || typeof text !== 'string') return text;
+      const lines = text.split(/\r?\n/);
+      const isSeparator = (line) => /^\s*(?:>\s*)?\|?(?:\s*:?-{3,}:?\s*\|)+\s*:?-{0,}:?\s*\|?\s*$/.test(line) && line.includes('-');
+      const isTableRow = (line) => {
+        const trimmed = line.replace(/^\s*>\s*/, '').trim();
+        return trimmed.length > 0 && trimmed.includes('|') && !/^```|^~~~/.test(trimmed);
+      };
+
+      const out = [];
+      let i = 0;
+      let inFence = false;
+
+      while (i < lines.length) {
+        const cur = lines[i];
+        if (/^\s*(?:`{3,}|~{3,})/.test(cur)) {
+          inFence = !inFence;
+          out.push(cur);
+          i++;
+          continue;
+        }
+        if (inFence) {
+          out.push(cur);
+          i++;
+          continue;
+        }
+
+        // Detect genuine table start: current line has '|', next line is a GFM separator row
+        if (i + 1 < lines.length && isTableRow(cur) && isSeparator(lines[i + 1])) {
+          const prev = out.length > 0 ? out[out.length - 1] : '';
+          const curIsQuote = /^\s*>/.test(cur);
+          const prevIsQuote = /^\s*>/.test(prev);
+          if (prev.trim() !== '' && !(curIsQuote && prevIsQuote && prev.replace(/^\s*>\s*/, '').trim() === '')) {
+            out.push(curIsQuote && prevIsQuote ? '>' : '');
+          }
+          // Emit header + separator + all contiguous body rows untouched
+          out.push(lines[i]);
+          out.push(lines[i + 1]);
+          i += 2;
+          while (i < lines.length && isTableRow(lines[i])) {
+            const rowIsQuote = /^\s*>/.test(lines[i]);
+            if (curIsQuote !== rowIsQuote) break;
+            out.push(lines[i]);
+            i++;
+          }
+          // Ensure a blank line after the table if followed directly by non-empty prose
+          if (i < lines.length && lines[i].trim() !== '') {
+            const nextIsQuote = /^\s*>/.test(lines[i]);
+            if (curIsQuote && nextIsQuote) {
+              if (lines[i].replace(/^\s*>\s*/, '').trim() !== '') {
+                out.push('>');
+              }
+            } else if (!curIsQuote) {
+              out.push('');
+            }
+          }
+          continue;
+        }
+
+        out.push(cur);
+        i++;
+      }
+
+      return out.join('\n');
     }
 
     /**

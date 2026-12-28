@@ -65,7 +65,7 @@
       this._hideLinkPreview = null;
 
       // Pipeline & Render Cache
-      this.rendererVersion = '2026.12.29.clean-headings-v4';
+      this.rendererVersion = '2027.01.01.tables-v5';
 
       this.init();
     }
@@ -462,11 +462,19 @@
         if (this.isFullWidth) {
           noteContainer.classList.add('full-width-mode');
           noteContainer.classList.remove('readable-line-length');
-          if (btnWidth) btnWidth.classList.add('active');
+          if (btnWidth) {
+            btnWidth.classList.add('active');
+            btnWidth.setAttribute('aria-pressed', 'true');
+            btnWidth.setAttribute('title', 'Switch to Readable Column Width');
+          }
         } else {
           noteContainer.classList.remove('full-width-mode');
           noteContainer.classList.add('readable-line-length');
-          if (btnWidth) btnWidth.classList.remove('active');
+          if (btnWidth) {
+            btnWidth.classList.remove('active');
+            btnWidth.setAttribute('aria-pressed', 'false');
+            btnWidth.setAttribute('title', 'Switch to Full Width Layout');
+          }
         }
         noteContainer.style.fontSize = `${this.fontScale}%`;
       }
@@ -1136,9 +1144,11 @@
       // Ensure blockquotes and callouts following paragraphs start on their own block
       text = text.replace(/([^\n\r])\r?\n(>[ \t]*[^\n\r]+)/g, '$1\n\n$2');
 
-      // Ensure markdown tables have a preceding newline if attached to paragraphs (both regular and callout lines)
-      text = text.replace(/([^\n\r])\r?\n([ \t]*\|[^\n\r]+\|\r?\n[ \t]*\|[\s\-:|]+\|)/g, '$1\n\n$2');
-      text = text.replace(/([^\n\r])\r?\n(>[ \t]*\|[^\n\r]+\|\r?\n>[ \t]*\|[\s\-:|]+\|)/g, '$1\n\n$2');
+      // Table boundaries are normalized safely line-by-line in ExtendedMarkdown.ensureTableBoundaries
+      if (!window.ObsidianExtendedMarkdown) {
+        text = text.replace(/([^\n\r|])\r?\n([ \t]*\|[^\n\r]+\|\r?\n[ \t]*\|[\s\-:|]+\|)/g, '$1\n\n$2');
+        text = text.replace(/([^\n\r|])\r?\n(>[ \t]*\|[^\n\r]+\|\r?\n>[ \t]*\|[\s\-:|]+\|)/g, '$1\n\n$2');
+      }
 
       text = text.replace(/%%[\s\S]*?%%/g, '');
 
