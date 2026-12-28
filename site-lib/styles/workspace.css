@@ -159,9 +159,9 @@ header:nth-of-type(1) > div:nth-of-type(1) > div#header-active-note-title:nth-of
   align-items: center;
   gap: 8px;
   padding: 8px 16px;
-  background: rgba(25, 25, 25, 0.55);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(22, 22, 26, 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 9999px;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
@@ -4155,7 +4155,7 @@ article#note-article h4[id*="future-value"] {
 /* CSS selector 7: Main note article container */
 main:nth-of-type(1) > section:nth-of-type(1) > div#note-viewport:nth-of-type(1) > div#note-container:nth-of-type(1) > article#note-article:nth-of-type(1),
 article#note-article {
-  max-width: var(--file-line-width, 780px);
+  max-width: none;
   width: 100%;
   margin: 0 auto;
   line-height: 1.65;
@@ -4671,8 +4671,8 @@ h3 {
 }
 
 .theme-light #floating-note-meta {
-  background: rgba(255, 255, 255, 0.65);
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: rgba(248, 247, 253, 0.95);
+  border: 1px solid rgba(24, 16, 44, 0.12);
   color: #475569;
 }
 
