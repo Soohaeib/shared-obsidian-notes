@@ -3306,12 +3306,16 @@ body.theme-light .graph-view-placeholder {
   inset: 0;
   z-index: 11000;
   display: none;
-  background: rgba(15, 15, 18, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(10, 10, 14, 0.90);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   overflow: hidden;
   user-select: none;
   touch-action: none;
+}
+
+.theme-light .media-preview-overlay {
+  background: rgba(244, 246, 249, 0.92);
 }
 
 .media-preview-overlay.is-open {

@@ -33,12 +33,12 @@
     preprocess(text) {
       if (!text || typeof text !== 'string') return text;
 
-      // 1. Separate directives (**Required:**, **Instructions:**, **Data:**, etc.) from preceding lines
-      text = text.replace(/([^\n\r])\r?\n([ \t]*\*\*(?:Required|Instructions|Requirements|Data|Scenario|Note|Additional Information|Given|Case):\*\*)/gi, '$1\n\n  $2');
+      // 1. Separate directives (**Required:**, **Requirement:**, **Instructions:**, **Data:**, etc.) from preceding lines
+      text = text.replace(/([^\n\r])\r?\n([ \t]*\*\*(?:Required|Requirements?|Instructions|Data|Scenario|Note|Additional Information|Given|Case):\*\*)/gi, '$1\n\n  $2');
 
       // 2. Prevent 4-space indented lists, directives, or stems from becoming unintended <pre><code> blocks
-      text = text.replace(/^([ \t]{4,})(\*\*(?:Required|Instructions|Requirements|Data|Scenario|Note|Additional Information|Given|Case):\*\*)/gim, '  $2');
-      text = text.replace(/([^\n\r])\r?\n[ \t]{4,}(\*\*(?:Required|Instructions|Requirements|Data|Scenario|Note|Additional Information|Given|Case):\*\*)/gi, '$1\n\n  $2');
+      text = text.replace(/^([ \t]{4,})(\*\*(?:Required|Requirements?|Instructions|Data|Scenario|Note|Additional Information|Given|Case):\*\*)/gim, '  $2');
+      text = text.replace(/([^\n\r])\r?\n[ \t]{4,}(\*\*(?:Required|Requirements?|Instructions|Data|Scenario|Note|Additional Information|Given|Case):\*\*)/gi, '$1\n\n  $2');
       text = text.replace(/^([ \t]{4,})([*+-]|\d+[\.\)]|[a-zA-Z][\.\)]|[ivxlcdmIVXLCDM]+[\.\)])\s+/gm, '  $2 ');
       text = text.replace(/([^\n\r])\r?\n[ \t]{4,}([*+-]|\d+[\.\)]|[a-zA-Z][\.\)]|[ivxlcdmIVXLCDM]+[\.\)])\s+/g, '$1\n\n  $2 ');
 
@@ -57,7 +57,54 @@
       // 6. Ensure markdown tables have clean blank lines before and after without ever splitting rows
       text = this.ensureTableBoundaries(text);
 
+      // 7. Unindent accidental 4-space prose lines after tables/blockquotes so strict CommonMark never wraps them in <pre><code>
+      text = this.unindentAccidentalCodeBlocks(text);
+
       return text;
+    }
+
+    /**
+     * Prevents prose paragraphs indented 4+ spaces directly after tables or blockquotes
+     * (outside fenced code blocks) from being misparsed as indented <pre><code> blocks.
+     */
+    unindentAccidentalCodeBlocks(text) {
+      if (!text || typeof text !== 'string') return text;
+      const lines = text.split(/\r?\n/);
+      const out = [];
+      let inFence = false;
+      let lastNonEmpty = '';
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        if (/^\s*(?:`{3,}|~{3,})/.test(line)) {
+          inFence = !inFence;
+          out.push(line);
+          lastNonEmpty = line.trim();
+          continue;
+        }
+        if (inFence) {
+          out.push(line);
+          continue;
+        }
+
+        if (/^[ ]{4,}[^\s\-*+>|]/.test(line)) {
+          const prevRaw = i > 0 ? lines[i - 1] : '';
+          const prevIsBlank = prevRaw.trim() === '';
+          const afterTableOrQuote = /^\|/.test(lastNonEmpty) || lastNonEmpty.includes('|') || /^>/.test(lastNonEmpty);
+          const looksLikeDirective = /^\s*\*\*[A-Za-z][A-Za-z ]*:\*\*/.test(line);
+          if ((prevIsBlank && afterTableOrQuote) || /^\|/.test(prevRaw.trim()) || looksLikeDirective) {
+            const unindented = '  ' + line.trimStart();
+            out.push(unindented);
+            lastNonEmpty = unindented.trim();
+            continue;
+          }
+        }
+
+        out.push(line);
+        if (line.trim() !== '') lastNonEmpty = line.trim();
+      }
+
+      return out.join('\n');
     }
 
     /**
@@ -172,8 +219,8 @@
         return `<li class="sublist-item">${pTag || ''}<span class="sublist-marker">${cleanMarker}</span> ${remainder}`;
       });
 
-      // 2. Identify and style question section headers (**Required:**, **Instructions:**, **Data:**, etc.)
-      const labelRegex = /<strong>(Required|Instructions|Requirements|Data|Scenario|Note|Additional Information|Given|Case):<\/strong>/gi;
+      // 2. Identify and style question section headers (**Required:**, **Requirement:**, **Instructions:**, **Data:**, etc.)
+      const labelRegex = /<strong>(Required|Requirements?|Instructions|Data|Scenario|Note|Additional Information|Given|Case):<\/strong>/gi;
       html = html.replace(labelRegex, (match, label) => {
         const slug = label.toLowerCase().replace(/[^a-z0-9]+/g, '-');
         return `<strong class="question-label label-${slug}">${label}:</strong>`;
@@ -199,7 +246,7 @@
       const tableWrappers = root.querySelectorAll('.table-scroll-wrapper, .accounting-table-wrapper, .math-block[data-math-raw*="\\\\begin{array}"], .math-block[data-math-raw*="\\begin{array}"], .math-block[data-math-raw*="\\begin{tabular}"], .math-block[data-latex-table="true"]');
       const statementKeywordRe = /\b(statement|balance\s*sheet|income|trial\s*balance|cash\s*flow|retained\s*earnings|equity|financial\s*position|comparative|schedule|ledger|summary|portfolio)\b/i;
       const periodKeywordRe = /\b(for\s+the\s+(?:year|month|period|quarter)|as\s+(?:of|at)|ended|ending|december|january|february|march|april|may|june|july|august|september|october|november|\d{1,2}\/\d{1,2}\/\d{2,4}|(?:19|20)\d{2})\b/i;
-      const directiveRe = /^(required|instructions|requirements|data|scenario|note|additional\s+information|given|case|prepare|tracking\s+ref|institution|department|program|standard\s+instructions)\b/i;
+      const directiveRe = /^(required|requirements?|instructions|data|scenario|note|additional\s+information|given|case|prepare|tracking\s+ref|institution|department|program|standard\s+instructions)\b/i;
 
       const extractBoldLinesFromP = (el) => {
         if (!el || el.tagName !== 'P') return null;

@@ -39,9 +39,10 @@ Local Obsidian Vault ("BBA Study")
 | `server.js` | Express server on port `3000` (or `process.env.PORT`). Serves static assets plus `/api/vault-discovery` (strictly manifest-backed) and `/api/vault-health`. |
 | `site-lib/html/viewer.html` | Canonical reader HTML template (header, floating left/right sidebars, search/graph/health modals, CDN KaTeX/MathJax/Marked/Mermaid hooks, cache-busted script/CSS imports). |
 | `site-lib/styles/theme.css` | Core typography (`Linux Biolinium O`), dark & light theme tokens, distinct celestial heading/bold/italic palette, table alignment rules, and tags/code/blockquote styling. |
-| `site-lib/styles/app-custom.css` | Master stylesheet importing `theme.css`, `obsidian.css`, `workspace.css`, `diagrams.css`, and `snippets.css`, plus cosmic nebula backdrop, floating glass sidebars, collapsible right-panel accordions, redesigned TOC with hash indicators, PYQ copy button styling, and `.table-scroll-wrapper`. |
-| `site-lib/styles/workspace.css` | Base desktop/mobile workspace rules, modals, header controls, and Markdown container rules. |
-| `site-lib/styles/diagrams.css` | Mermaid card framing, subtle dot-grid diagram viewport, status dots, and cosmic violet diagram badges. |
+| `site-lib/styles/app-custom.css` | Override stylesheet loaded after the base stylesheets in `viewer.html`: cosmic nebula backdrop, frosted floating glass sidebars, collapsible right-panel accordions, redesigned TOC with hash indicators, PYQ copy button styling, `.table-scroll-wrapper`, and centered `.financial-table-block` headers. |
+| `site-lib/styles/workspace.css` | Base desktop/mobile workspace rules, modals, header controls, transparent `#note-viewport` canvas layer, and Markdown container rules. |
+| `site-lib/styles/diagrams.css` | Mermaid card framing, block-centered scrollable dot-grid diagram viewport, status dots, lightbox surface card, and cosmic violet diagram badges. |
+| `obsidian-snippets/financial-tables.css` | Optional Obsidian Reading View CSS snippet mirroring the site's centered financial statement title blocks without plugins or raw HTML. |
 | `site-lib/scripts/` | Modular client runtime engines (detailed in Section 5). |
 | `tests/` | `smoke-entrypoints.js` (37 entrypoint checks) and `run-formula-suite.js` (48 deterministic math/callout/table tests). |
 | `scripts/validate_vault_math.js` | Additional vault-wide math integrity validator run by `npm test`. |
@@ -58,16 +59,16 @@ Local Obsidian Vault ("BBA Study")
 
 ### Landing Page Solar-System Metaphor (`generate_index.py`)
 The root `index.html` uses celestial naming internally:
-- **Sun:** Bound to the `Hub` planet (`overview-of-references.md`).
-- **Planets:** Semester folders (`4th-semester`, `5th-semester`, `6th-semester`, ...). Orbit pace scales gently with ring completion; hovering attracts planets gently near the cursor while holding one keeps others spaced away.
+- **Sun:** Bound to the `Hub` planet (`overview-of-references.md`) with a `±12%` breathing corona pulse and soft opacity modulation. The label and `Open Hub` hint appear **only on hover**.
+- **Planets:** Semester folders (`4th-semester`, `5th-semester`, `6th-semester`, ...) rendered with **Sun-lit 3D sphere shading** (day-side highlight facing the Sun, night-side shadow tuned per theme, specular dot, thin rim edge). Orbit pace scales gently with ring completion (`0.001 + (pct/100)*0.0032`). **Reverse cursor attraction** pulls newer/incomplete semesters more strongly (`pullStrength = 0.04 + incompleteFactor * 0.34`, `pullRadius = CURSOR_PULL_RADIUS * (0.78 + incompleteFactor * 0.42)`) so active semesters stay easier to reach.
 - **Dotted Rings:** Progress completion calculated from filename-stem categories (`COMPLETION_TARGETS`: 1 overview, 1 syllabus, 1 mapping, 5 PYQs, 5 raw PYQs).
-- **Atmosphere:** Starfield, minimal falling-star streaks, and soft cosmic nebula clouds on `#1c1c1c`.
+- **Atmosphere:** Starfield, shooting stars, and soft cosmic nebula clouds tuned for both dark (`#1c1c1c`) and light themes (violet stars `#5b21b6`, violet shooting stars, `2.0x` nebula cloud alpha, `#f5f3ff` inner corona highlight).
 
 ### Cache-Busting Convention
-Whenever CSS or JS under `site-lib/` changes, bump the `?v=YYYYMMDD` query string in:
+All stylesheets and scripts are linked directly in `site-lib/html/viewer.html` (no duplicate CSS `@import` chain inside `app-custom.css`). Whenever CSS or JS under `site-lib/` changes, bump the `?v=YYYYMMDD` query string in:
 - `site-lib/html/viewer.html` (CSS & JS links)
-- `site-lib/styles/app-custom.css` (`@import` URLs)
 - `generate_index.py` (root landing page `theme.css` link)
+- `site-lib/scripts/app-reader.js` (`this.rendererVersion` when Markdown rendering changes)
 
 Then re-run `python3 generate_index.py` to stamp updated `index.html` files across `index.html` and `note-res/*/index.html`.
 
@@ -93,8 +94,10 @@ Both themes share the **same hue assignment per semantic role**, tuned for high 
 
 Bold/italic elements inside headings inherit their heading's color (`color: inherit !important`) so headings remain visually cohesive.
 
-### Reader Nebula Backdrop & Performance
-- Both dark and light modes apply a **static multi-stop CSS `radial-gradient` nebula** layered behind a subtle `30px` dot grid on `.obsidian-main-center`.
+### Reader Nebula Backdrop, Frosted Panels & Performance
+- Both dark and light modes apply a **static multi-stop CSS `radial-gradient` nebula** layered behind a subtle `30px` dot grid on `.obsidian-main-center` (light-mode dot color `rgba(76, 55, 130, 0.085)`).
+- `#note-viewport` keeps a **transparent background** (`transparent !important`) so the underlying nebula wash and dot grid remain clearly visible while scrolling.
+- Floating sidebars use frosted glass (`--sidebar-glass-bg` at `0.68` opacity with `blur(22px) saturate(165%)`; `--header-glass-bg` at `0.72`; light-mode `.panel-section` at `0.36`).
 - **Performance impact is negligible:** `.obsidian-main-center` is a non-scrolling container (`#note-viewport` scrolls inside it), there is no JavaScript animation loop, and no full-screen `filter: blur()` layer. GPU repaints are avoided during reading/scrolling.
 - Avoid putting `will-change: transform` on floating sidebars or diagram viewports, because browsers rasterize those layers at initial scale and blur text, canvases, and zoomed SVGs.
 
@@ -104,7 +107,7 @@ Bold/italic elements inside headings inherit their heading's color (`color: inhe
 
 ### `app-reader.js` (`ObsidianVaultApp` + `ObsidianGraphRenderer`)
 Core workspace orchestrator:
-- **Routing & Caching:** Hash-based routing (`#path/to/note.md#heading`) with cross-folder redirects, `sessionStorage` raw note cache, versioned render cache (`rendererVersion`), and idle speculative prefetching.
+- **Routing & Caching:** Hash-based routing (`#path/to/note.md` and `#path/to/note.md#heading-slug`) with cross-folder redirects, `sessionStorage` raw note cache, versioned render cache (`rendererVersion`, currently `2027.01.07.audit-fixes-v7`), and idle speculative prefetching. The in-app Font Size Scaling control has been removed in favor of native browser zoom (any stale `obsidian_font_scale` key in `localStorage` is cleared on init).
 - **Floating Sidebars:** Left (`#sidebar-left`) and right (`#sidebar-right`) frosted-glass drawers positioned over the canvas without squeezing `#note-container`. Persisted via `localStorage` (`obsidian_left_open`, `obsidian_right_open`).
 - **Right-Panel Accordions:** Three collapsible `.panel-section` blocks persisted in `localStorage`:
   - `graph` (`obsidian_panel_graph_open`) — **collapsed by default** (`paused` until expanded).
@@ -112,6 +115,8 @@ Core workspace orchestrator:
   - `backlinks` (`obsidian_panel_backlinks_open`) — **collapsed by default**.
 - **Contents (TOC) + Hash Indicators:**
   - Excludes redundant `h1.inline-title` when deeper headings exist.
+  - Deduplicates repeated heading IDs deterministically (`question-1`, `question-1-2`, ...) in both `renderer.heading` and `buildTableOfContents()`.
+  - Scrolls via direct element reference (`link._targetEl`) rather than `document.getElementById()` and does **not** overwrite `window.location.hash`, preserving the shareable note route.
   - Renders `<span class="toc-hash-indicator depth-N" aria-hidden="true">###</span>` separately from `<span class="toc-link-text">` so Markdown hashes visually communicate heading level without entering heading text, tooltips, screen readers, or search filter queries.
   - Uses a `requestAnimationFrame`-throttled scrollspy on `#note-viewport` instead of `IntersectionObserver` for reliable highlighting across tall sections.
 - **Hover Link Previews:** Uses a monotonic request-ID guard (`_previewReqId`) across `await this.prefetchNote(...)`, verifies the link is still mounted and `:hover`ed, and dismisses immediately on link clicks (capture phase), `hashchange`, `popstate`, `loadNote`, `renderMarkdownNote`, `Escape`, outside clicks, and window `blur`.
@@ -119,8 +124,8 @@ Core workspace orchestrator:
   - Detects PYQ notes by path/headings (`isPyqNote`).
   - Does **not** inject a duplicate `Download Full .md` toolbar (full download lives under Reader Settings `#opt-btn-download-md`).
   - Pairs DOM `h2`/`h3` headings with raw Markdown slices (`parseRawHeadings` / `sliceRawMarkdownSection`) and injects compact **icon-only** tooltip buttons (`.pyq-copy-btn`).
-  - Parses top-level `- (a)`, `- (b)`, ... parts (`parseRawQuestionParts`) including indented text, blockquotes, tables, `**Required:**`, and nested sub-items, attaching subtle icon-only `.pyq-part-copy-btn` controls to each matching `<li>`.
-- **Markdown Table Wrapping:** `wrapMarkdownTables()` wraps every article `<table>` in `.table-scroll-wrapper` for rounded borders and smooth horizontal scrolling (skipping already-wrapped accounting/LaTeX tables).
+  - Parses top-level `- (a)`, `- (b)`, ... parts (`parseRawQuestionParts`) including indented text, blockquotes, tables, `**Required:**`/`**Requirement:**`, and nested sub-items, attaching subtle icon-only `.pyq-part-copy-btn` controls to each matching `<li>`.
+- **Markdown Table Wrapping & Financial Titles:** `wrapMarkdownTables()` wraps every article `<table>` in `.table-scroll-wrapper` for rounded borders and smooth horizontal scrolling (skipping already-wrapped accounting/LaTeX tables), then invokes `ObsidianExtendedMarkdown.groupFinancialTableHeaders(article)`.
 - **Interactive Graph (`ObsidianGraphRenderer`):**
   - High-DPI canvas (`dpr = Math.max(2, Math.min(3, window.devicePixelRatio || 1))`) with integer CSS dimensions and `ResizeObserver`.
   - Screen-space rendering: strokes remain constant hairline width (`1px`/`1.6px`) and label pills render unscaled in `11px Inter` rounded rects regardless of zoom.
@@ -137,16 +142,22 @@ Hybrid deterministic math extractor:
 ### `mermaid-renderer.js` (`ObsidianMermaidRenderer`)
 - Configures Mermaid with `theme: 'base'` and unified cosmic violet `themeVariables` for both dark and light modes.
 - Uses `htmlLabels: false` and `useMaxWidth: false` so diagrams render as pure SVG vector text that stays sharp at any zoom level.
-- Preserves natural `viewBox` dimensions inside a scrollable dot-grid card body rather than squishing wide flowcharts.
+- Fits diagrams with `naturalW <= 1280` inside the card width cleanly; wider diagrams keep readable proportions and scroll cleanly from the left edge without flex-center clipping.
 
 ### `media-preview.js` (`ObsidianMediaPreview`)
 - Interactive lightbox for SVGs, Mermaid diagrams, and images with drag-to-pan, cursor-anchored wheel zoom, pinch-zoom, and download.
-- Scales SVGs **natively** by updating `width`/`height` attributes and CSS dimensions (`base * zoom`) instead of CSS `transform: scale()`, preventing GPU blur at high zoom.
+- Displays Mermaid SVGs on a padded, theme-matched dot-grid card over a darker/frosted backdrop (`rgba(10, 10, 14, 0.90)` dark / `rgba(244, 246, 249, 0.92)` light).
+- Scales SVGs **natively** by updating `width`/`height` attributes and CSS dimensions (`base * zoom`) instead of CSS `transform: scale()`, fitting with `0.80`/`0.74` stage padding capped at `1.35x`.
 
 ### `callout-renderer.js`, `wikilink-resolver.js`, `extended-markdown-features.js`
 - **`callout-renderer.js`:** Auto-heals and renders foldable Obsidian callouts (`[!note]`, `[!tip]+`, `[!warning]-`, etc.) with icons and nested math/link support.
 - **`wikilink-resolver.js`:** Three-tier resolution for `[[...]]` links, `![[...]]` embeds, tags, `==highlights==`, `[^footnotes]`, and smart human-readable labels via `vault-manifest.json`, `vault-index.json`, and `name-map.json`.
-- **`extended-markdown-features.js`:** Transforms sub-list markers (`- i.`, `- (a)`, `- 1)`), styles exam directives (`**Required:**`, `**Instructions:**`, etc.), turns `**[03]**` into mark badges, and prevents accidental 4-space `<pre><code>` blocks in PYQ lists.
+- **`extended-markdown-features.js`:**
+  - Tracks a `<ul>`/`<ol>` stack so sub-list marker badges (`- i.`, `- (a)`, `- 1)`) only transform `<ul>` items, require trailing whitespace, and skip uppercase single-letter author initial pairs (e.g. `M. P. Todaro`).
+  - Styles exam directives including singular `**Requirement:**` (`Requirements?`), `**Required:**`, `**Instructions:**`, etc., and turns `**[03]**` into mark badges.
+  - `unindentAccidentalCodeBlocks(text)` unindents 4-space prose/directive lines directly after tables or blockquotes outside fenced code blocks.
+  - `ensureTableBoundaries(text)` safely isolates table boundaries without splitting header/separator rows.
+  - `groupFinancialTableHeaders(root)` wraps 1–4 standalone bold-only title lines above Markdown tables or MathJax `array`/`tabular` blocks into `<figure class="financial-table-block">`.
 
 ---
 
@@ -159,6 +170,10 @@ Hybrid deterministic math extractor:
 - `--no-write` — dry run without updating `site-lib/vault-health.json`.
 - `--strict` — prints all findings and exits with status `1` if any `error` exists.
 - `--fix` / `--auto-fix` — repairs safe syntax issues (missing space after `#`, callout spacing, media path normalization, SVG font declarations).
+
+Additional advisory (`info`) checks validate:
+- **Raw HTML centering tags** (`<center>`, `</center>`, `<div align="center">`) outside code fences — recommends standalone bold-only title lines + `obsidian-snippets/financial-tables.css`.
+- **Accidental 4-space indented prose/directives** directly after tables or blockquotes outside code fences — keeps strict CommonMark rendering consistent with Obsidian.
 
 Health score semantics: only `error` and `warning` entries lower `healthScore`; `info` entries are advisory.
 

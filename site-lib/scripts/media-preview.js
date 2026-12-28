@@ -416,11 +416,11 @@
       viewport.style.height = `${contentH}px`;
 
       if (fitToScreen) {
-        const padW = stageW * 0.88;
-        const padH = stageH * 0.82;
+        const padW = stageW * 0.80;
+        const padH = stageH * 0.74;
         const scaleX = padW / contentW;
         const scaleY = padH / contentH;
-        this.mediaZoom = Math.min(1.0, Math.min(scaleX, scaleY));
+        this.mediaZoom = Math.min(1.35, Math.min(scaleX, scaleY));
         this.mediaZoom = Math.max(0.2, Math.min(6.0, this.mediaZoom));
       } else {
         this.mediaZoom = 1.0;

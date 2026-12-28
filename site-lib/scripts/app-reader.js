@@ -26,7 +26,7 @@
 
       // Reading preferences
       this.isFullWidth = localStorage.getItem('obsidian_full_width') === 'true';
-      this.fontScale = parseInt(localStorage.getItem('obsidian_font_scale') || '100', 10);
+      try { localStorage.removeItem('obsidian_font_scale'); } catch (e) {}
       this.fontSize = parseInt(localStorage.getItem('obsidian_font_size') || '16', 10);
       this.themeFamily = localStorage.getItem('obsidian_theme_family') || 'nord';
       this.themeMode = localStorage.getItem('obsidian_theme_mode') || localStorage.getItem('obsidian_theme') || 'dark';
@@ -65,7 +65,7 @@
       this._hideLinkPreview = null;
 
       // Pipeline & Render Cache
-      this.rendererVersion = '2027.01.04.toc-list-v6';
+      this.rendererVersion = '2027.01.07.audit-fixes-v7';
 
       this.init();
     }
@@ -451,17 +451,6 @@
 
       const noteContainer = document.getElementById('note-container');
       const btnWidth = document.getElementById('btn-toggle-width');
-      const sliderFontScale = document.getElementById('slider-font-scale');
-      const optFontScaleVal = document.getElementById('opt-font-scale-val');
-
-      if (sliderFontScale) {
-        sliderFontScale.value = String(this.fontScale);
-      }
-      if (optFontScaleVal) {
-        optFontScaleVal.textContent = `${this.fontScale}%`;
-      }
-      document.documentElement.style.setProperty('--obsidian-font-scale', `${this.fontScale}%`);
-      document.documentElement.style.setProperty('--obsidian-font-size', `${Math.round(16 * (this.fontScale / 100))}px`);
 
       if (noteContainer) {
         if (this.isFullWidth) {
@@ -481,7 +470,7 @@
             btnWidth.setAttribute('title', 'Switch to Full Width Layout');
           }
         }
-        noteContainer.style.fontSize = `${this.fontScale}%`;
+        noteContainer.style.fontSize = '';
       }
 
       if (this.sidebarGraph) this.sidebarGraph.updateTheme(this.themeMode);
@@ -595,38 +584,6 @@
         localStorage.setItem('obsidian_full_width', this.isFullWidth);
         this.applyPreferences();
         this.showToast(this.isFullWidth ? 'Full width layout activated' : 'Readable column width activated');
-      });
-
-      const sliderFontScale = document.getElementById('slider-font-scale');
-      if (sliderFontScale) {
-        const updateScale = (val) => {
-          this.fontScale = Math.min(180, Math.max(70, parseInt(val, 10) || 100));
-          localStorage.setItem('obsidian_font_scale', this.fontScale);
-          this.applyPreferences();
-        };
-        sliderFontScale.addEventListener('input', (e) => updateScale(e.target.value));
-        sliderFontScale.addEventListener('change', (e) => updateScale(e.target.value));
-      }
-
-      document.getElementById('btn-font-scale-minus')?.addEventListener('click', () => {
-        this.fontScale = Math.max(70, this.fontScale - 5);
-        localStorage.setItem('obsidian_font_scale', this.fontScale);
-        this.applyPreferences();
-        this.showToast(`Font scaling: ${this.fontScale}%`);
-      });
-
-      document.getElementById('btn-font-scale-plus')?.addEventListener('click', () => {
-        this.fontScale = Math.min(180, this.fontScale + 5);
-        localStorage.setItem('obsidian_font_scale', this.fontScale);
-        this.applyPreferences();
-        this.showToast(`Font scaling: ${this.fontScale}%`);
-      });
-
-      document.getElementById('btn-font-scale-reset')?.addEventListener('click', () => {
-        this.fontScale = 100;
-        localStorage.setItem('obsidian_font_scale', this.fontScale);
-        this.applyPreferences();
-        this.showToast('Font scale reset to 100%');
       });
 
       document.getElementById('btn-collapse-expand-all')?.addEventListener('click', () => {

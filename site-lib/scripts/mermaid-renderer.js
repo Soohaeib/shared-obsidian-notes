@@ -99,15 +99,16 @@
       const vb = svgEl.viewBox && svgEl.viewBox.baseVal;
       if (vb && vb.width > 0 && vb.height > 0) {
         const naturalW = Math.round(vb.width);
-        // Let very wide flowcharts stay readable inside the scrollable card body instead of shrinking to tiny blurry text
-        const minReadableW = Math.min(naturalW, Math.round(naturalW * 0.72));
+        const naturalH = Math.round(vb.height);
         svgEl.setAttribute('width', String(naturalW));
-        svgEl.setAttribute('height', String(Math.round(vb.height)));
+        svgEl.setAttribute('height', String(naturalH));
         svgEl.style.width = `${naturalW}px`;
-        svgEl.style.maxWidth = '100%';
-        if (naturalW > 900) {
+        if (naturalW <= 1280) {
+          svgEl.style.maxWidth = '100%';
+          svgEl.style.minWidth = '0';
+        } else {
           svgEl.style.maxWidth = 'none';
-          svgEl.style.minWidth = `${Math.max(680, minReadableW)}px`;
+          svgEl.style.minWidth = `${Math.max(820, Math.round(naturalW * 0.72))}px`;
         }
         svgEl.style.aspectRatio = `${vb.width} / ${vb.height}`;
       } else {

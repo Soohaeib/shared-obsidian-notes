@@ -322,12 +322,11 @@
 }
 
 .mermaid-viewport-container {
-  width: max-content;
+  width: 100%;
   min-width: 100%;
-  margin: 0 auto;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  margin: 0;
+  display: block;
+  text-align: center;
 }
 
 /* Card Footer / Tip */
@@ -372,20 +371,30 @@ svg[id^="mermaid-diag"],
 }
 
 /* The lightbox reuses this scope so Mermaid's diagram-specific theme rules
-   remain identical to the inline rendering. */
+   remain identical to the inline rendering on a crisp, padded canvas surface. */
 .media-preview-svg.mermaid-diagram-container {
   width: max-content;
   max-width: none;
   min-height: 0;
   margin: 0;
-  padding: 0;
-  background: transparent;
-  background-image: none;
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
+  padding: 28px 34px;
+  background: #17171f;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 20px 20px;
+  border: 1px solid rgba(168, 130, 255, 0.28);
+  border-radius: 14px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
   overflow: visible;
   display: block;
+  box-sizing: content-box;
+}
+
+.theme-light .media-preview-svg.mermaid-diagram-container {
+  background: #ffffff;
+  background-image: radial-gradient(rgba(76, 55, 130, 0.065) 1px, transparent 1px);
+  background-size: 20px 20px;
+  border-color: rgba(109, 40, 217, 0.22);
+  box-shadow: 0 20px 56px rgba(24, 16, 44, 0.16);
 }
 
 /* Ensure SVG text inherits the workspace font without fighting Mermaid themeVariables */

@@ -862,12 +862,12 @@ article#note-article h3.pyq-heading-with-action:hover .pyq-copy-btn,
 }
 
 .theme-light .obsidian-main-center {
-  background-color: var(--background-primary, #f5f4fa) !important;
+  background-color: var(--background-primary, #f4f6f9) !important;
   background-image:
-    radial-gradient(circle at 18% 22%, rgba(109, 40, 217, 0.08), transparent 46%),
-    radial-gradient(circle at 82% 76%, rgba(14, 165, 233, 0.065), transparent 50%),
-    radial-gradient(circle at 54% 8%, rgba(192, 132, 252, 0.06), transparent 44%),
-    radial-gradient(var(--canvas-dot-color, rgba(46, 52, 64, 0.06)) 1px, transparent 1px) !important;
+    radial-gradient(circle at 18% 22%, rgba(109, 40, 217, 0.09), transparent 46%),
+    radial-gradient(circle at 82% 76%, rgba(14, 165, 233, 0.075), transparent 50%),
+    radial-gradient(circle at 54% 8%, rgba(192, 132, 252, 0.065), transparent 44%),
+    radial-gradient(var(--canvas-dot-color, rgba(76, 55, 130, 0.085)) 1px, transparent 1px) !important;
   background-size: 100% 100%, 100% 100%, 100% 100%, 30px 30px !important;
   background-attachment: fixed !important;
 }
@@ -894,10 +894,10 @@ aside.obsidian-sidebar.right {
   max-width: 320px !important;
   border-radius: 14px !important;
   border: 1px solid var(--glass-border, rgba(168, 130, 255, 0.18)) !important;
-  background-color: var(--sidebar-glass-bg, rgba(22, 22, 26, 0.94)) !important;
-  backdrop-filter: blur(22px) saturate(150%) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(150%) !important;
-  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+  background-color: var(--sidebar-glass-bg, rgba(20, 20, 28, 0.68)) !important;
+  backdrop-filter: blur(22px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(165%) !important;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
   z-index: 40 !important;
   opacity: 1;
   transition:
@@ -936,9 +936,11 @@ aside.obsidian-sidebar.right.collapsed {
 
 body.theme-light aside.obsidian-sidebar.left,
 body.theme-light aside.obsidian-sidebar.right {
-  background-color: rgba(248, 247, 253, 0.95) !important;
-  border-color: rgba(109, 40, 217, 0.14) !important;
-  box-shadow: 0 16px 40px rgba(24, 16, 44, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.7) !important;
+  background-color: var(--sidebar-glass-bg, rgba(248, 247, 255, 0.68)) !important;
+  backdrop-filter: blur(22px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(165%) !important;
+  border-color: rgba(109, 40, 217, 0.16) !important;
+  box-shadow: 0 16px 40px rgba(24, 16, 44, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.78) !important;
 }
 
 /* Superscript Mathematical Footnotes (Obsidian Style — No Box/Brackets) */
@@ -1064,8 +1066,8 @@ article#note-article a.footnote-backref::after {
 }
 
 .theme-light .panel-section {
-  background: rgba(255, 255, 255, 0.65);
-  border-color: rgba(24, 16, 44, 0.10);
+  background: rgba(255, 255, 255, 0.36);
+  border-color: rgba(109, 40, 217, 0.11);
 }
 
 .panel-section-header {

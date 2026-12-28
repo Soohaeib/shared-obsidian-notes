@@ -3,9 +3,100 @@
     "totalFiles": 27,
     "cleanFiles": 27,
     "filesWithWarnings": 0,
-    "totalIssues": 0,
+    "totalIssues": 9,
     "autoFixedIssues": 0,
     "healthScore": 100
   },
-  "issues": []
+  "issues": [
+    {
+      "file": "note-res/4th-semester/raw-pyqs/raw-bcc-206.md",
+      "line": 230,
+      "category": "Markdown Hygiene",
+      "severity": "info",
+      "message": "Line is indented 4+ spaces after a table or blockquote and may parse as a code block in strict CommonMark.",
+      "snippet": "The insurance company charges an additional Tk 2.00 per Tk 1,000 of coverage for smokers. Calculate ",
+      "suggestion": "Remove the leading 4-space indent (keep at column 0, or 2 spaces inside a list) for consistent Obsidian and web rendering.",
+      "autoFixed": false
+    },
+    {
+      "file": "note-res/4th-semester/raw-pyqs/raw-bcc-206.md",
+      "line": 428,
+      "category": "Markdown Hygiene",
+      "severity": "info",
+      "message": "Line is indented 4+ spaces after a table or blockquote and may parse as a code block in strict CommonMark.",
+      "snippet": "Ignoring the availability of Social Security survivor benefits, how much additional life insurance, ",
+      "suggestion": "Remove the leading 4-space indent (keep at column 0, or 2 spaces inside a list) for consistent Obsidian and web rendering.",
+      "autoFixed": false
+    },
+    {
+      "file": "note-res/4th-semester/raw-pyqs/raw-bcc-207.md",
+      "line": 124,
+      "category": "Markdown Hygiene",
+      "severity": "info",
+      "message": "Line is indented 4+ spaces after a table or blockquote and may parse as a code block in strict CommonMark.",
+      "snippet": "**Questions:**",
+      "suggestion": "Remove the leading 4-space indent (keep at column 0, or 2 spaces inside a list) for consistent Obsidian and web rendering.",
+      "autoFixed": false
+    },
+    {
+      "file": "note-res/4th-semester/raw-pyqs/raw-bcc-208.md",
+      "line": 169,
+      "category": "Markdown Hygiene",
+      "severity": "info",
+      "message": "Line is indented 4+ spaces after a table or blockquote and may parse as a code block in strict CommonMark.",
+      "snippet": "**Required:**",
+      "suggestion": "Remove the leading 4-space indent (keep at column 0, or 2 spaces inside a list) for consistent Obsidian and web rendering.",
+      "autoFixed": false
+    },
+    {
+      "file": "note-res/4th-semester/raw-pyqs/raw-bcc-208.md",
+      "line": 216,
+      "category": "Markdown Hygiene",
+      "severity": "info",
+      "message": "Line is indented 4+ spaces after a table or blockquote and may parse as a code block in strict CommonMark.",
+      "snippet": "What are the generational differences in entrepreneurial activity? Which generation group are you in",
+      "suggestion": "Remove the leading 4-space indent (keep at column 0, or 2 spaces inside a list) for consistent Obsidian and web rendering.",
+      "autoFixed": false
+    },
+    {
+      "file": "note-res/4th-semester/raw-pyqs/raw-bcc-208.md",
+      "line": 265,
+      "category": "Markdown Hygiene",
+      "severity": "info",
+      "message": "Line is indented 4+ spaces after a table or blockquote and may parse as a code block in strict CommonMark.",
+      "snippet": "**Requirement:**",
+      "suggestion": "Remove the leading 4-space indent (keep at column 0, or 2 spaces inside a list) for consistent Obsidian and web rendering.",
+      "autoFixed": false
+    },
+    {
+      "file": "note-res/5th-semester/raw-pyqs/raw-acc-304.md",
+      "line": 536,
+      "category": "Markdown Hygiene",
+      "severity": "info",
+      "message": "Line is indented 4+ spaces after a table or blockquote and may parse as a code block in strict CommonMark.",
+      "snippet": "**Compute:**",
+      "suggestion": "Remove the leading 4-space indent (keep at column 0, or 2 spaces inside a list) for consistent Obsidian and web rendering.",
+      "autoFixed": false
+    },
+    {
+      "file": "note-res/5th-semester/raw-pyqs/raw-acc-304.md",
+      "line": 596,
+      "category": "Markdown Hygiene",
+      "severity": "info",
+      "message": "Line is indented 4+ spaces after a table or blockquote and may parse as a code block in strict CommonMark.",
+      "snippet": "**Required:** Prepare a schedule showing employee earnings, unit labor cost, unit overhead cost, and",
+      "suggestion": "Remove the leading 4-space indent (keep at column 0, or 2 spaces inside a list) for consistent Obsidian and web rendering.",
+      "autoFixed": false
+    },
+    {
+      "file": "note-res/5th-semester/raw-pyqs/raw-acc-304.md",
+      "line": 613,
+      "category": "Markdown Hygiene",
+      "severity": "info",
+      "message": "Line is indented 4+ spaces after a table or blockquote and may parse as a code block in strict CommonMark.",
+      "snippet": "**[05]**",
+      "suggestion": "Remove the leading 4-space indent (keep at column 0, or 2 spaces inside a list) for consistent Obsidian and web rendering.",
+      "autoFixed": false
+    }
+  ]
 }

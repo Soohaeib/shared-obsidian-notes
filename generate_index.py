@@ -952,20 +952,20 @@ html_template = r'''<!DOCTYPE html>
                 grad.addColorStop(0, cloud.color);
                 grad.addColorStop(1, 'transparent');
                 ctx.fillStyle = grad;
-                ctx.globalAlpha = cloud.alpha;
+                ctx.globalAlpha = isLight ? cloud.alpha * 2.0 : cloud.alpha;
                 ctx.beginPath();
                 ctx.arc(cloud.x, cloud.y, cloud.r, 0, Math.PI * 2);
                 ctx.fill();
             });
 
-            // Twinkling starfield
+            // Twinkling starfield (soft cosmic violet specks in light mode, white in dark mode)
             starfield.forEach(star => {
                 star.y -= star.speed;
                 if (star.y < 0) { star.y = height; star.x = Math.random() * width; }
                 ctx.beginPath();
                 ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
-                ctx.fillStyle = '#ffffff';
-                ctx.globalAlpha = star.opacity * (0.8 + Math.sin(time + star.x) * 0.2);
+                ctx.fillStyle = isLight ? '#5b21b6' : '#ffffff';
+                ctx.globalAlpha = star.opacity * (isLight ? 0.42 : 1.0) * (0.8 + Math.sin(time + star.x) * 0.2);
                 ctx.fill();
             });
 
@@ -995,11 +995,17 @@ html_template = r'''<!DOCTYPE html>
                 const tailY = star.y - (star.vy / mag) * star.length;
 
                 const streakGrad = ctx.createLinearGradient(tailX, tailY, star.x, star.y);
-                streakGrad.addColorStop(0, 'rgba(255, 255, 255, 0)');
-                streakGrad.addColorStop(0.75, 'rgba(255, 255, 255, 0.45)');
-                streakGrad.addColorStop(1, 'rgba(255, 255, 255, 1)');
+                if (isLight) {
+                    streakGrad.addColorStop(0, 'rgba(109, 40, 217, 0)');
+                    streakGrad.addColorStop(0.75, 'rgba(109, 40, 217, 0.35)');
+                    streakGrad.addColorStop(1, 'rgba(91, 33, 182, 0.85)');
+                } else {
+                    streakGrad.addColorStop(0, 'rgba(255, 255, 255, 0)');
+                    streakGrad.addColorStop(0.75, 'rgba(255, 255, 255, 0.45)');
+                    streakGrad.addColorStop(1, 'rgba(255, 255, 255, 1)');
+                }
 
-                ctx.globalAlpha = alpha;
+                ctx.globalAlpha = isLight ? alpha * 0.85 : alpha;
                 ctx.strokeStyle = streakGrad;
                 ctx.lineWidth = 1.15;
                 ctx.lineCap = 'round';
@@ -1008,8 +1014,8 @@ html_template = r'''<!DOCTYPE html>
                 ctx.lineTo(star.x, star.y);
                 ctx.stroke();
 
-                ctx.fillStyle = '#ffffff';
-                ctx.globalAlpha = alpha * 1.15;
+                ctx.fillStyle = isLight ? '#5b21b6' : '#ffffff';
+                ctx.globalAlpha = (isLight ? alpha * 0.85 : alpha) * 1.15;
                 ctx.beginPath();
                 ctx.arc(star.x, star.y, 1.25, 0, Math.PI * 2);
                 ctx.fill();
@@ -1141,17 +1147,17 @@ html_template = r'''<!DOCTYPE html>
                     outerCorona.addColorStop(0.28, cAccent);
                     outerCorona.addColorStop(1, 'transparent');
                     ctx.fillStyle = outerCorona;
-                    ctx.globalAlpha = (isHovered ? 0.38 : 0.24) + solarBreath * 0.06;
+                    ctx.globalAlpha = (isHovered ? 0.38 : (isLight ? 0.30 : 0.24)) + solarBreath * 0.06;
                     ctx.beginPath();
                     ctx.arc(body.x, body.y, r * 5.2 * solarPulse, 0, Math.PI * 2);
                     ctx.fill();
 
                     const innerCorona = ctx.createRadialGradient(body.x, body.y, r * 0.4, body.x, body.y, r * 2.35 * solarPulse);
-                    innerCorona.addColorStop(0, '#ffffff');
+                    innerCorona.addColorStop(0, isLight ? '#f5f3ff' : '#ffffff');
                     innerCorona.addColorStop(0.45, cAccent);
                     innerCorona.addColorStop(1, 'transparent');
                     ctx.fillStyle = innerCorona;
-                    ctx.globalAlpha = (isHovered ? 0.54 : 0.36) + solarBreath * 0.08;
+                    ctx.globalAlpha = (isHovered ? 0.54 : (isLight ? 0.42 : 0.36)) + solarBreath * 0.08;
                     ctx.beginPath();
                     ctx.arc(body.x, body.y, r * 2.35 * solarPulse, 0, Math.PI * 2);
                     ctx.fill();

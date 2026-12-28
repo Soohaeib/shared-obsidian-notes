@@ -8,6 +8,8 @@ Scans, lints, and auto-resolves Obsidian Markdown syntax errors:
 - Broken WikiLinks, transclusions, and missing attachment embeds
 - Unformatted headings (missing space after #, while protecting tags)
 - Unbalanced code fences (```)
+- Raw HTML centering tags (<center>, <div align="center">) outside code fences
+- Accidental 4-space indented prose/directives after tables or blockquotes
 - SVG font family normalization
 """
 
@@ -468,6 +470,63 @@ class VaultLinter:
             }]
         return []
 
+    def check_html_centering_and_indented_prose(self, lines, file_path):
+        """Advisory checks for raw HTML centering tags and accidental 4-space indented prose/directives."""
+        issues = []
+        in_code = False
+        fence_char = ''
+        fence_len = 0
+        last_non_empty = ''
+
+        for idx, raw_line in enumerate(lines, start=1):
+            line = raw_line.rstrip('\r\n')
+            m_fence = re.match(r'^[ \t]*(`{3,}|~{3,})', line)
+            if m_fence:
+                marker = m_fence.group(1)
+                if not in_code:
+                    in_code = True
+                    fence_char = marker[0]
+                    fence_len = len(marker)
+                elif marker[0] == fence_char and len(marker) >= fence_len:
+                    in_code = False
+                last_non_empty = line.strip()
+                continue
+            if in_code:
+                continue
+
+            # 1. Raw HTML centering tags outside fenced code blocks
+            if re.search(r'</?center\b|<div\s+[^>]*align\s*=\s*["\']?center\b', line, flags=re.IGNORECASE):
+                issues.append({
+                    "file": file_path, "line": idx, "category": "Table Syntax", "severity": "info",
+                    "message": "Raw HTML centering tag detected outside a code block.",
+                    "snippet": line.strip()[:100],
+                    "suggestion": "Use standalone bold-only title lines above the table instead (paired with obsidian-snippets/financial-tables.css in Obsidian).",
+                    "autoFixed": False
+                })
+
+            # 2. Accidental 4-space indented prose/directives directly after tables or blockquotes
+            if re.match(r'^[ ]{4,}(?![ \t]|[-*+][ \t]|[>|]|\d+[.)][ \t])', line):
+                prev_raw = lines[idx - 2].rstrip('\r\n') if idx >= 2 else ''
+                prev_is_blank = (prev_raw.strip() == '')
+                after_table_or_quote = (
+                    last_non_empty.startswith('|')
+                    or '|' in last_non_empty
+                    or last_non_empty.startswith('>')
+                )
+                if (prev_is_blank and after_table_or_quote) or prev_raw.strip().startswith('|'):
+                    issues.append({
+                        "file": file_path, "line": idx, "category": "Markdown Hygiene", "severity": "info",
+                        "message": "Line is indented 4+ spaces after a table or blockquote and may parse as a code block in strict CommonMark.",
+                        "snippet": line.strip()[:100],
+                        "suggestion": "Remove the leading 4-space indent (keep at column 0, or 2 spaces inside a list) for consistent Obsidian and web rendering.",
+                        "autoFixed": False
+                    })
+
+            if line.strip() != '':
+                last_non_empty = line.strip()
+
+        return issues
+
     def lint_file(self, file_path):
         """Lint an individual markdown file and optionally auto-fix safe typos."""
         abs_path = os.path.join(self.root_dir, file_path) if not os.path.isabs(file_path) else file_path
@@ -561,9 +620,10 @@ class VaultLinter:
                         lines[idx-1] = normalized
                         is_file_modified = True
 
-        # --- 2b. Table & PYQ Formatting Compliance ---
+        # --- 2b. Table, PYQ & Markdown Hygiene Compliance ---
         file_issues.extend(self.check_table_compliance(lines, file_path))
         file_issues.extend(self.check_pyq_compliance(lines, file_path))
+        file_issues.extend(self.check_html_centering_and_indented_prose(lines, file_path))
 
         modified_content = '\n'.join(lines)
 

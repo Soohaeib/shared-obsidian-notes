@@ -137,8 +137,8 @@ body {
   --glass-bg: rgba(28, 28, 32, 0.82);
   --glass-border: rgba(168, 130, 255, 0.18);
   --glass-shadow: 0 18px 48px rgba(0, 0, 0, 0.5);
-  --header-glass-bg: rgba(24, 24, 28, 0.82);
-  --sidebar-glass-bg: rgba(22, 22, 26, 0.94);
+  --header-glass-bg: rgba(20, 20, 26, 0.72);
+  --sidebar-glass-bg: rgba(20, 20, 28, 0.68);
   --btn-glass-bg: rgba(255, 255, 255, 0.05);
   --btn-glass-border: rgba(255, 255, 255, 0.10);
   --btn-glass-hover: rgba(168, 130, 255, 0.16);
@@ -207,20 +207,20 @@ body {
   /* High Contrast Snow Storm Canvas */
   --background-primary: #f4f6f9;
   --background-primary-alt: #ffffff;
-  --canvas-dot-color: rgba(46, 52, 64, 0.06);
+  --canvas-dot-color: rgba(76, 55, 130, 0.085);
   --background-secondary: #ffffff;
   --background-secondary-alt: #e5e9f0;
   --background-modifier-border: rgba(46, 52, 64, 0.12);
   --background-modifier-hover: rgba(37, 99, 235, 0.08);
   --background-modifier-active: rgba(37, 99, 235, 0.16);
-  --background-glass: rgba(255, 255, 255, 0.94);
+  --background-glass: rgba(255, 255, 255, 0.78);
 
   /* Translucent & Glass Panes for Light Mode (Shared Cosmic Violet Identity) */
-  --glass-bg: rgba(255, 255, 255, 0.94);
+  --glass-bg: rgba(255, 255, 255, 0.78);
   --glass-border: rgba(109, 40, 217, 0.16);
   --glass-shadow: 0 12px 32px rgba(24, 16, 44, 0.08);
-  --header-glass-bg: rgba(246, 245, 251, 0.92);
-  --sidebar-glass-bg: rgba(248, 247, 253, 0.95);
+  --header-glass-bg: rgba(246, 245, 253, 0.72);
+  --sidebar-glass-bg: rgba(248, 247, 255, 0.68);
   --btn-glass-bg: rgba(24, 16, 44, 0.04);
   --btn-glass-border: rgba(24, 16, 44, 0.12);
   --btn-glass-hover: rgba(109, 40, 217, 0.10);

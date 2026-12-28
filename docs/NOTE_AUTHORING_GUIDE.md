@@ -92,6 +92,8 @@ The reader's **Contents** panel displays Markdown hash badges (`#`, `##`, `###`,
 - **Don't repeat the filename as an `H1` inside the note:** The reader automatically renders the note's title as `h1.inline-title`, so start note sections at `##`.
 - **Keep headings clean:** Avoid raw HTML tags or unnecessary trailing `###` inside heading lines.
 - Single-word hashtags like `#review` or `#important` (with no spaces after `#`) are preserved as Obsidian tags and are never treated as headings.
+- **Repeated headings are safe:** Sections like `### Question 1` or `### Reference Books` repeated across a note automatically receive unique anchor IDs (`question-1`, `question-1-2`, ...) in the reader so the **Contents** panel always jumps to the exact heading you clicked.
+- **Direct sharing URLs:** Every note has a shareable link in the form `.../note-res/<semester>/#<subfolder>/<note>.md` (and optional `#<heading-slug>` to jump to a heading). Clicking entries in the **Contents** panel does not overwrite your URL bar.
 
 ---
 
@@ -139,9 +141,11 @@ Use `## Chapter 1: Topic Name` instead of `## 2025`, and `### 2025 Examination -
 - **Keep `H2` headings starting with a year (`## 2025`) or `Chapter` (`## Chapter 1: ...`)** so the copy-section button attaches.
 - **Keep `H3` headings as `### Question N` or `### YYYY ... - Question N`** so the copy-question button attaches.
 - **Exam Directives:** Start directive lines with bold labels ending in a colon so the reader styles them as badges:
-  `**Required:**`, `**Instructions:**`, `**Requirements:**`, `**Data:**`, `**Scenario:**`, `**Note:**`, `**Additional Information:**`, `**Given:**`, `**Case:**`.
+  `**Required:**`, `**Requirement:**`, `**Requirements:**`, `**Instructions:**`, `**Data:**`, `**Scenario:**`, `**Note:**`, `**Additional Information:**`, `**Given:**`, `**Case:**`.
 - **Mark Badges:** Wrap marks in bold brackets at the end of a prompt: `**[03]**`, `**[05]**`, or `**[10 Marks]**`.
 - **Nested sub-items:** Indent nested list items by exactly four spaces, for example `    - i. ...`.
+- **Avoid 4-space indented prose after tables or blockquotes:** In strict CommonMark, a plain paragraph indented 4+ spaces after a table, blockquote, or blank line becomes a code block. Keep prose paragraphs and `**Requirement:**` lines at column 0 (or 2 spaces inside a list). The web reader auto-heals accidental cases, but unindenting keeps Obsidian consistent too.
+- **Ordered-list author initials are safe:** Sub-list marker styling (`i.`, `(a)`, `a.`) only runs inside unordered (`<ul>`) lists and skips author initial pairs like `M. P. Todaro`, so bibliography items inside numbered (`<ol>`) lists stay untouched.
 
 ---
 
@@ -180,7 +184,8 @@ To center an accounting-style title block above a Markdown table or a LaTeX `$$ 
 
 Adjacent bold lines with single line breaks (`**Entity**\n**Statement**\n**Period**`) work identically.
 
-- **On the website:** Automatically grouped into a centered header directly attached to its table (never wraps exam directives like `**Required:**`, `**Instructions:**`, or `**Prepare:**`).
+- **On the website:** Automatically grouped into a centered header directly attached to its table (never wraps exam directives like `**Required:**`, `**Requirement:**`, `**Instructions:**`, or `**Prepare:**`).
+- **Avoid raw HTML centering tags:** Do not use `<center>` or `<div align="center">`—use standalone bold-only lines instead so notes stay pure Markdown and portable.
 - **In Obsidian:** Copy `obsidian-snippets/financial-tables.css` into `<Your Vault>/.obsidian/snippets/`, reload snippets in **Settings → Appearance → CSS snippets**, and toggle **financial-tables** on.
 
 ---
@@ -250,8 +255,9 @@ python3 vault_linter.py "~/Documents/Obsidian Vault/BBA Study" --direct --no-wri
 | `Blocked Solution` | Error | Files in `Solutions/`, `*solution*.md`, or `[[...solution...]]` links/embeds. |
 | `LaTeX / Math` | Error | Odd/unclosed `$$` display math delimiters. |
 | `Code Fence` | Error | Unclosed ```` ``` ```` or `~~~` fenced blocks. |
-| `Table Syntax` | Warning / Info | Mismatched column counts in separator or body rows; missing blank line before a table. |
+| `Table Syntax` | Warning / Info | Mismatched column counts in separator or body rows; missing blank line before a table; raw HTML centering tags (`<center>`, `<div align="center">`). |
 | `PYQ Structure` | Warning / Info | Bare `(a)` lines missing `- ` list bullets; non-standard `H2`/`H3` headings. |
+| `Markdown Hygiene` | Info | 4-space indented prose or directive lines after tables/blockquotes that strict CommonMark can parse as code blocks. |
 | `Heading` | Warning / Info | Missing space after `#` (auto-fixable); skipped heading levels (e.g. `H2` → `H4`). |
 | `Callout` | Warning | Irregular spacing after `>` or `[!type]` (auto-fixable). |
 | `Media Embed` | Warning / Info | Missing attachment files; non-normalized media paths (auto-fixable). |

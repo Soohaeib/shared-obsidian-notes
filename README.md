@@ -35,11 +35,12 @@ Example paths: `4th Semester/Sorted PYQs/PYQ BCC 206.md`, `4th Semester/Raw PYQs
 
 ## Reader Features
 
-- **Distraction-Free Floating Panels:** Both the left file tree and right outline/graph panel float smoothly over the margins without squeezing the note column.
-- **Collapsible Right Panel:** **Contents** (table of contents) opens expanded by default with Markdown hash indicators (`#`, `##`, `###`) and live heading filtering; **Interactive Graph** and **Linked References** stay neatly collapsed until needed.
-- **Unified Dark & Light Cosmic Themes:** Both themes share the same celestial identity with a subtle static nebula backdrop and distinct, high-contrast colors for every heading level (`H1`–`H6`), bold text, and italics.
+- **Frosted Floating Panels:** Both the left file tree and right outline/graph panel float smoothly as translucent frosted-glass drawers over the margins without squeezing the note column.
+- **Collapsible Right Panel:** **Contents** (table of contents) opens expanded by default with Markdown hash indicators (`#`, `##`, `###`), deduplicated anchor targeting for repeated headings (such as `Question 1` or `Reference Books`), and live heading filtering; **Interactive Graph** and **Linked References** stay neatly collapsed until needed.
+- **Unified Dark & Light Cosmic Themes:** Both themes share the same celestial identity with a visible static nebula backdrop, subtle dot grid, and distinct high-contrast colors for every heading level (`H1`–`H6`), bold text, and italics. On the landing page, planets feature Sun-lit 3D shading, reverse cursor attraction (so newer/incomplete semesters stay easier to reach), a hover-only Sun label, and a gently breathing corona.
+- **Direct Shareable Note Links:** Share any note directly with its URL hash (`.../note-res/<semester>/#<subfolder>/<note>.md`), or jump straight to a specific heading (`#<heading-slug>`). Clicking items in the **Contents** panel scrolls without overwriting the note's shareable URL.
 - **Raw Markdown PYQ Copy Tools:** Every Year/Chapter heading, Question heading, and individual `(a)`, `(b)`, `(c)` part has a compact icon button (hover for tooltip) to copy that exact raw Markdown slice—preserving LaTeX and tables for AI study assistants. Use **Reader Settings → Download Full .md** to export the whole note.
-- **Rich Math, Tables & Diagrams:** Hybrid KaTeX + MathJax math rendering, scrollable aligned Markdown tables, Mermaid flowcharts/sequence diagrams with crisp vector zooming, and Obsidian callouts.
+- **Rich Math, Tables, Diagrams & Directives:** Hybrid KaTeX + MathJax math rendering, scrollable aligned Markdown tables with centered financial statement title blocks (mirror in Obsidian via `obsidian-snippets/financial-tables.css`), bold exam directive badges including `**Requirement:**`/`**Required:**`, Mermaid diagrams that fit comfortably inside cards with a crisp padded lightbox viewer, and Obsidian callouts. Use your browser's built-in zoom (`Ctrl`/`Cmd` + `+`/`-`) to scale reading size cleanly.
 - **Instant Search & Preview:** Press `Ctrl+K` (`Cmd+K` on macOS) to search locally or across all semesters, and hover over internal links for quick previews that dismiss automatically the moment you navigate.
 - **Vault Health Indicator:** Inspect note syntax health right from the Reader Settings menu.
 
