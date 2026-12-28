@@ -1569,3 +1569,34 @@ strong.question-label.label-required {
   height: 100% !important;
 }
 
+/* Note Actions side-by-side buttons (Download .md & Copy .md Link) */
+.options-actions-grid.note-actions-pair {
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.options-actions-grid.note-actions-pair > button#opt-btn-download-md,
+.options-actions-grid.note-actions-pair > button#opt-btn-copy-raw-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  padding: 0 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border-radius: var(--radius-sm, 6px);
+  box-sizing: border-box;
+}
+
+.options-actions-grid.note-actions-pair > button#opt-btn-copy-raw-link {
+  border-color: rgba(168, 130, 255, 0.28);
+}
+
+body.theme-light .options-actions-grid.note-actions-pair > button#opt-btn-copy-raw-link {
+  border-color: rgba(109, 40, 217, 0.24);
+}
+

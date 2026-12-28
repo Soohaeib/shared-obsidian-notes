@@ -584,11 +584,16 @@
 
       document.getElementById('opt-btn-download-md')?.addEventListener('click', () => {
         toggleOptions(false);
-        if (this.activeNoteRawMarkdown) {
+        if (this.activeNoteRawMarkdown && this.getActiveNoteRawUrl()) {
           this.downloadMarkdownFile(this.activeNoteTitle, this.activeNotePath, this.activeNoteRawMarkdown);
         } else {
-          this.showToast('No active note to download');
+          this.showToast('No note from this site is currently selected.');
         }
+      });
+
+      document.getElementById('opt-btn-copy-raw-link')?.addEventListener('click', () => {
+        toggleOptions(false);
+        this.copyActiveNoteRawLink();
       });
 
       document.getElementById('btn-toggle-width')?.addEventListener('click', () => {
@@ -790,6 +795,9 @@
           }, 100);
         }
       } catch (err) {
+        this.activeNoteTitle = '';
+        this.activeNotePath = '';
+        this.activeNoteRawMarkdown = '';
         const homeNote = this.allNotes.find(n => n.isHome) || this.allNotes[0];
         const homeHash = homeNote ? `#${encodeURIComponent(homeNote.path)}` : '#';
         container.innerHTML = `
@@ -2601,6 +2609,43 @@
       }
       this.showToast(successLabel || 'Copied raw Markdown');
       return true;
+    }
+
+    getActiveNoteRawUrl() {
+      const rawPath = String(this.activeNotePath || '').replaceAll('\\', '/').replace(/^\.?\/+/, '');
+      if (!rawPath || !rawPath.toLowerCase().endsWith('.md')) return '';
+
+      let cleanRel = rawPath.replace(/^note-res\//i, '');
+      if (this.currentFolder && cleanRel.toLowerCase().startsWith(this.currentFolder.toLowerCase() + '/')) {
+        cleanRel = cleanRel.slice(this.currentFolder.length + 1);
+      }
+
+      const norm = rawPath.toLowerCase();
+      const normRel = cleanRel.toLowerCase();
+      const belongsToSite = (Array.isArray(this.allNotes) && this.allNotes.some(n => {
+        const np = String(n.path || '').replaceAll('\\', '/').toLowerCase();
+        return np === norm || np === normRel || np.endsWith('/' + normRel);
+      })) || (Array.isArray(this.manifest) && this.manifest.some(item => {
+        if (item.type !== 'file' || !item.isMarkdown) return false;
+        const ip = String(item.path || '').replaceAll('\\', '/').toLowerCase();
+        const ir = String(item.relativePath || '').replaceAll('\\', '/').toLowerCase();
+        return ip === norm || ir === norm || ip === normRel || ir === normRel || ip.endsWith('/' + normRel);
+      }));
+
+      if (!belongsToSite) return '';
+
+      const encodedRel = cleanRel.split('/').filter(Boolean).map(seg => encodeURIComponent(seg)).join('/');
+      const baseDir = window.location.pathname.replace(/\/[^/]*$/, '/');
+      return `${window.location.origin}${baseDir}${encodedRel}`;
+    }
+
+    async copyActiveNoteRawLink() {
+      const rawUrl = this.getActiveNoteRawUrl();
+      if (!rawUrl || !this.activeNoteRawMarkdown) {
+        this.showToast('No note from this site is currently selected. Please select a note first.');
+        return false;
+      }
+      return this.copyRawMarkdown(rawUrl, 'Copied direct .md link');
     }
 
     parseRawQuestionParts(rawQuestionSlice = '') {
