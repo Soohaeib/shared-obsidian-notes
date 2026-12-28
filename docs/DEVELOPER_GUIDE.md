@@ -20,6 +20,7 @@ Local Obsidian Vault ("BBA Study")
   ├── site-lib/name-map.json
   ├── site-lib/vault-health.json   (via vault_linter.py)
   ├── index.html                   (Solar-system landing page)
+  ├── share/<planet>/<note>.html   (Zero-JS static text/html snapshots for chatbots & sharing)
   └── note-res/<planet>/index.html (Reader shells stamped from site-lib/html/viewer.html)
         │
         ▼  Served statically (GitHub Pages + .nojekyll) OR via Node/Express (server.js)

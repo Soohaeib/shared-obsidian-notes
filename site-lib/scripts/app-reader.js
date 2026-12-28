@@ -593,7 +593,7 @@
 
       document.getElementById('opt-btn-copy-raw-link')?.addEventListener('click', () => {
         toggleOptions(false);
-        this.copyActiveNoteRawLink();
+        this.copyActiveNoteShareLink();
       });
 
       document.getElementById('btn-toggle-width')?.addEventListener('click', () => {
@@ -2637,6 +2637,36 @@
       const encodedRel = cleanRel.split('/').filter(Boolean).map(seg => encodeURIComponent(seg)).join('/');
       const baseDir = window.location.pathname.replace(/\/[^/]*$/, '/');
       return `${window.location.origin}${baseDir}${encodedRel}`;
+    }
+
+    getActiveNoteShareUrl() {
+      const rawUrl = this.getActiveNoteRawUrl();
+      if (!rawUrl) return '';
+      const rawPath = String(this.activeNotePath || '').replaceAll('\\', '/').replace(/^\.?\/+/, '');
+      let cleanRel = rawPath.replace(/^note-res\//i, '');
+      if (this.currentFolder && cleanRel.toLowerCase().startsWith(this.currentFolder.toLowerCase() + '/')) {
+        cleanRel = cleanRel.slice(this.currentFolder.length + 1);
+      }
+      const relHtml = cleanRel.replace(/\.md$/i, '.html');
+      const encodedRel = relHtml.split('/').filter(Boolean).map(seg => encodeURIComponent(seg)).join('/');
+      const encodedFolder = encodeURIComponent(this.currentFolder || '');
+      const baseDir = window.location.pathname.replace(/\/[^/]*$/, '/');
+      const folderSuffix = this.currentFolder ? `/(?:note-res/)?${this.currentFolder.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/$` : null;
+      let siteRoot = baseDir;
+      if (folderSuffix) {
+        siteRoot = baseDir.replace(new RegExp(folderSuffix, 'i'), '/');
+      }
+      if (!siteRoot.endsWith('/')) siteRoot += '/';
+      return `${window.location.origin}${siteRoot}share/${encodedFolder}/${encodedRel}`;
+    }
+
+    async copyActiveNoteShareLink() {
+      const shareUrl = this.getActiveNoteShareUrl();
+      if (!shareUrl || !this.activeNoteRawMarkdown) {
+        this.showToast('No note from this site is currently selected. Please select a note first.');
+        return false;
+      }
+      return this.copyRawMarkdown(shareUrl, 'Copied shareable link');
     }
 
     async copyActiveNoteRawLink() {

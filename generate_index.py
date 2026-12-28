@@ -370,6 +370,131 @@ for p_slug, stats in planet_stats.items():
                 out_f.write(t_content)
         except Exception: pass
 
+# 3b. Provision Static HTML Share Snapshots (zero-JS, text/html, chatbot-readable)
+share_root = os.path.join(source_dir, 'share')
+generated_share_paths = set()
+share_count = 0
+
+def strip_frontmatter(md_text):
+    if md_text.startswith('---'):
+        end = md_text.find('\n---', 3)
+        if end != -1:
+            return md_text[end + 4:].lstrip('\r\n')
+    return md_text
+
+def build_share_html(note_title, folder_label, body_md, reader_href, raw_href):
+    esc_title = html.escape(note_title)
+    esc_folder = html.escape(folder_label)
+    esc_body = html.escape(body_md)
+    esc_desc = html.escape(f"Readable HTML snapshot of {note_title} ({folder_label}) from BBA Study.")
+    esc_reader = html.escape(reader_href, quote=True)
+    esc_raw = html.escape(raw_href, quote=True)
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{esc_title} — BBA Study</title>
+  <meta name="description" content="{esc_desc}" />
+  <meta name="robots" content="index,follow" />
+  <style>
+    :root {{ color-scheme: dark light; }}
+    body {{ margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; line-height: 1.6; background: #1c1c1c; color: #e4e4ec; }}
+    main {{ max-width: 860px; margin: 0 auto; padding: 28px 20px 64px; }}
+    header {{ border-bottom: 1px solid rgba(168,130,255,0.28); padding-bottom: 16px; margin-bottom: 24px; }}
+    .eyebrow {{ font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: #c4b5fd; margin: 0 0 6px; }}
+    h1 {{ margin: 0 0 12px; font-size: 1.65rem; line-height: 1.25; }}
+    .actions {{ display: flex; flex-wrap: wrap; gap: 10px; }}
+    .actions a {{ display: inline-block; padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(168,130,255,0.4); color: #e9ddff; text-decoration: none; font-size: 0.85rem; }}
+    .actions a:hover {{ background: rgba(168,130,255,0.16); }}
+    pre {{ margin: 0; white-space: pre-wrap; word-wrap: break-word; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9rem; line-height: 1.62; color: inherit; }}
+    @media (prefers-color-scheme: light) {{
+      body {{ background: #f5f4fa; color: #242130; }}
+      .eyebrow {{ color: #5b21b6; }}
+      header {{ border-bottom-color: rgba(109,40,217,0.22); }}
+      .actions a {{ border-color: rgba(109,40,217,0.32); color: #4c1d95; }}
+      .actions a:hover {{ background: rgba(109,40,217,0.08); }}
+    }}
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">BBA Study &middot; {esc_folder}</p>
+      <h1>{esc_title}</h1>
+      <nav class="actions" aria-label="Note links">
+        <a href="{esc_reader}">Open in Interactive Reader &rarr;</a>
+        <a href="{esc_raw}">Raw Markdown (.md)</a>
+      </nav>
+    </header>
+    <article>
+      <pre>{esc_body}</pre>
+    </article>
+  </main>
+</body>
+</html>
+"""
+
+for slug_path in sorted(set(all_md_files)):
+    norm_slug = slug_path.replace('\\', '/').strip('/')
+    if not norm_slug.lower().endswith('.md'):
+        continue
+    if any(p.lower() in ('solutions', 'solution') for p in norm_slug.split('/')[:-1]) or 'solution' in Path(norm_slug).name.lower():
+        continue
+
+    src_md_path = os.path.join(scan_base, *norm_slug.split('/'))
+    if not os.path.isfile(src_md_path):
+        continue
+
+    try:
+        with open(src_md_path, 'r', encoding='utf-8') as mfh:
+            raw_md = mfh.read()
+    except OSError:
+        continue
+
+    parts = norm_slug.split('/')
+    p_slug = parts[0]
+    rel_in_folder = '/'.join(parts[1:]) if len(parts) > 1 else parts[0]
+    rel_html_path = norm_slug[:-3] + '.html'
+    dest_html_path = os.path.join(share_root, *rel_html_path.split('/'))
+    os.makedirs(os.path.dirname(dest_html_path), exist_ok=True)
+
+    depth = len(rel_html_path.split('/'))
+    rel_to_root = '../' * depth
+    reader_href = f"{rel_to_root}{vault_container}/{p_slug}/#{rel_in_folder}"
+    raw_href = f"{rel_to_root}{vault_container}/{norm_slug}"
+
+    note_title = name_map.get(norm_slug) or Path(norm_slug).stem.replace('-', ' ').title()
+    folder_label = name_map.get(p_slug) or p_slug.replace('-', ' ').title()
+    body_md = strip_frontmatter(raw_md)
+
+    html_doc = build_share_html(note_title, folder_label, body_md, reader_href, raw_href)
+    try:
+        with open(dest_html_path, 'w', encoding='utf-8') as sfh:
+            sfh.write(html_doc)
+        generated_share_paths.add(os.path.normpath(dest_html_path))
+        share_count += 1
+    except OSError:
+        pass
+
+# Prune stale snapshot HTML files and empty folders under share/
+if os.path.isdir(share_root):
+    for root, dirs, files in os.walk(share_root, topdown=False):
+        for fname in files:
+            fpath = os.path.normpath(os.path.join(root, fname))
+            if fpath not in generated_share_paths:
+                try:
+                    os.remove(fpath)
+                except OSError:
+                    pass
+        if os.path.normpath(root) != os.path.normpath(share_root):
+            try:
+                if not os.listdir(root):
+                    os.rmdir(root)
+            except OSError:
+                pass
+print(f"Generated {share_count} static HTML share snapshot(s) in {share_root}.")
+
 entries = []
 for p_slug, stats in planet_stats.items():
     rel_url = f"./{vault_container}/{p_slug}/" if scan_base == container_path else f"./{p_slug}/"
