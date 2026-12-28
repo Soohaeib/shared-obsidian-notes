@@ -162,6 +162,27 @@ The reader wraps every Markdown table in a rounded horizontal scroll container a
 - **Use GFM alignment markers:** `:---` (left), `:---:` (center), `---:` (right — automatically uses tabular numbers for clean financial columns).
 - **Currency `$` signs in tables are safe:** The math parser splits table rows per cell and ignores plain currency values like `$650,000` or `($)`. Real inline math like `.998$^a$` or `$x^2 + 1$` still renders cleanly inside cells.
 
+### Centered Financial Table Titles
+
+To center an accounting-style title block above a Markdown table or a LaTeX `$$ \begin{array}` statement **without raw HTML or plugins**, place 1–3 standalone bold-only lines directly above the table:
+
+```markdown
+**CHEN COMPANY**
+
+**Comparative Balance Sheet**
+
+**As of December 31, 2024 and 2025**
+
+| Account | 2024 | 2025 |
+| :--- | ---: | ---: |
+| Cash | $650,000 | $710,000 |
+```
+
+Adjacent bold lines with single line breaks (`**Entity**\n**Statement**\n**Period**`) work identically.
+
+- **On the website:** Automatically grouped into a centered header directly attached to its table (never wraps exam directives like `**Required:**`, `**Instructions:**`, or `**Prepare:**`).
+- **In Obsidian:** Copy `obsidian-snippets/financial-tables.css` into `<Your Vault>/.obsidian/snippets/`, reload snippets in **Settings → Appearance → CSS snippets**, and toggle **financial-tables** on.
+
 ---
 
 ## 6. Math & LaTeX

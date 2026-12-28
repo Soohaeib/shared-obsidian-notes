@@ -1,0 +1,85 @@
+/*
+ * Financial Table Title Centering for Obsidian Reading View
+ * ------------------------------------------------------------------
+ * Installation in Obsidian:
+ *   1. Copy this file to: <Your Vault>/.obsidian/snippets/financial-tables.css
+ *   2. Open Obsidian Settings -> Appearance -> CSS snippets
+ *   3. Click the reload icon and toggle "financial-tables" ON
+ *
+ * Convention:
+ *   Place 1-3 standalone bold-only lines directly above a Markdown table
+ *   or a LaTeX display math table ($$ \begin{array} ... \end{array} $$):
+ *
+ *     **CHEN COMPANY**
+ *
+ *     **Comparative Balance Sheet**
+ *
+ *     **As of December 31, 2024 and 2025**
+ *
+ *     | Particulars | 2024 | 2025 |
+ *     | :--- | ---: | ---: |
+ *     | Cash | 12,000 | 15,000 |
+ *
+ *   Or with single line breaks (no blank lines between title lines):
+ *
+ *     **CHEN COMPANY**
+ *     **Comparative Balance Sheet**
+ *     **As of December 31, 2024 and 2025**
+ *
+ *     $$ \begin{array}{lrr} ... \end{array} $$
+ *
+ * Notes:
+ *   - Uses pure Markdown + CSS :has() (no raw HTML, no community plugins).
+ *   - Only matches paragraphs whose direct content is bold (strong) and
+ *     optional <br> tags, immediately preceding a table or math block.
+ *   - Keeps headings centered above the table when printing / exporting PDF.
+ */
+
+/* Helper matcher for paragraphs immediately preceding a table or display math block */
+.markdown-preview-view p:has(> strong):not(:has(:not(strong):not(br))):has(+ table),
+.markdown-preview-view p:has(> strong):not(:has(:not(strong):not(br))):has(+ .el-table),
+.markdown-preview-view p:has(> strong):not(:has(:not(strong):not(br))):has(+ mjx-container[display="true"]),
+.markdown-preview-view p:has(> strong):not(:has(:not(strong):not(br))):has(+ .math-block),
+.markdown-preview-view .el-p:has(> p > strong):not(:has(p :not(strong):not(br))):has(+ .el-table),
+.markdown-preview-view .el-p:has(> p > strong):not(:has(p :not(strong):not(br))):has(+ .el-math),
+/* Up to 2 earlier consecutive bold-only title paragraphs above the last title line */
+.markdown-preview-view .el-p:has(> p > strong):not(:has(p :not(strong):not(br))):has(+ .el-p:has(> p > strong):not(:has(p :not(strong):not(br))) + .el-table),
+.markdown-preview-view .el-p:has(> p > strong):not(:has(p :not(strong):not(br))):has(+ .el-p:has(> p > strong):not(:has(p :not(strong):not(br))) + .el-math),
+.markdown-preview-view .el-p:has(> p > strong):not(:has(p :not(strong):not(br))):has(+ .el-p:has(> p > strong):not(:has(p :not(strong):not(br))) + .el-p:has(> p > strong):not(:has(p :not(strong):not(br))) + .el-table),
+.markdown-preview-view .el-p:has(> p > strong):not(:has(p :not(strong):not(br))):has(+ .el-p:has(> p > strong):not(:has(p :not(strong):not(br))) + .el-p:has(> p > strong):not(:has(p :not(strong):not(br))) + .el-math),
+.markdown-preview-view p:has(> strong):not(:has(:not(strong):not(br))):has(+ p:has(> strong):not(:has(:not(strong):not(br))) + table),
+.markdown-preview-view p:has(> strong):not(:has(:not(strong):not(br))):has(+ p:has(> strong):not(:has(:not(strong):not(br))) + p:has(> strong):not(:has(:not(strong):not(br))) + table),
+.markdown-preview-view p:has(> strong):not(:has(:not(strong):not(br))):has(+ p:has(> strong):not(:has(:not(strong):not(br))) + mjx-container[display="true"]),
+.markdown-preview-view p:has(> strong):not(:has(:not(strong):not(br))):has(+ p:has(> strong):not(:has(:not(strong):not(br))) + p:has(> strong):not(:has(:not(strong):not(br))) + mjx-container[display="true"]) {
+  text-align: center;
+  margin-block: 0.15em;
+  line-height: 1.35;
+  letter-spacing: 0.015em;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+/* Keep nested <p> inside .el-p wrappers centered too */
+.markdown-preview-view .el-p:has(> p > strong):not(:has(p :not(strong):not(br))):has(+ .el-table) > p,
+.markdown-preview-view .el-p:has(> p > strong):not(:has(p :not(strong):not(br))):has(+ .el-math) > p,
+.markdown-preview-view .el-p:has(> p > strong):not(:has(p :not(strong):not(br))):has(+ .el-p:has(> p > strong):not(:has(p :not(strong):not(br))) + .el-table) > p,
+.markdown-preview-view .el-p:has(> p > strong):not(:has(p :not(strong):not(br))):has(+ .el-p:has(> p > strong):not(:has(p :not(strong):not(br))) + .el-math) > p,
+.markdown-preview-view .el-p:has(> p > strong):not(:has(p :not(strong):not(br))):has(+ .el-p:has(> p > strong):not(:has(p :not(strong):not(br))) + .el-p:has(> p > strong):not(:has(p :not(strong):not(br))) + .el-table) > p,
+.markdown-preview-view .el-p:has(> p > strong):not(:has(p :not(strong):not(br))):has(+ .el-p:has(> p > strong):not(:has(p :not(strong):not(br))) + .el-p:has(> p > strong):not(:has(p :not(strong):not(br))) + .el-math) > p {
+  text-align: center;
+  margin-block: 0.15em;
+  line-height: 1.35;
+  letter-spacing: 0.015em;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+/* Slightly tighten space between the last centered title line and its table/math block */
+.markdown-preview-view .el-p:has(> p > strong):not(:has(p :not(strong):not(br))):has(+ .el-table) > p,
+.markdown-preview-view .el-p:has(> p > strong):not(:has(p :not(strong):not(br))):has(+ .el-math) > p,
+.markdown-preview-view p:has(> strong):not(:has(:not(strong):not(br))):has(+ table),
+.markdown-preview-view p:has(> strong):not(:has(:not(strong):not(br))):has(+ .el-table),
+.markdown-preview-view p:has(> strong):not(:has(:not(strong):not(br))):has(+ mjx-container[display="true"]),
+.markdown-preview-view p:has(> strong):not(:has(:not(strong):not(br))):has(+ .math-block) {
+  margin-bottom: 0.35em;
+}

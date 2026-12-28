@@ -952,6 +952,9 @@
         table.parentNode.insertBefore(wrapper, table);
         wrapper.appendChild(table);
       });
+      if (window.ObsidianExtendedMarkdown && typeof window.ObsidianExtendedMarkdown.groupFinancialTableHeaders === 'function') {
+        window.ObsidianExtendedMarkdown.groupFinancialTableHeaders(article);
+      }
     }
 
     setupRightPanelAccordions() {

@@ -159,6 +159,115 @@
 
       return html;
     }
+
+    /**
+     * Groups 1–4 consecutive bold-only title lines directly preceding a Markdown
+     * table (.table-scroll-wrapper) or LaTeX array table (.accounting-table-wrapper)
+     * into a centered, print-safe <figure class="financial-table-block">.
+     * Works for both blank-line-separated <p><strong>...</strong></p> blocks and
+     * <br>-separated bold lines within a single <p>.
+     */
+    groupFinancialTableHeaders(root) {
+      if (!root || typeof root.querySelectorAll !== 'function') return 0;
+      const tableWrappers = root.querySelectorAll('.table-scroll-wrapper, .accounting-table-wrapper, .math-block[data-math-raw*="\\\\begin{array}"], .math-block[data-math-raw*="\\begin{array}"], .math-block[data-math-raw*="\\begin{tabular}"], .math-block[data-latex-table="true"]');
+      const statementKeywordRe = /\b(statement|balance\s*sheet|income|trial\s*balance|cash\s*flow|retained\s*earnings|equity|financial\s*position|comparative|schedule|ledger|summary|portfolio)\b/i;
+      const periodKeywordRe = /\b(for\s+the\s+(?:year|month|period|quarter)|as\s+(?:of|at)|ended|ending|december|january|february|march|april|may|june|july|august|september|october|november|\d{1,2}\/\d{1,2}\/\d{2,4}|(?:19|20)\d{2})\b/i;
+      const directiveRe = /^(required|instructions|requirements|data|scenario|note|additional\s+information|given|case|prepare|tracking\s+ref|institution|department|program|standard\s+instructions)\b/i;
+
+      const extractBoldLinesFromP = (el) => {
+        if (!el || el.tagName !== 'P') return null;
+        if (el.querySelector('.question-label, .exam-mark-badge, table, img, svg, .katex-display, .math-block')) return null;
+
+        const lines = [];
+        let current = '';
+        for (const node of el.childNodes) {
+          if (node.nodeType === 3) {
+            if (node.textContent.trim() !== '') return null; // non-bold prose text present
+          } else if (node.nodeType === 1) {
+            const tag = node.tagName;
+            if (tag === 'BR') {
+              const t = current.trim();
+              if (t) lines.push(t);
+              current = '';
+            } else if (tag === 'STRONG' || tag === 'B') {
+              const text = node.textContent.replace(/\s+/g, ' ').trim();
+              if (!text) continue;
+              current = current ? `${current} ${text}` : text;
+            } else {
+              return null;
+            }
+          }
+        }
+        const tail = current.trim();
+        if (tail) lines.push(tail);
+        if (lines.length === 0) return null;
+
+        // Exclude directive headers (ending in ':') or boilerplate metadata
+        for (const line of lines) {
+          if (line.endsWith(':') || directiveRe.test(line)) return null;
+          if (/^\[\d{1,2}/.test(line)) return null;
+        }
+        return lines;
+      };
+
+      let groupedCount = 0;
+      tableWrappers.forEach((wrapper) => {
+        if (wrapper.closest('.financial-table-block, .callout')) return;
+
+        const matchedParagraphs = [];
+        const allLines = [];
+        let prev = wrapper.previousElementSibling;
+        while (prev && matchedParagraphs.length < 4) {
+          const boldLines = extractBoldLinesFromP(prev);
+          if (!boldLines) break;
+          if (allLines.length + boldLines.length > 4) break;
+          matchedParagraphs.unshift(prev);
+          allLines.unshift(...boldLines);
+          prev = prev.previousElementSibling;
+        }
+
+        if (matchedParagraphs.length === 0 || allLines.length === 0) return;
+
+        // Require either 2+ bold title lines OR a clear financial statement/period keyword
+        const hasStatementSignal = allLines.some((l) => statementKeywordRe.test(l) || periodKeywordRe.test(l));
+        if (allLines.length < 2 && !hasStatementSignal) return;
+
+        const doc = wrapper.ownerDocument || document;
+        const figure = doc.createElement('figure');
+        figure.className = 'financial-table-block';
+
+        const header = doc.createElement('div');
+        header.className = 'financial-table-header';
+
+        allLines.forEach((lineText, idx) => {
+          const lineEl = doc.createElement('div');
+          lineEl.className = 'financial-title-line';
+          if (allLines.length === 1) {
+            lineEl.classList.add('is-statement');
+          } else if (allLines.length === 2) {
+            if (idx === 0) {
+              lineEl.classList.add(statementKeywordRe.test(lineText) && periodKeywordRe.test(allLines[1]) ? 'is-statement' : 'is-entity');
+            } else {
+              lineEl.classList.add(periodKeywordRe.test(lineText) && !statementKeywordRe.test(lineText) ? 'is-period' : 'is-statement');
+            }
+          } else {
+            if (idx === 0) lineEl.classList.add('is-entity');
+            else if (idx === allLines.length - 1 && periodKeywordRe.test(lineText)) lineEl.classList.add('is-period');
+            else lineEl.classList.add('is-statement');
+          }
+          lineEl.textContent = lineText;
+          header.appendChild(lineEl);
+        });
+
+        wrapper.parentNode.insertBefore(figure, matchedParagraphs[0]);
+        figure.appendChild(header);
+        matchedParagraphs.forEach((p) => p.remove());
+        figure.appendChild(wrapper);
+        groupedCount++;
+      });
+
+      return groupedCount;
+    }
   }
 
   window.ObsidianExtendedMarkdown = new ExtendedMarkdownEngine();

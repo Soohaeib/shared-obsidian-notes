@@ -1410,6 +1410,88 @@ article#note-article a.footnote-backref::after {
   border-color: rgba(24, 16, 44, 0.12);
 }
 
+/* ==========================================================================
+   Centered Financial Table Title Blocks (Markdown & LaTeX Accounting Tables)
+   ========================================================================== */
+.financial-table-block {
+  margin: 1.45em 0;
+  padding: 0;
+  width: 100%;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.financial-table-header {
+  text-align: center;
+  margin: 0 auto 0.65rem;
+  padding: 0.25rem 0.5rem 0.15rem;
+  line-height: 1.38;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.financial-title-line {
+  margin: 0;
+  color: var(--text-normal);
+}
+
+.financial-title-line.is-entity {
+  font-family: var(--font-heading, var(--font-interface));
+  font-size: 1.06em;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--h1-color, #ffffff);
+}
+
+.financial-title-line.is-statement {
+  font-family: var(--font-heading, var(--font-interface));
+  font-size: 0.98em;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  color: var(--h2-color, #c4b5fd);
+}
+
+.financial-title-line.is-period {
+  font-size: 0.88em;
+  font-weight: 500;
+  color: var(--text-muted, #b4b4c2);
+  margin-top: 0.12rem;
+}
+
+.financial-table-block > .table-scroll-wrapper,
+.financial-table-block > .accounting-table-wrapper,
+.financial-table-block > .math-block {
+  margin-top: 0 !important;
+}
+
+.theme-light .financial-title-line.is-entity {
+  color: #140f24;
+}
+
+.theme-light .financial-title-line.is-statement {
+  color: #4c1d95;
+}
+
+.theme-light .financial-title-line.is-period {
+  color: #4b4661;
+}
+
+@media print {
+  .financial-table-block {
+    break-inside: avoid;
+  }
+  .financial-table-header {
+    break-after: avoid;
+  }
+  .financial-title-line.is-entity,
+  .financial-title-line.is-statement {
+    color: #111 !important;
+  }
+  .financial-title-line.is-period {
+    color: #333 !important;
+  }
+}
+
 /* Harmonized Question-Label / Callout accents */
 .markdown-rendered strong.question-label.label-required,
 strong.question-label.label-required {
