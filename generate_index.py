@@ -1132,7 +1132,8 @@ html_template = r'''<!DOCTYPE html>
 
                 // Solar corona & halo around the Sun
                 if (body.isSun) {
-                    const solarPulse = 1.0 + Math.sin(time * 1.8) * 0.06;
+                    const solarBreath = Math.sin(time * 2.0);
+                    const solarPulse = 1.0 + solarBreath * 0.12;
                     ctx.save();
 
                     const outerCorona = ctx.createRadialGradient(body.x, body.y, r * 0.5, body.x, body.y, r * 5.2 * solarPulse);
@@ -1140,19 +1141,19 @@ html_template = r'''<!DOCTYPE html>
                     outerCorona.addColorStop(0.28, cAccent);
                     outerCorona.addColorStop(1, 'transparent');
                     ctx.fillStyle = outerCorona;
-                    ctx.globalAlpha = isHovered ? 0.36 : 0.24;
+                    ctx.globalAlpha = (isHovered ? 0.38 : 0.24) + solarBreath * 0.06;
                     ctx.beginPath();
                     ctx.arc(body.x, body.y, r * 5.2 * solarPulse, 0, Math.PI * 2);
                     ctx.fill();
 
-                    const innerCorona = ctx.createRadialGradient(body.x, body.y, r * 0.4, body.x, body.y, r * 2.3 * solarPulse);
+                    const innerCorona = ctx.createRadialGradient(body.x, body.y, r * 0.4, body.x, body.y, r * 2.35 * solarPulse);
                     innerCorona.addColorStop(0, '#ffffff');
                     innerCorona.addColorStop(0.45, cAccent);
                     innerCorona.addColorStop(1, 'transparent');
                     ctx.fillStyle = innerCorona;
-                    ctx.globalAlpha = isHovered ? 0.52 : 0.34;
+                    ctx.globalAlpha = (isHovered ? 0.54 : 0.36) + solarBreath * 0.08;
                     ctx.beginPath();
-                    ctx.arc(body.x, body.y, r * 2.3 * solarPulse, 0, Math.PI * 2);
+                    ctx.arc(body.x, body.y, r * 2.35 * solarPulse, 0, Math.PI * 2);
                     ctx.fill();
 
                     // Airy dotted solar halo ring
