@@ -853,7 +853,8 @@ html_template = r'''<!DOCTYPE html>
                 cTextMuted: getCSSColor('--text-muted', '#b4b4be'),
                 cNebulaBlue: getCSSColor('--color-blue', '#027aff'),
                 cNebulaViolet: getCSSColor('--color-purple', '#a882ff'),
-                font: getCSSColor('--font-interface', 'sans-serif')
+                font: getCSSColor('--font-interface', 'sans-serif'),
+                isLight: document.documentElement.classList.contains('theme-light') || document.body.classList.contains('theme-light')
             };
         }
         refreshPalette();
@@ -916,7 +917,7 @@ html_template = r'''<!DOCTYPE html>
 
             time += 0.015;
 
-            const { cBg, cPlanet, cAccent, cOrbitLine, cText, cTextMuted, cNebulaBlue, cNebulaViolet, font } = palette;
+            const { cBg, cPlanet, cAccent, cOrbitLine, cText, cTextMuted, cNebulaBlue, cNebulaViolet, font, isLight } = palette;
 
             ctx.clearRect(0, 0, width, height);
 
@@ -1076,13 +1077,18 @@ html_template = r'''<!DOCTYPE html>
                             body.vy += ty * targetTanVel * dampFactor;
                         }
 
-                        // Planets gently lean toward cursor when nothing is being held
+                        // Reverse cursor attraction: incomplete / newer planets pull closer for easier access,
+                        // while completed planets stay steadier along their orbit
                         if (!heldBody && cursorPos.active) {
+                            const pct = Math.max(0, Math.min(100, body.completionPct || 0));
+                            const incompleteFactor = 1 - (pct / 100);
+                            const pullRadius = CURSOR_PULL_RADIUS * (0.78 + incompleteFactor * 0.42);
+                            const pullStrength = 0.04 + incompleteFactor * 0.34;
                             const px = cursorPos.x - body.x;
                             const py = cursorPos.y - body.y;
                             const pDist = Math.hypot(px, py) || 1;
-                            if (pDist > 42 && pDist < CURSOR_PULL_RADIUS) {
-                                const pull = (1 - pDist / CURSOR_PULL_RADIUS) * 0.24;
+                            if (pDist > 42 && pDist < pullRadius) {
+                                const pull = (1 - pDist / pullRadius) * pullStrength;
                                 body.vx += (px / pDist) * pull;
                                 body.vy += (py / pDist) * pull;
                             }
@@ -1262,10 +1268,73 @@ html_template = r'''<!DOCTYPE html>
                     } else if (body.status === 'fallback') {
                         planetColor = '#ebcb8b';
                     }
+                    const baseColor = isHovered ? cAccent : planetColor;
+
+                    // Light direction from the Sun so each planet's bright side rotates toward it
+                    let lightX = -0.65;
+                    let lightY = -0.76;
+                    if (sun) {
+                        const sx = sun.x - body.x;
+                        const sy = sun.y - body.y;
+                        const sDist = Math.hypot(sx, sy) || 1;
+                        lightX = sx / sDist;
+                        lightY = sy / sDist;
+                    }
+
+                    ctx.save();
                     ctx.beginPath();
                     ctx.arc(body.x, body.y, r, 0, Math.PI * 2);
-                    ctx.fillStyle = isHovered ? cAccent : planetColor;
+                    ctx.clip();
+
+                    // Base sphere fill
+                    ctx.fillStyle = baseColor;
+                    ctx.fillRect(body.x - r - 1, body.y - r - 1, r * 2 + 2, r * 2 + 2);
+
+                    // Sun-facing day-side highlight
+                    const daySide = ctx.createRadialGradient(
+                        body.x + lightX * r * 0.48,
+                        body.y + lightY * r * 0.48,
+                        r * 0.05,
+                        body.x + lightX * r * 0.15,
+                        body.y + lightY * r * 0.15,
+                        r * 1.35
+                    );
+                    daySide.addColorStop(0, isHovered ? 'rgba(255, 255, 255, 0.85)' : 'rgba(255, 255, 255, 0.68)');
+                    daySide.addColorStop(0.45, 'rgba(255, 255, 255, 0.16)');
+                    daySide.addColorStop(1, 'rgba(255, 255, 255, 0)');
+                    ctx.fillStyle = daySide;
+                    ctx.fillRect(body.x - r - 1, body.y - r - 1, r * 2 + 2, r * 2 + 2);
+
+                    // Opposite night-side terminator shadow for 3D depth
+                    const nightSide = ctx.createRadialGradient(
+                        body.x - lightX * r * 0.56,
+                        body.y - lightY * r * 0.56,
+                        r * 0.08,
+                        body.x - lightX * r * 0.28,
+                        body.y - lightY * r * 0.28,
+                        r * 1.3
+                    );
+                    const shadowAlpha = isLight ? 0.36 : 0.64;
+                    nightSide.addColorStop(0, `rgba(10, 7, 22, ${shadowAlpha})`);
+                    nightSide.addColorStop(0.55, `rgba(10, 7, 22, ${shadowAlpha * 0.38})`);
+                    nightSide.addColorStop(1, 'rgba(10, 7, 22, 0)');
+                    ctx.fillStyle = nightSide;
+                    ctx.fillRect(body.x - r - 1, body.y - r - 1, r * 2 + 2, r * 2 + 2);
+
+                    // Crisp sunlit specular point
+                    ctx.beginPath();
+                    ctx.arc(body.x + lightX * r * 0.36, body.y + lightY * r * 0.36, r * 0.18, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
                     ctx.fill();
+
+                    ctx.restore();
+
+                    // Delicate edge rim facing the Sun for crisp silhouette separation
+                    ctx.beginPath();
+                    ctx.arc(body.x, body.y, r - 0.25, 0, Math.PI * 2);
+                    ctx.lineWidth = 0.75;
+                    ctx.strokeStyle = isLight ? 'rgba(20, 15, 36, 0.22)' : 'rgba(255, 255, 255, 0.22)';
+                    ctx.stroke();
                 }
                 ctx.restore();
 
