@@ -240,29 +240,31 @@ planet_stats = {} # planetSlug -> { sub_folders, md_files, has_home }
 planet_notes = {} # planetSlug -> [notes]
 discovered_folders = []
 
-COMPLETION_TARGETS = {
-    'overview': 1,
-    'syllabus': 1,
-    'mapping': 1,
-    'pyq': 5,
-    'raw_pyq': 5,
-}
+BASE_CATEGORIES = ('overview', 'syllabus', 'mapping', 'pyq', 'raw_pyq')
 
 def empty_completion_counts():
-    return {k: 0 for k in COMPLETION_TARGETS}
+    return {}
 
-def classify_completion_category(stem_lower: str):
-    """Classifies a markdown file by filename stem so folder reorganizations won't break progress."""
+def classify_completion_category(slug_path: str):
+    """Classifies a markdown file by stem & structured subfolder so rings scale dynamically."""
+    parts = [p.lower() for p in slug_path.replace('\\', '/').split('/') if p]
+    stem_lower = Path(parts[-1]).stem.lower()
+    subfolders = set(parts[1:-1])
+
     if 'syllabus-mapping' in stem_lower:
         return 'mapping'
     if stem_lower.startswith('overview-of-'):
         return 'overview'
     if stem_lower.startswith('syllabus-'):
         return 'syllabus'
-    if stem_lower.startswith('raw-'):
+    if 'raw-pyqs' in subfolders or stem_lower.startswith('raw-'):
         return 'raw_pyq'
-    if stem_lower.startswith('pyq-'):
+    if 'sorted-pyqs' in subfolders or stem_lower.startswith('pyq-'):
         return 'pyq'
+    if 'ct-questions' in subfolders or stem_lower.startswith('ct-'):
+        return 'ct'
+    if len(parts) > 2 and parts[1] != 'others':
+        return f'folder:{parts[1]}'
     return None
 
 def make_planet_stats(original_name: str):
@@ -305,9 +307,9 @@ for item in manifest:
             planet_stats[p_slug]['md_files'] += 1
             if item.get('isHome'):
                 planet_stats[p_slug]['has_home'] = True
-            cat = classify_completion_category(Path(item['slugPath']).stem.lower())
+            cat = classify_completion_category(item['slugPath'])
             if cat:
-                planet_stats[p_slug]['completion'][cat] += 1
+                planet_stats[p_slug]['completion'][cat] = planet_stats[p_slug]['completion'].get(cat, 0) + 1
 
             # Build Wikilink Lookup
             slug_path = item['slugPath']
@@ -369,6 +371,230 @@ for p_slug, stats in planet_stats.items():
             with open(folder_index, 'w', encoding='utf-8') as out_f:
                 out_f.write(t_content)
         except Exception: pass
+
+# 3a. Auto-generate Hub tables (MIRROR ONLY — never mutates local BBA Study) & README file tree
+COURSE_CODE_RE = re.compile(r'\b([A-Z]{2,4})[- ]?(\d{3})\b')
+PREFERRED_PLANET_ORDER = {'hub': 0, '6th-semester': 1, '5th-semester': 2, '4th-semester': 3}
+
+def planet_sort_key(p_slug: str):
+    if p_slug in PREFERRED_PLANET_ORDER:
+        return (0, PREFERRED_PLANET_ORDER[p_slug], p_slug)
+    m = re.match(r'^(\d+)', p_slug)
+    if m:
+        return (1, -int(m.group(1)), p_slug)
+    return (2, 0, p_slug)
+
+def read_heading_anchors(slug_path: str):
+    abs_p = os.path.join(scan_base, *slug_path.split('/'))
+    if not os.path.isfile(abs_p):
+        return {}
+    anchors = {}
+    try:
+        with open(abs_p, 'r', encoding='utf-8', errors='ignore') as fh:
+            for line in fh:
+                m = re.match(r'^##[ \t]+(.+)$', line.rstrip('\r\n'))
+                if not m:
+                    continue
+                heading = m.group(1).strip()
+                cm = COURSE_CODE_RE.search(heading)
+                if cm:
+                    code = f"{cm.group(1).upper()} {cm.group(2)}"
+                    title_part = heading.split(':', 1)[1].strip() if ':' in heading else ''
+                    anchors.setdefault(code, {'heading': heading, 'title': title_part})
+    except OSError:
+        pass
+    return anchors
+
+def build_auto_hub_tables():
+    by_planet = {}
+    for item in manifest:
+        if item.get('type') == 'file' and item.get('isMarkdown'):
+            by_planet.setdefault(item['planetSlug'], []).append(item)
+
+    sem_planets = sorted((p for p in by_planet if p != 'hub'), key=planet_sort_key)
+    sections = []
+
+    for p_slug in sem_planets:
+        files = by_planet[p_slug]
+        label = name_map.get(p_slug) or planet_stats.get(p_slug, {}).get('originalName') or p_slug.replace('-', ' ').title()
+        label = re.sub(r'(\d+)[Tt]h\b', r'\1th', label)
+
+        overview_item = next((f for f in files if Path(f['slugPath']).stem.lower().startswith('overview-of-')), None)
+        syllabus_item = next((f for f in files if Path(f['slugPath']).stem.lower().startswith('syllabus-') and 'syllabus-mapping' not in Path(f['slugPath']).stem.lower()), None)
+        mapping_item = next((f for f in files if 'syllabus-mapping' in Path(f['slugPath']).stem.lower()), None)
+
+        syl_anchors = read_heading_anchors(syllabus_item['slugPath']) if syllabus_item else {}
+        map_anchors = read_heading_anchors(mapping_item['slugPath']) if mapping_item else {}
+
+        courses = {}
+        for code, info in syl_anchors.items():
+            courses.setdefault(code, {'title': info['title']})
+
+        for f in files:
+            cat = classify_completion_category(f['slugPath'])
+            if cat not in ('pyq', 'raw_pyq', 'ct'):
+                continue
+            cm = COURSE_CODE_RE.search(f['originalName'])
+            if not cm:
+                continue
+            code = f"{cm.group(1).upper()} {cm.group(2)}"
+            courses.setdefault(code, {'title': ''})
+            courses[code][cat] = f['originalName']
+
+        if not courses:
+            continue
+
+        has_syl = bool(syllabus_item)
+        has_map = bool(mapping_item)
+        has_pyq = any('pyq' in c for c in courses.values())
+        has_raw = any('raw_pyq' in c for c in courses.values())
+        has_ct = any('ct' in c for c in courses.values())
+
+        block = [f"## {label}"]
+        nav_bits = []
+        if overview_item:
+            nav_bits.append(f"Semester overview & NotebookLM links: [[{overview_item['originalName']}]]")
+        if syllabus_item:
+            nav_bits.append(f"Full Syllabus: [[{syllabus_item['originalName']}]]")
+        if mapping_item:
+            nav_bits.append(f"Syllabus Map: [[{mapping_item['originalName']}]]")
+        if nav_bits:
+            block.append("")
+            block.append("> " + " | ".join(nav_bits))
+
+        headers = ["Course"]
+        aligns = [":---"]
+        if has_syl: headers.append("Syllabus"); aligns.append(":---")
+        if has_map: headers.append("Map"); aligns.append(":---")
+        if has_pyq: headers.append("PYQ"); aligns.append(":---")
+        if has_raw: headers.append("Raw"); aligns.append(":---")
+        if has_ct: headers.append("CT"); aligns.append(":---")
+
+        block.append("")
+        block.append("| " + " | ".join(headers) + " |")
+        block.append("| " + " | ".join(aligns) + " |")
+
+        for code in sorted(courses):
+            info = courses[code]
+            course_cell = f"**{code}**" + (f" — {info['title']}" if info.get('title') else "")
+            row = [course_cell]
+            if has_syl:
+                if code in syl_anchors:
+                    row.append(f"[[{syllabus_item['originalName']}#{syl_anchors[code]['heading']}\\|Syllabus]]")
+                else:
+                    row.append("—")
+            if has_map:
+                if code in map_anchors:
+                    row.append(f"[[{mapping_item['originalName']}#{map_anchors[code]['heading']}\\|Map]]")
+                else:
+                    row.append("—")
+            if has_pyq:
+                row.append(f"[[{info['pyq']}\\|PYQ]]" if 'pyq' in info else "`[Pending]`")
+            if has_raw:
+                row.append(f"[[{info['raw_pyq']}\\|Raw]]" if 'raw_pyq' in info else "`[Pending]`")
+            if has_ct:
+                row.append(f"[[{info['ct']}\\|CT]]" if 'ct' in info else "—")
+            block.append("| " + " | ".join(row) + " |")
+
+        sections.append("\n".join(block))
+
+    return "\n\n---\n\n".join(sections)
+
+def update_mirror_hub_overview():
+    hub_md_path = os.path.join(scan_base, 'hub', 'overview-of-references.md')
+    if not os.path.isfile(hub_md_path):
+        return
+    try:
+        with open(hub_md_path, 'r', encoding='utf-8') as fh:
+            raw = fh.read()
+    except OSError:
+        return
+
+    auto_tables = build_auto_hub_tables()
+    if not auto_tables:
+        return
+
+    start_tag = "<!-- AUTO-INDEX:START -->"
+    end_tag = "<!-- AUTO-INDEX:END -->"
+    if start_tag in raw and end_tag in raw:
+        updated = re.sub(
+            rf"{re.escape(start_tag)}.*?{re.escape(end_tag)}",
+            f"{start_tag}\n\n{auto_tables}\n\n{end_tag}",
+            raw,
+            flags=re.DOTALL
+        )
+    else:
+        # Preserve frontmatter + Resource Architecture callout (and trailing > [!tip] note if present)
+        tip_match = re.search(r'(\n> \[!tip\].*)$', raw, flags=re.DOTALL)
+        footer = ("\n\n" + tip_match.group(1).strip()) if tip_match else ""
+        split_m = re.search(r'\n---\s*\n+## ', raw)
+        if not split_m:
+            return
+        header = raw[:split_m.start()].rstrip()
+        updated = f"{header}\n\n---\n\n{start_tag}\n\n{auto_tables}\n\n{end_tag}{footer}\n"
+
+    if updated != raw:
+        with open(hub_md_path, 'w', encoding='utf-8') as fh:
+            fh.write(updated)
+        print(f"Auto-updated mirror Hub overview tables in {hub_md_path}.")
+
+def build_markdown_tree():
+    tree = {}
+    for item in manifest:
+        if item.get('type') != 'file' or not item.get('isMarkdown'):
+            continue
+        parts = [p for p in item.get('originalPath', '').replace('\\', '/').split('/') if p]
+        node = tree
+        for part in parts[:-1]:
+            node = node.setdefault(part, {})
+        node[parts[-1]] = None
+
+    def top_key(name: str):
+        return planet_sort_key(slugify(name))
+
+    lines = ["BBA Study/"]
+    def render(node: dict, prefix: str = "", is_root: bool = False):
+        keys = sorted(node.keys(), key=(lambda k: (0, top_key(k))) if is_root else (lambda k: (0 if isinstance(node[k], dict) else 1, k.lower())))
+        for idx, name in enumerate(keys):
+            is_last = idx == len(keys) - 1
+            connector = "└── " if is_last else "├── "
+            child = node[name]
+            suffix = "/" if isinstance(child, dict) else ""
+            lines.append(f"{prefix}{connector}{name}{suffix}")
+            if isinstance(child, dict):
+                extension = "    " if is_last else "│   "
+                render(child, prefix + extension, is_root=False)
+
+    render(tree, is_root=True)
+    return "```text\n" + "\n".join(lines) + "\n```"
+
+def update_readme_tree():
+    readme_path = os.path.join(source_dir, 'README.md')
+    if not os.path.isfile(readme_path):
+        return
+    try:
+        with open(readme_path, 'r', encoding='utf-8') as fh:
+            raw = fh.read()
+    except OSError:
+        return
+    start_tag = "<!-- AUTO-TREE:START -->"
+    end_tag = "<!-- AUTO-TREE:END -->"
+    if start_tag not in raw or end_tag not in raw:
+        return
+    tree_block = build_markdown_tree()
+    updated = re.sub(
+        rf"{re.escape(start_tag)}.*?{re.escape(end_tag)}",
+        f"{start_tag}\n{tree_block}\n{end_tag}",
+        raw,
+        flags=re.DOTALL
+    )
+    if updated != raw:
+        with open(readme_path, 'w', encoding='utf-8') as fh:
+            fh.write(updated)
+        print("Auto-updated live vault file tree in README.md.")
+
+update_mirror_hub_overview()
+update_readme_tree()
 
 # 3b. Provision Static HTML Share Snapshots (zero-JS, text/html, chatbot-readable)
 share_root = os.path.join(source_dir, 'share')
@@ -549,6 +775,13 @@ root_has_home = planet_stats.get('hub', {}).get('has_home', False) if hub_entry 
 
 planet_entries = [e for e in entries if e[0] != 'hub']
 planet_entries.sort(key=lambda e: preferred_order.get(e[0], 99))
+
+semester_planets = [p for p in planet_stats if p != 'hub']
+COMPLETION_TARGETS = {k: 1 for k in BASE_CATEGORIES}
+for p_slug in semester_planets:
+    for cat, cnt in planet_stats[p_slug]['completion'].items():
+        if cnt > COMPLETION_TARGETS.get(cat, 0):
+            COMPLETION_TARGETS[cat] = cnt
 
 default_expected_items = sum(COMPLETION_TARGETS.values())
 

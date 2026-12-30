@@ -247,7 +247,7 @@ class VaultLinter:
     @staticmethod
     def is_pyq_path(file_path: str) -> bool:
         low = str(file_path or '').replace('\\', '/').lower()
-        return bool(re.search(r'(?:^|/)(?:pyq-|raw-pyqs?/|raw-[a-z]{2,4}-\d+)', low))
+        return bool(re.search(r'(?:^|/)(?:pyq-|raw-pyqs?/|raw-[a-z]{2,4}-\d+|ct-questions?/|ct-[a-z]{2,4}-\d+)', low))
 
     @staticmethod
     def split_table_cells(line: str):
@@ -404,7 +404,7 @@ class VaultLinter:
             if m_h2:
                 has_h2_group = True
                 h2_text = m_h2.group(1).strip()
-                if not re.match(r'^(?:\d{4}\b|chapter\b|part\b|overview\b|contents\b|index\b)', h2_text, flags=re.IGNORECASE):
+                if not re.match(r'^(?:\d{4}\b|chapter\b|part\b|class\s+test\b|ct\s*\d*\b|overview\b|contents\b|index\b)', h2_text, flags=re.IGNORECASE):
                     issues.append({
                         "file": file_path, "line": idx, "category": "PYQ Structure", "severity": "info",
                         "message": f"H2 heading '{h2_text[:60]}' does not start with a year or 'Chapter' (copy-section button skipped).",

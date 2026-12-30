@@ -25,10 +25,71 @@ This repository includes three guides tailored to different roles:
 - **Published Scope Only:**
   - `Overview of References.md` (central hub)
   - Semester overviews (`overview-of-*`)
-  - Official syllabi under each semester's `Others/` folder, plus `5th Semester/Others/Syllabus Mapping (5th).md`
+  - Official syllabi and syllabus mappings under each semester's `Others/` folder (`Syllabus Mapping (<sem>).md`)
   - Chapter-grouped questions under `Sorted PYQs/PYQ <CODE>.md` and source papers under `Raw PYQs/Raw <CODE>.md`
+  - Class Test questions under `CT Questions/CT <CODE>.md` *(questions only; no model answers or solutions)*
 
-Example paths: `4th Semester/Sorted PYQs/PYQ BCC 206.md`, `4th Semester/Raw PYQs/Raw BCC 206.md`, `5th Semester/Others/Syllabus Mapping (5th).md`, `5th Semester/Sorted PYQs/PYQ ACC 301.md`, and `5th Semester/Raw PYQs/Raw ACC 301.md`.
+<details>
+<summary><strong>Live Vault Structure</strong> <em>(auto-updated on build)</em></summary>
+
+<!-- AUTO-TREE:START -->
+```text
+BBA Study/
+├── Hub/
+│   └── Overview of references.md
+├── 6th Semester/
+│   └── Others/
+│       ├── Syllabus 6th Semester.md
+│       └── Syllabus Mapping (6th).md
+├── 5th Semester/
+│   ├── CT Questions/
+│   │   ├── CT ACC 301.md
+│   │   ├── CT ACC 302.md
+│   │   ├── CT ACC 303.md
+│   │   ├── CT ACC 304.md
+│   │   └── CT ACC 305.md
+│   ├── Others/
+│   │   ├── Syllabus 5th Semester.md
+│   │   └── Syllabus Mapping (5th).md
+│   ├── Raw PYQs/
+│   │   ├── Raw ACC 301.md
+│   │   ├── Raw ACC 302.md
+│   │   ├── Raw ACC 303.md
+│   │   ├── Raw ACC 304.md
+│   │   └── Raw ACC 305.md
+│   ├── Sorted PYQs/
+│   │   ├── PYQ ACC 301.md
+│   │   ├── PYQ ACC 302.md
+│   │   ├── PYQ ACC 303.md
+│   │   ├── PYQ ACC 304.md
+│   │   └── PYQ ACC 305.md
+│   └── Overview of 5th Semester.md
+└── 4th Semester/
+    ├── CT Questions/
+    │   ├── CT BCC 207.md
+    │   ├── CT BCC 208.md
+    │   └── CT BCC 210.md
+    ├── Others/
+    │   ├── Syllabus 4th Semester.md
+    │   └── Syllabus Mapping (4th).md
+    ├── Raw PYQs/
+    │   ├── Raw BCC 206.md
+    │   ├── Raw BCC 207.md
+    │   ├── Raw BCC 208.md
+    │   ├── Raw BCC 209.md
+    │   └── Raw BCC 210.md
+    ├── Sorted PYQs/
+    │   ├── PYQ BCC 206.md
+    │   ├── PYQ BCC 207.md
+    │   ├── PYQ BCC 208.md
+    │   ├── PYQ BCC 209.md
+    │   └── PYQ BCC 210.md
+    └── Overview of 4th Semester.md
+```
+<!-- AUTO-TREE:END -->
+
+</details>
+
 - **Solutions Blocked by Policy:** `Solutions/` folders, `*solution*.md` files, and `[[...solution...]]` wikilinks are automatically blocked from syncing, indexing, discovery, and linting.
 
 ---
