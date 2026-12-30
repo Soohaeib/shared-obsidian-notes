@@ -1,6 +1,7 @@
 {
   "files": [
     "4th-semester/others/syllabus-4th-semester.md",
+    "4th-semester/others/syllabus-mapping-4th.md",
     "4th-semester/overview-of-4th-semester.md",
     "4th-semester/raw-pyqs/raw-bcc-206.md",
     "4th-semester/raw-pyqs/raw-bcc-207.md",
@@ -26,6 +27,7 @@
     "5th-semester/sorted-pyqs/pyq-acc-304.md",
     "5th-semester/sorted-pyqs/pyq-acc-305.md",
     "6th-semester/others/syllabus-6th-semester.md",
+    "6th-semester/others/syllabus-mapping-6th.md",
     "hub/overview-of-references.md"
   ],
   "folders": [
@@ -35,6 +37,38 @@
     "hub"
   ],
   "lookup": {
+    "Syllabus Mapping (6th)": {
+      "path": "6th-semester/others/syllabus-mapping-6th.md",
+      "folder": "6th-semester",
+      "relInFolder": "others/syllabus-mapping-6th.md",
+      "title": "Syllabus Mapping (6th)",
+      "originalName": "Syllabus Mapping (6th)",
+      "isHome": false
+    },
+    "syllabus mapping (6th)": {
+      "path": "6th-semester/others/syllabus-mapping-6th.md",
+      "folder": "6th-semester",
+      "relInFolder": "others/syllabus-mapping-6th.md",
+      "title": "Syllabus Mapping (6th)",
+      "originalName": "Syllabus Mapping (6th)",
+      "isHome": false
+    },
+    "6th-semester/others/syllabus-mapping-6th.md": {
+      "path": "6th-semester/others/syllabus-mapping-6th.md",
+      "folder": "6th-semester",
+      "relInFolder": "others/syllabus-mapping-6th.md",
+      "title": "Syllabus Mapping (6th)",
+      "originalName": "Syllabus Mapping (6th)",
+      "isHome": false
+    },
+    "syllabus-mapping-6th": {
+      "path": "6th-semester/others/syllabus-mapping-6th.md",
+      "folder": "6th-semester",
+      "relInFolder": "others/syllabus-mapping-6th.md",
+      "title": "Syllabus Mapping (6th)",
+      "originalName": "Syllabus Mapping (6th)",
+      "isHome": false
+    },
     "Syllabus 6th Semester": {
       "path": "6th-semester/others/syllabus-6th-semester.md",
       "folder": "6th-semester",
@@ -961,6 +995,38 @@
       "relInFolder": "others/syllabus-4th-semester.md",
       "title": "Syllabus 4th Semester",
       "originalName": "Syllabus 4th Semester",
+      "isHome": false
+    },
+    "Syllabus Mapping (4th)": {
+      "path": "4th-semester/others/syllabus-mapping-4th.md",
+      "folder": "4th-semester",
+      "relInFolder": "others/syllabus-mapping-4th.md",
+      "title": "Syllabus Mapping (4th)",
+      "originalName": "Syllabus Mapping (4th)",
+      "isHome": false
+    },
+    "syllabus mapping (4th)": {
+      "path": "4th-semester/others/syllabus-mapping-4th.md",
+      "folder": "4th-semester",
+      "relInFolder": "others/syllabus-mapping-4th.md",
+      "title": "Syllabus Mapping (4th)",
+      "originalName": "Syllabus Mapping (4th)",
+      "isHome": false
+    },
+    "4th-semester/others/syllabus-mapping-4th.md": {
+      "path": "4th-semester/others/syllabus-mapping-4th.md",
+      "folder": "4th-semester",
+      "relInFolder": "others/syllabus-mapping-4th.md",
+      "title": "Syllabus Mapping (4th)",
+      "originalName": "Syllabus Mapping (4th)",
+      "isHome": false
+    },
+    "syllabus-mapping-4th": {
+      "path": "4th-semester/others/syllabus-mapping-4th.md",
+      "folder": "4th-semester",
+      "relInFolder": "others/syllabus-mapping-4th.md",
+      "title": "Syllabus Mapping (4th)",
+      "originalName": "Syllabus Mapping (4th)",
       "isHome": false
     },
     "Raw BCC 207": {
@@ -2044,7 +2110,9 @@
     "4th-semester/raw-pyqs/raw-bcc-206.md": "PYQ \u2014 BCC 206 Insurance and Risk Management",
     "4th-semester/raw-pyqs/raw-bcc-210.md": "PYQ \u2014 BCC 210 Bangladesh Studies and Economic Development",
     "4th-semester/raw-pyqs/raw-bcc-209.md": "PYQ \u2014 BCC 209 Organisational Behaviour",
-    "4th-semester/raw-pyqs/raw-bcc-208.md": "PYQ \u2014 BCC 208 Entrepreneurship Development"
+    "4th-semester/raw-pyqs/raw-bcc-208.md": "PYQ \u2014 BCC 208 Entrepreneurship Development",
+    "6th-semester/others/syllabus-mapping-6th.md": "Syllabus Mapping (6th)",
+    "4th-semester/others/syllabus-mapping-4th.md": "Syllabus Mapping (4th)"
   },
   "lockedSections": {}
 }

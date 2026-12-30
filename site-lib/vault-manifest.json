@@ -15,6 +15,16 @@
   },
   {
     "type": "file",
+    "originalName": "Syllabus Mapping (6th)",
+    "originalPath": "6th Semester/Others/Syllabus Mapping (6th).md",
+    "slugPath": "6th-semester/others/syllabus-mapping-6th.md",
+    "planetSlug": "6th-semester",
+    "isHome": false,
+    "title": "",
+    "isMarkdown": true
+  },
+  {
+    "type": "file",
     "originalName": "Syllabus 6th Semester",
     "originalPath": "6th Semester/Others/Syllabus 6th Semester.md",
     "slugPath": "6th-semester/others/syllabus-6th-semester.md",
@@ -287,6 +297,16 @@
     "planetSlug": "4th-semester",
     "isHome": false,
     "title": "Syllabus 4th Semester",
+    "isMarkdown": true
+  },
+  {
+    "type": "file",
+    "originalName": "Syllabus Mapping (4th)",
+    "originalPath": "4th Semester/Others/Syllabus Mapping (4th).md",
+    "slugPath": "4th-semester/others/syllabus-mapping-4th.md",
+    "planetSlug": "4th-semester",
+    "isHome": false,
+    "title": "",
     "isMarkdown": true
   },
   {
