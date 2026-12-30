@@ -1,5 +1,8 @@
 {
   "files": [
+    "4th-semester/ct-questions/ct-bcc-207.md",
+    "4th-semester/ct-questions/ct-bcc-208.md",
+    "4th-semester/ct-questions/ct-bcc-210.md",
     "4th-semester/others/syllabus-4th-semester.md",
     "4th-semester/others/syllabus-mapping-4th.md",
     "4th-semester/overview-of-4th-semester.md",
@@ -13,6 +16,11 @@
     "4th-semester/sorted-pyqs/pyq-bcc-208.md",
     "4th-semester/sorted-pyqs/pyq-bcc-209.md",
     "4th-semester/sorted-pyqs/pyq-bcc-210.md",
+    "5th-semester/ct-questions/ct-acc-301.md",
+    "5th-semester/ct-questions/ct-acc-302.md",
+    "5th-semester/ct-questions/ct-acc-303.md",
+    "5th-semester/ct-questions/ct-acc-304.md",
+    "5th-semester/ct-questions/ct-acc-305.md",
     "5th-semester/others/syllabus-5th-semester.md",
     "5th-semester/others/syllabus-mapping-5th.md",
     "5th-semester/overview-of-5th-semester.md",
@@ -677,6 +685,246 @@
       "originalName": "Raw ACC 303",
       "isHome": false
     },
+    "CT ACC 304": {
+      "path": "5th-semester/ct-questions/ct-acc-304.md",
+      "folder": "5th-semester",
+      "relInFolder": "ct-questions/ct-acc-304.md",
+      "title": "CT \u2014 ACC 304 Cost Accounting-I",
+      "originalName": "CT ACC 304",
+      "isHome": false
+    },
+    "ct acc 304": {
+      "path": "5th-semester/ct-questions/ct-acc-304.md",
+      "folder": "5th-semester",
+      "relInFolder": "ct-questions/ct-acc-304.md",
+      "title": "CT \u2014 ACC 304 Cost Accounting-I",
+      "originalName": "CT ACC 304",
+      "isHome": false
+    },
+    "5th-semester/ct-questions/ct-acc-304.md": {
+      "path": "5th-semester/ct-questions/ct-acc-304.md",
+      "folder": "5th-semester",
+      "relInFolder": "ct-questions/ct-acc-304.md",
+      "title": "CT \u2014 ACC 304 Cost Accounting-I",
+      "originalName": "CT ACC 304",
+      "isHome": false
+    },
+    "ct-acc-304": {
+      "path": "5th-semester/ct-questions/ct-acc-304.md",
+      "folder": "5th-semester",
+      "relInFolder": "ct-questions/ct-acc-304.md",
+      "title": "CT \u2014 ACC 304 Cost Accounting-I",
+      "originalName": "CT ACC 304",
+      "isHome": false
+    },
+    "CT \u2014 ACC 304 Cost Accounting-I": {
+      "path": "5th-semester/ct-questions/ct-acc-304.md",
+      "folder": "5th-semester",
+      "relInFolder": "ct-questions/ct-acc-304.md",
+      "title": "CT \u2014 ACC 304 Cost Accounting-I",
+      "originalName": "CT ACC 304",
+      "isHome": false
+    },
+    "ct \u2014 acc 304 cost accounting-i": {
+      "path": "5th-semester/ct-questions/ct-acc-304.md",
+      "folder": "5th-semester",
+      "relInFolder": "ct-questions/ct-acc-304.md",
+      "title": "CT \u2014 ACC 304 Cost Accounting-I",
+      "originalName": "CT ACC 304",
+      "isHome": false
+    },
+    "CT ACC 302": {
+      "path": "5th-semester/ct-questions/ct-acc-302.md",
+      "folder": "5th-semester",
+      "relInFolder": "ct-questions/ct-acc-302.md",
+      "title": "CT \u2014 ACC 302 Financial Management",
+      "originalName": "CT ACC 302",
+      "isHome": false
+    },
+    "ct acc 302": {
+      "path": "5th-semester/ct-questions/ct-acc-302.md",
+      "folder": "5th-semester",
+      "relInFolder": "ct-questions/ct-acc-302.md",
+      "title": "CT \u2014 ACC 302 Financial Management",
+      "originalName": "CT ACC 302",
+      "isHome": false
+    },
+    "5th-semester/ct-questions/ct-acc-302.md": {
+      "path": "5th-semester/ct-questions/ct-acc-302.md",
+      "folder": "5th-semester",
+      "relInFolder": "ct-questions/ct-acc-302.md",
+      "title": "CT \u2014 ACC 302 Financial Management",
+      "originalName": "CT ACC 302",
+      "isHome": false
+    },
+    "ct-acc-302": {
+      "path": "5th-semester/ct-questions/ct-acc-302.md",
+      "folder": "5th-semester",
+      "relInFolder": "ct-questions/ct-acc-302.md",
+      "title": "CT \u2014 ACC 302 Financial Management",
+      "originalName": "CT ACC 302",
+      "isHome": false
+    },
+    "CT \u2014 ACC 302 Financial Management": {
+      "path": "5th-semester/ct-questions/ct-acc-302.md",
+      "folder": "5th-semester",
+      "relInFolder": "ct-questions/ct-acc-302.md",
+      "title": "CT \u2014 ACC 302 Financial Management",
+      "originalName": "CT ACC 302",
+      "isHome": false
+    },
+    "ct \u2014 acc 302 financial management": {
+      "path": "5th-semester/ct-questions/ct-acc-302.md",
+      "folder": "5th-semester",
+      "relInFolder": "ct-questions/ct-acc-302.md",
+      "title": "CT \u2014 ACC 302 Financial Management",
+      "originalName": "CT ACC 302",
+      "isHome": false
+    },
+    "CT ACC 301": {
+      "path": "5th-semester/ct-questions/ct-acc-301.md",
+      "folder": "5th-semester",
+      "relInFolder": "ct-questions/ct-acc-301.md",
+      "title": "CT \u2014 ACC 301 Intermediate Accounting",
+      "originalName": "CT ACC 301",
+      "isHome": false
+    },
+    "ct acc 301": {
+      "path": "5th-semester/ct-questions/ct-acc-301.md",
+      "folder": "5th-semester",
+      "relInFolder": "ct-questions/ct-acc-301.md",
+      "title": "CT \u2014 ACC 301 Intermediate Accounting",
+      "originalName": "CT ACC 301",
+      "isHome": false
+    },
+    "5th-semester/ct-questions/ct-acc-301.md": {
+      "path": "5th-semester/ct-questions/ct-acc-301.md",
+      "folder": "5th-semester",
+      "relInFolder": "ct-questions/ct-acc-301.md",
+      "title": "CT \u2014 ACC 301 Intermediate Accounting",
+      "originalName": "CT ACC 301",
+      "isHome": false
+    },
+    "ct-acc-301": {
+      "path": "5th-semester/ct-questions/ct-acc-301.md",
+      "folder": "5th-semester",
+      "relInFolder": "ct-questions/ct-acc-301.md",
+      "title": "CT \u2014 ACC 301 Intermediate Accounting",
+      "originalName": "CT ACC 301",
+      "isHome": false
+    },
+    "CT \u2014 ACC 301 Intermediate Accounting": {
+      "path": "5th-semester/ct-questions/ct-acc-301.md",
+      "folder": "5th-semester",
+      "relInFolder": "ct-questions/ct-acc-301.md",
+      "title": "CT \u2014 ACC 301 Intermediate Accounting",
+      "originalName": "CT ACC 301",
+      "isHome": false
+    },
+    "ct \u2014 acc 301 intermediate accounting": {
+      "path": "5th-semester/ct-questions/ct-acc-301.md",
+      "folder": "5th-semester",
+      "relInFolder": "ct-questions/ct-acc-301.md",
+      "title": "CT \u2014 ACC 301 Intermediate Accounting",
+      "originalName": "CT ACC 301",
+      "isHome": false
+    },
+    "CT ACC 303": {
+      "path": "5th-semester/ct-questions/ct-acc-303.md",
+      "folder": "5th-semester",
+      "relInFolder": "ct-questions/ct-acc-303.md",
+      "title": "CT \u2014 ACC 303 Advanced Statistical Techniques",
+      "originalName": "CT ACC 303",
+      "isHome": false
+    },
+    "ct acc 303": {
+      "path": "5th-semester/ct-questions/ct-acc-303.md",
+      "folder": "5th-semester",
+      "relInFolder": "ct-questions/ct-acc-303.md",
+      "title": "CT \u2014 ACC 303 Advanced Statistical Techniques",
+      "originalName": "CT ACC 303",
+      "isHome": false
+    },
+    "5th-semester/ct-questions/ct-acc-303.md": {
+      "path": "5th-semester/ct-questions/ct-acc-303.md",
+      "folder": "5th-semester",
+      "relInFolder": "ct-questions/ct-acc-303.md",
+      "title": "CT \u2014 ACC 303 Advanced Statistical Techniques",
+      "originalName": "CT ACC 303",
+      "isHome": false
+    },
+    "ct-acc-303": {
+      "path": "5th-semester/ct-questions/ct-acc-303.md",
+      "folder": "5th-semester",
+      "relInFolder": "ct-questions/ct-acc-303.md",
+      "title": "CT \u2014 ACC 303 Advanced Statistical Techniques",
+      "originalName": "CT ACC 303",
+      "isHome": false
+    },
+    "CT \u2014 ACC 303 Advanced Statistical Techniques": {
+      "path": "5th-semester/ct-questions/ct-acc-303.md",
+      "folder": "5th-semester",
+      "relInFolder": "ct-questions/ct-acc-303.md",
+      "title": "CT \u2014 ACC 303 Advanced Statistical Techniques",
+      "originalName": "CT ACC 303",
+      "isHome": false
+    },
+    "ct \u2014 acc 303 advanced statistical techniques": {
+      "path": "5th-semester/ct-questions/ct-acc-303.md",
+      "folder": "5th-semester",
+      "relInFolder": "ct-questions/ct-acc-303.md",
+      "title": "CT \u2014 ACC 303 Advanced Statistical Techniques",
+      "originalName": "CT ACC 303",
+      "isHome": false
+    },
+    "CT ACC 305": {
+      "path": "5th-semester/ct-questions/ct-acc-305.md",
+      "folder": "5th-semester",
+      "relInFolder": "ct-questions/ct-acc-305.md",
+      "title": "CT \u2014 ACC 305 Auditing and Assurance",
+      "originalName": "CT ACC 305",
+      "isHome": false
+    },
+    "ct acc 305": {
+      "path": "5th-semester/ct-questions/ct-acc-305.md",
+      "folder": "5th-semester",
+      "relInFolder": "ct-questions/ct-acc-305.md",
+      "title": "CT \u2014 ACC 305 Auditing and Assurance",
+      "originalName": "CT ACC 305",
+      "isHome": false
+    },
+    "5th-semester/ct-questions/ct-acc-305.md": {
+      "path": "5th-semester/ct-questions/ct-acc-305.md",
+      "folder": "5th-semester",
+      "relInFolder": "ct-questions/ct-acc-305.md",
+      "title": "CT \u2014 ACC 305 Auditing and Assurance",
+      "originalName": "CT ACC 305",
+      "isHome": false
+    },
+    "ct-acc-305": {
+      "path": "5th-semester/ct-questions/ct-acc-305.md",
+      "folder": "5th-semester",
+      "relInFolder": "ct-questions/ct-acc-305.md",
+      "title": "CT \u2014 ACC 305 Auditing and Assurance",
+      "originalName": "CT ACC 305",
+      "isHome": false
+    },
+    "CT \u2014 ACC 305 Auditing and Assurance": {
+      "path": "5th-semester/ct-questions/ct-acc-305.md",
+      "folder": "5th-semester",
+      "relInFolder": "ct-questions/ct-acc-305.md",
+      "title": "CT \u2014 ACC 305 Auditing and Assurance",
+      "originalName": "CT ACC 305",
+      "isHome": false
+    },
+    "ct \u2014 acc 305 auditing and assurance": {
+      "path": "5th-semester/ct-questions/ct-acc-305.md",
+      "folder": "5th-semester",
+      "relInFolder": "ct-questions/ct-acc-305.md",
+      "title": "CT \u2014 ACC 305 Auditing and Assurance",
+      "originalName": "CT ACC 305",
+      "isHome": false
+    },
     "Overview of 4th Semester": {
       "path": "4th-semester/overview-of-4th-semester.md",
       "folder": "4th-semester",
@@ -1187,6 +1435,150 @@
       "relInFolder": "raw-pyqs/raw-bcc-208.md",
       "title": "PYQ \u2014 BCC 208 Entrepreneurship Development",
       "originalName": "Raw BCC 208",
+      "isHome": false
+    },
+    "CT BCC 207": {
+      "path": "4th-semester/ct-questions/ct-bcc-207.md",
+      "folder": "4th-semester",
+      "relInFolder": "ct-questions/ct-bcc-207.md",
+      "title": "CT \u2014 BCC 207 Business Ethics",
+      "originalName": "CT BCC 207",
+      "isHome": false
+    },
+    "ct bcc 207": {
+      "path": "4th-semester/ct-questions/ct-bcc-207.md",
+      "folder": "4th-semester",
+      "relInFolder": "ct-questions/ct-bcc-207.md",
+      "title": "CT \u2014 BCC 207 Business Ethics",
+      "originalName": "CT BCC 207",
+      "isHome": false
+    },
+    "4th-semester/ct-questions/ct-bcc-207.md": {
+      "path": "4th-semester/ct-questions/ct-bcc-207.md",
+      "folder": "4th-semester",
+      "relInFolder": "ct-questions/ct-bcc-207.md",
+      "title": "CT \u2014 BCC 207 Business Ethics",
+      "originalName": "CT BCC 207",
+      "isHome": false
+    },
+    "ct-bcc-207": {
+      "path": "4th-semester/ct-questions/ct-bcc-207.md",
+      "folder": "4th-semester",
+      "relInFolder": "ct-questions/ct-bcc-207.md",
+      "title": "CT \u2014 BCC 207 Business Ethics",
+      "originalName": "CT BCC 207",
+      "isHome": false
+    },
+    "CT \u2014 BCC 207 Business Ethics": {
+      "path": "4th-semester/ct-questions/ct-bcc-207.md",
+      "folder": "4th-semester",
+      "relInFolder": "ct-questions/ct-bcc-207.md",
+      "title": "CT \u2014 BCC 207 Business Ethics",
+      "originalName": "CT BCC 207",
+      "isHome": false
+    },
+    "ct \u2014 bcc 207 business ethics": {
+      "path": "4th-semester/ct-questions/ct-bcc-207.md",
+      "folder": "4th-semester",
+      "relInFolder": "ct-questions/ct-bcc-207.md",
+      "title": "CT \u2014 BCC 207 Business Ethics",
+      "originalName": "CT BCC 207",
+      "isHome": false
+    },
+    "CT BCC 208": {
+      "path": "4th-semester/ct-questions/ct-bcc-208.md",
+      "folder": "4th-semester",
+      "relInFolder": "ct-questions/ct-bcc-208.md",
+      "title": "CT \u2014 BCC 208 Entrepreneurship Development",
+      "originalName": "CT BCC 208",
+      "isHome": false
+    },
+    "ct bcc 208": {
+      "path": "4th-semester/ct-questions/ct-bcc-208.md",
+      "folder": "4th-semester",
+      "relInFolder": "ct-questions/ct-bcc-208.md",
+      "title": "CT \u2014 BCC 208 Entrepreneurship Development",
+      "originalName": "CT BCC 208",
+      "isHome": false
+    },
+    "4th-semester/ct-questions/ct-bcc-208.md": {
+      "path": "4th-semester/ct-questions/ct-bcc-208.md",
+      "folder": "4th-semester",
+      "relInFolder": "ct-questions/ct-bcc-208.md",
+      "title": "CT \u2014 BCC 208 Entrepreneurship Development",
+      "originalName": "CT BCC 208",
+      "isHome": false
+    },
+    "ct-bcc-208": {
+      "path": "4th-semester/ct-questions/ct-bcc-208.md",
+      "folder": "4th-semester",
+      "relInFolder": "ct-questions/ct-bcc-208.md",
+      "title": "CT \u2014 BCC 208 Entrepreneurship Development",
+      "originalName": "CT BCC 208",
+      "isHome": false
+    },
+    "CT \u2014 BCC 208 Entrepreneurship Development": {
+      "path": "4th-semester/ct-questions/ct-bcc-208.md",
+      "folder": "4th-semester",
+      "relInFolder": "ct-questions/ct-bcc-208.md",
+      "title": "CT \u2014 BCC 208 Entrepreneurship Development",
+      "originalName": "CT BCC 208",
+      "isHome": false
+    },
+    "ct \u2014 bcc 208 entrepreneurship development": {
+      "path": "4th-semester/ct-questions/ct-bcc-208.md",
+      "folder": "4th-semester",
+      "relInFolder": "ct-questions/ct-bcc-208.md",
+      "title": "CT \u2014 BCC 208 Entrepreneurship Development",
+      "originalName": "CT BCC 208",
+      "isHome": false
+    },
+    "CT BCC 210": {
+      "path": "4th-semester/ct-questions/ct-bcc-210.md",
+      "folder": "4th-semester",
+      "relInFolder": "ct-questions/ct-bcc-210.md",
+      "title": "CT \u2014 BCC 210 Bangladesh Studies & Economic Development",
+      "originalName": "CT BCC 210",
+      "isHome": false
+    },
+    "ct bcc 210": {
+      "path": "4th-semester/ct-questions/ct-bcc-210.md",
+      "folder": "4th-semester",
+      "relInFolder": "ct-questions/ct-bcc-210.md",
+      "title": "CT \u2014 BCC 210 Bangladesh Studies & Economic Development",
+      "originalName": "CT BCC 210",
+      "isHome": false
+    },
+    "4th-semester/ct-questions/ct-bcc-210.md": {
+      "path": "4th-semester/ct-questions/ct-bcc-210.md",
+      "folder": "4th-semester",
+      "relInFolder": "ct-questions/ct-bcc-210.md",
+      "title": "CT \u2014 BCC 210 Bangladesh Studies & Economic Development",
+      "originalName": "CT BCC 210",
+      "isHome": false
+    },
+    "ct-bcc-210": {
+      "path": "4th-semester/ct-questions/ct-bcc-210.md",
+      "folder": "4th-semester",
+      "relInFolder": "ct-questions/ct-bcc-210.md",
+      "title": "CT \u2014 BCC 210 Bangladesh Studies & Economic Development",
+      "originalName": "CT BCC 210",
+      "isHome": false
+    },
+    "CT \u2014 BCC 210 Bangladesh Studies & Economic Development": {
+      "path": "4th-semester/ct-questions/ct-bcc-210.md",
+      "folder": "4th-semester",
+      "relInFolder": "ct-questions/ct-bcc-210.md",
+      "title": "CT \u2014 BCC 210 Bangladesh Studies & Economic Development",
+      "originalName": "CT BCC 210",
+      "isHome": false
+    },
+    "ct \u2014 bcc 210 bangladesh studies & economic development": {
+      "path": "4th-semester/ct-questions/ct-bcc-210.md",
+      "folder": "4th-semester",
+      "relInFolder": "ct-questions/ct-bcc-210.md",
+      "title": "CT \u2014 BCC 210 Bangladesh Studies & Economic Development",
+      "originalName": "CT BCC 210",
       "isHome": false
     }
   },
@@ -2112,7 +2504,17 @@
     "4th-semester/raw-pyqs/raw-bcc-209.md": "PYQ \u2014 BCC 209 Organisational Behaviour",
     "4th-semester/raw-pyqs/raw-bcc-208.md": "PYQ \u2014 BCC 208 Entrepreneurship Development",
     "6th-semester/others/syllabus-mapping-6th.md": "Syllabus Mapping (6th)",
-    "4th-semester/others/syllabus-mapping-4th.md": "Syllabus Mapping (4th)"
+    "4th-semester/others/syllabus-mapping-4th.md": "Syllabus Mapping (4th)",
+    "5th-semester/ct-questions": "CT Questions",
+    "5th-semester/ct-questions/ct-acc-304.md": "CT \u2014 ACC 304 Cost Accounting-I",
+    "5th-semester/ct-questions/ct-acc-302.md": "CT \u2014 ACC 302 Financial Management",
+    "5th-semester/ct-questions/ct-acc-301.md": "CT \u2014 ACC 301 Intermediate Accounting",
+    "5th-semester/ct-questions/ct-acc-303.md": "CT \u2014 ACC 303 Advanced Statistical Techniques",
+    "5th-semester/ct-questions/ct-acc-305.md": "CT \u2014 ACC 305 Auditing and Assurance",
+    "4th-semester/ct-questions": "CT Questions",
+    "4th-semester/ct-questions/ct-bcc-207.md": "CT \u2014 BCC 207 Business Ethics",
+    "4th-semester/ct-questions/ct-bcc-208.md": "CT \u2014 BCC 208 Entrepreneurship Development",
+    "4th-semester/ct-questions/ct-bcc-210.md": "CT \u2014 BCC 210 Bangladesh Studies & Economic Development"
   },
   "lockedSections": {}
 }

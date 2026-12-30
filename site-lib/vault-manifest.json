@@ -210,6 +210,63 @@
   },
   {
     "type": "folder",
+    "originalName": "CT Questions",
+    "originalPath": "5th Semester/CT Questions",
+    "slugPath": "5th-semester/ct-questions",
+    "planetSlug": "5th-semester"
+  },
+  {
+    "type": "file",
+    "originalName": "CT ACC 304",
+    "originalPath": "5th Semester/CT Questions/CT ACC 304.md",
+    "slugPath": "5th-semester/ct-questions/ct-acc-304.md",
+    "planetSlug": "5th-semester",
+    "isHome": false,
+    "title": "CT \u2014 ACC 304 Cost Accounting-I",
+    "isMarkdown": true
+  },
+  {
+    "type": "file",
+    "originalName": "CT ACC 302",
+    "originalPath": "5th Semester/CT Questions/CT ACC 302.md",
+    "slugPath": "5th-semester/ct-questions/ct-acc-302.md",
+    "planetSlug": "5th-semester",
+    "isHome": false,
+    "title": "CT \u2014 ACC 302 Financial Management",
+    "isMarkdown": true
+  },
+  {
+    "type": "file",
+    "originalName": "CT ACC 301",
+    "originalPath": "5th Semester/CT Questions/CT ACC 301.md",
+    "slugPath": "5th-semester/ct-questions/ct-acc-301.md",
+    "planetSlug": "5th-semester",
+    "isHome": false,
+    "title": "CT \u2014 ACC 301 Intermediate Accounting",
+    "isMarkdown": true
+  },
+  {
+    "type": "file",
+    "originalName": "CT ACC 303",
+    "originalPath": "5th Semester/CT Questions/CT ACC 303.md",
+    "slugPath": "5th-semester/ct-questions/ct-acc-303.md",
+    "planetSlug": "5th-semester",
+    "isHome": false,
+    "title": "CT \u2014 ACC 303 Advanced Statistical Techniques",
+    "isMarkdown": true
+  },
+  {
+    "type": "file",
+    "originalName": "CT ACC 305",
+    "originalPath": "5th Semester/CT Questions/CT ACC 305.md",
+    "slugPath": "5th-semester/ct-questions/ct-acc-305.md",
+    "planetSlug": "5th-semester",
+    "isHome": false,
+    "title": "CT \u2014 ACC 305 Auditing and Assurance",
+    "isMarkdown": true
+  },
+  {
+    "type": "folder",
     "originalName": "4th Semester",
     "originalPath": "4th Semester",
     "slugPath": "4th-semester",
@@ -364,6 +421,43 @@
     "planetSlug": "4th-semester",
     "isHome": false,
     "title": "PYQ \u2014 BCC 208 Entrepreneurship Development",
+    "isMarkdown": true
+  },
+  {
+    "type": "folder",
+    "originalName": "CT Questions",
+    "originalPath": "4th Semester/CT Questions",
+    "slugPath": "4th-semester/ct-questions",
+    "planetSlug": "4th-semester"
+  },
+  {
+    "type": "file",
+    "originalName": "CT BCC 207",
+    "originalPath": "4th Semester/CT Questions/CT BCC 207.md",
+    "slugPath": "4th-semester/ct-questions/ct-bcc-207.md",
+    "planetSlug": "4th-semester",
+    "isHome": false,
+    "title": "CT \u2014 BCC 207 Business Ethics",
+    "isMarkdown": true
+  },
+  {
+    "type": "file",
+    "originalName": "CT BCC 208",
+    "originalPath": "4th Semester/CT Questions/CT BCC 208.md",
+    "slugPath": "4th-semester/ct-questions/ct-bcc-208.md",
+    "planetSlug": "4th-semester",
+    "isHome": false,
+    "title": "CT \u2014 BCC 208 Entrepreneurship Development",
+    "isMarkdown": true
+  },
+  {
+    "type": "file",
+    "originalName": "CT BCC 210",
+    "originalPath": "4th Semester/CT Questions/CT BCC 210.md",
+    "slugPath": "4th-semester/ct-questions/ct-bcc-210.md",
+    "planetSlug": "4th-semester",
+    "isHome": false,
+    "title": "CT \u2014 BCC 210 Bangladesh Studies & Economic Development",
     "isMarkdown": true
   }
 ]
